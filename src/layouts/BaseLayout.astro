@@ -1,0 +1,43 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles.css';
+const {
+  title = 'STORK',
+  description = 'Open-source Android flight navigation and an evolving open avionics ecosystem.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12161d" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/assets/favicon.svg" />
+    <script is:inline>
+      try {
+        const v = localStorage.getItem('stork-theme');
+        document.documentElement.dataset.theme =
+          v === 'light' || v === 'dark'
+            ? v
+            : matchMedia('(prefers-color-scheme:light)').matches
+              ? 'light'
+              : 'dark';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script src="/assets/main.js" defer></script>
+  </body>
+</html>

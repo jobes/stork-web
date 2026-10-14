@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={'Documentation \u2014 STORK'}
+  description={
+    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
+  }
+>
+  <section class="page-hero container">
+    <span class="eyebrow">DOCUMENTATION</span>
+    <h1>
+      Know the system.
+      <br />
+      <span class="gradient-text">Make it yours.</span>
+    </h1>
+    <p class="lead">
+      Guides for using the Android app, understanding traffic features,
+      exploring the proposed hardware architecture and contributing responsibly.
+    </p>
+  </section>
+  <section class="section">
+    <div class="container doc-cards">
+      <a class="doc-card" href="/docs/getting-started/">
+        <span class="doc-glyph">↗</span>
+        <h3>Getting started</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/navigation/">
+        <span class="doc-glyph">⌖</span>
+        <h3>Navigation &amp; maps</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/traffic/">
+        <span class="doc-glyph">◎</span>
+        <h3>Traffic &amp; collision awareness</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/hardware-architecture/">
+        <span class="doc-glyph">⌁</span>
+        <h3>Hardware architecture</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/licensing/">
+        <span class="doc-glyph">§</span>
+        <h3>Licensing &amp; branding</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/safety/">
+        <span class="doc-glyph">!</span>
+        <h3>Safety &amp; limitations</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/contributing/">
+        <span class="doc-glyph">+</span>
+        <h3>Contributing</h3>
+        <span>Read guide →</span>
+      </a>
+      <a class="doc-card" href="/docs/roadmap/">
+        <span class="doc-glyph">↗</span>
+        <h3>Development roadmap</h3>
+        <span>View roadmap →</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

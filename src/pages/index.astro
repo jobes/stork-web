@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={'Open avionics. Your aircraft. Your rules. \u2014 STORK'}
+  description={
+    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
+  }
+>
+  <section class="hero container">
+    <div class="hero-copy">
+      <div class="pill">
+        <span class="live-dot"></span> OPEN-SOURCE AVIATION ECOSYSTEM
+      </div>
+      <h1>
+        Open avionics.
+        <br />
+        <span class="gradient-text">Your aircraft.</span>
+        <br />
+        Your rules.
+      </h1>
+      <p class="lead">
+        STORK brings independent Android flight navigation together with a
+        growing family of open hardware modules. Designed for pilots who want to
+        understand, connect, and shape their cockpit.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="/hardware/">
+          Explore the ecosystem <span>↗</span>
+        </a>
+        <a
+          class="btn outline"
+          href="https://github.com/jobes/stork"
+          rel="noopener"
+          target="_blank"
+        >
+          View on GitHub ↗
+        </a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <strong>Android</strong>
+          <span>Flight navigation</span>
+        </div>
+        <div>
+          <strong>DroneCAN</strong>
+          <span>Connected telemetry</span>
+        </div>
+        <div>
+          <strong>Open source</strong>
+          <span>Built to be extended</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-halo"></div>
+      <div class="phone-shell">
+        <img
+          alt="STORK navigation app displaying a three-dimensional map with airspace overlays and flight instrument widgets"
+          src="/assets/navigation-dark.webp"
+        />
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ONE CONNECTED SYSTEM</span>
+        <h2>From the map to the machine.</h2>
+        <p>
+          STORK is more than a navigation screen. The vision is an extensible
+          ecosystem where navigation and aircraft data come together.
+        </p>
+      </div>
+      <div aria-label="STORK ecosystem architecture" class="ecosystem">
+        <div class="eco-node eco-app">
+          <div class="eco-symbol">▣</div>
+          <strong>STORK Android</strong>
+          <span>Navigation · instruments · flight data</span>
+          <small>APPLICATION</small>
+        </div>
+        <div class="eco-line">
+          <span>Wi-Fi / USB</span>
+        </div>
+        <div class="eco-node eco-gateway">
+          <div class="eco-symbol">⇄</div>
+          <strong>ESP32 Gateway</strong>
+          <span>CAN ↔ network bridge</span>
+          <small>IN DEVELOPMENT</small>
+        </div>
+        <div class="eco-line">
+          <span>DroneCAN</span>
+        </div>
+        <div class="eco-stack">
+          <div class="eco-node">
+            <strong>Airspeed</strong>
+            <span>Differential pressure · IAS</span>
+          </div>
+          <div class="eco-node">
+            <strong>Airpressure</strong>
+            <span>Barometric altitude input</span>
+          </div>
+          <div class="eco-node">
+            <strong>Engine monitoring</strong>
+            <span>Analog &amp; pulse inputs</span>
+          </div>
+          <div class="eco-node">
+            <strong>KRT2 Remote</strong>
+            <span>Radio integration concept</span>
+          </div>
+        </div>
+      </div>
+      <p class="fine-print center">
+        Architecture is a development concept, not a statement of product
+        availability or flight certification.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">WHY STORK</span>
+        <h2>Built for the way you fly.</h2>
+        <p>Practical navigation today. A more adaptable cockpit tomorrow.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">⌖</div>
+          <h3>Independent navigation</h3>
+          <p>
+            An Android-based moving map with configurable flight information,
+            built for real-world flying.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">◈</div>
+          <h3>Offline-first maps</h3>
+          <p>
+            Keep navigating with locally available map data when connectivity is
+            limited.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">◎</div>
+          <h3>Traffic awareness</h3>
+          <p>
+            Integrations for supported traffic sources and configurable
+            collision prediction tools.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⌁</div>
+          <h3>Hardware that speaks</h3>
+          <p>
+            A planned modular avionics family designed around open interfaces
+            and DroneCAN.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">◫</div>
+          <h3>Your instruments</h3>
+          <p>
+            Customize the information visible on the screen, from flight data to
+            connected telemetry.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">⌘</div>
+          <h3>Open by design</h3>
+          <p>
+            Source code you can inspect, learn from, and contribute to. Hardware
+            designs will be released as they become ready.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container split">
+      <div>
+        <div class="section-heading">
+          <span class="eyebrow">REAL APP. REAL COCKPIT.</span>
+          <h2>A clear view in light or dark.</h2>
+          <p>
+            STORK adapts to different lighting conditions with legible
+            instrument widgets and a map-first interface.
+          </p>
+        </div>
+        <a class="text-link" href="/app/">
+          Discover the Android app →
+        </a>
+      </div>
+      <div class="screens-pair">
+        <img
+          alt="STORK light navigation mode"
+          src="/assets/navigation-light.webp"
+        />
+        <img
+          alt="STORK dark navigation mode"
+          src="/assets/navigation-dark.webp"
+        />
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container cta">
+      <span class="eyebrow">BUILD WITH US</span>
+      <h2>The cockpit is yours to shape.</h2>
+      <p>
+        Explore the code, follow development, and help make independent avionics
+        more accessible.
+      </p>
+      <div class="actions centered">
+        <a class="btn primary" href="/docs/">
+          Read the documentation ↗
+        </a>
+        <a class="btn outline" href="https://community.stork-nav.app">
+          Join the community →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

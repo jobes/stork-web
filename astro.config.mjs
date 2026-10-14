@@ -1,0 +1,34 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  site: 'https://stork-nav.app',
+  output: 'static',
+  trailingSlash: 'always',
+  redirects: { '/roadmap/': '/docs/roadmap/' },
+  integrations: [
+    starlight({
+      title: 'STORK',
+      components: { SiteTitle: './src/components/starlight/SiteTitle.astro' },
+      favicon: '/assets/favicon.svg',
+      customCss: ['./src/starlight.css'],
+      sidebar: [
+        { label: 'STORK website', link: '/' },
+        { label: 'Documentation overview', link: '/docs/' },
+        {
+          label: 'Guides',
+          items: [
+            'docs/getting-started',
+            'docs/navigation',
+            'docs/traffic',
+            'docs/hardware-architecture',
+            'docs/licensing',
+            'docs/safety',
+            'docs/contributing',
+            'docs/roadmap',
+          ],
+        },
+      ],
+    }),
+  ],
+});

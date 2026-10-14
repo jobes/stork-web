@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={'Android flight navigation \u2014 STORK'}
+  description={
+    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
+  }
+>
+  <section class="page-hero container">
+    <span class="eyebrow">THE ANDROID APPLICATION</span>
+    <h1>
+      Your flight.
+      <br />
+      <span class="gradient-text">Your perspective.</span>
+    </h1>
+    <p class="lead">
+      A standalone GPS navigation app with a map-first interface, configurable
+      flight data, and an evolving set of connectivity options.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="/downloads/">
+        Get STORK →
+      </a>
+      <a
+        class="btn outline"
+        href="https://github.com/jobes/stork"
+        rel="noopener"
+        target="_blank"
+      >
+        Browse source ↗
+      </a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container app-showcase">
+      <div class="app-image">
+        <img
+          alt="STORK navigation in light mode"
+          src="/assets/navigation-light.webp"
+        />
+      </div>
+      <div class="app-copy">
+        <div class="section-heading">
+          <span class="eyebrow">MAP-FIRST EXPERIENCE</span>
+          <h2>Navigation without the clutter.</h2>
+          <p>
+            A moving map, clear heading information and configurable data
+            widgets help you focus on flying.
+          </p>
+        </div>
+        <ul class="check-list">
+          <li>Offline-capable map data</li>
+          <li>Waypoints and route navigation</li>
+          <li>Airspace visualization</li>
+          <li>Configurable flight data widgets</li>
+          <li>Flight logging and flight information</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">TRAFFIC &amp; AWARENESS</span>
+        <h2>Know what is around you.</h2>
+        <p>
+          STORK includes traffic-related capabilities and configurable awareness
+          tools. Availability depends on the configured data source and
+          connectivity.
+        </p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">◉</div>
+          <h3>Traffic sources</h3>
+          <p>
+            Support for OGN, PureTrack and local GDL90/UDP receiver workflows,
+            subject to setup and connectivity.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">◇</div>
+          <h3>Collision prediction</h3>
+          <p>
+            Configurable 3D trajectory prediction and warning thresholds in the
+            traffic settings.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">≋</div>
+          <h3>Filtering controls</h3>
+          <p>
+            Tune horizontal and vertical traffic filtering to suit your use
+            case.
+          </p>
+        </article>
+      </div>
+      <div class="screens-pair showcase-pair">
+        <img
+          alt="STORK traffic settings in light mode with account details removed"
+          src="/assets/traffic-light.webp"
+        />
+        <img
+          alt="STORK traffic settings in dark mode with account details removed"
+          src="/assets/traffic-dark.webp"
+        />
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <div class="section-heading">
+          <span class="eyebrow">INTEGRATION</span>
+          <h2>Designed to connect.</h2>
+          <p>
+            STORK already includes DroneCAN-related telemetry capabilities. The
+            broader family of custom avionics modules is still in development.
+          </p>
+        </div>
+        <a class="text-link" href="/hardware/">
+          Explore the hardware roadmap →
+        </a>
+      </div>
+      <div class="callout">
+        <span class="eyebrow">A NOTE ON SAFETY</span>
+        <h3>Situational awareness, not certification.</h3>
+        <p>
+          STORK is not presented as certified avionics. Always use appropriate
+          approved or required flight instruments and verify data independently.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

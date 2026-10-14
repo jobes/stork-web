@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={'Open avionics hardware \u2014 STORK'}
+  description={
+    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
+  }
+>
+  <section class="page-hero container">
+    <span class="eyebrow">OPEN HARDWARE · IN DEVELOPMENT</span>
+    <h1>
+      Build the cockpit
+      <br />
+      <span class="gradient-text">you believe in.</span>
+    </h1>
+    <p class="lead">
+      A modular approach to aircraft data: compact sensing modules, open
+      communication protocols, and an Android interface that brings the
+      information together.
+    </p>
+    <div class="actions">
+      <a class="btn outline" href="/downloads/">
+        Sources &amp; downloads →
+      </a>
+      <a class="btn outline" href="/docs/roadmap/">
+        Development roadmap →
+      </a>
+    </div>
+    <div class="notice">
+      These are development plans, not available products or published
+      build-ready hardware releases.
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">SYSTEM OVERVIEW</span>
+        <h2>One data path. Many possibilities.</h2>
+        <p>
+          The proposed architecture connects aircraft sensors and interfaces to
+          STORK using a DroneCAN network and an ESP32 gateway.
+        </p>
+      </div>
+      <div class="diagram">
+        <div class="diagram-block">
+          <span>01 / SENSING</span>
+          <strong>Sensor modules</strong>
+          <small>STM32 · pressure · engine · radio</small>
+        </div>
+        <div class="diagram-arrow">
+          →<small>DroneCAN</small>
+        </div>
+        <div class="diagram-block">
+          <span>02 / BRIDGE</span>
+          <strong>ESP32 gateway</strong>
+          <small>CAN ↔ Wi-Fi / USB</small>
+        </div>
+        <div class="diagram-arrow">
+          →<small>Network</small>
+        </div>
+        <div class="diagram-block highlight">
+          <span>03 / DISPLAY</span>
+          <strong>STORK Android</strong>
+          <small>Navigation + telemetry</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">MODULES</span>
+        <h2>Hardware on the workbench.</h2>
+        <p>
+          Specifications are design intentions and may change after testing.
+        </p>
+      </div>
+      <div class="module-grid">
+        <article class="module-card">
+          <div class="module-top">
+            <span class="status">In development</span>
+            <span class="module-index">01</span>
+          </div>
+          <h3>Airspeed</h3>
+          <p>
+            Differential pressure-based indicated airspeed over DroneCAN. Design
+            target up to 140 km/h; low-speed performance is still being
+            evaluated.
+          </p>
+          <span class="module-footer">
+            Concept / active development <span>↗</span>
+          </span>
+        </article>
+        <article class="module-card">
+          <div class="module-top">
+            <span class="status">In development</span>
+            <span class="module-index">02</span>
+          </div>
+          <h3>Airpressure</h3>
+          <p>
+            Barometric pressure sensing with altitude computation in the app
+            using QNH.
+          </p>
+          <span class="module-footer">
+            Concept / active development <span>↗</span>
+          </span>
+        </article>
+        <article class="module-card">
+          <div class="module-top">
+            <span class="status">In development</span>
+            <span class="module-index">03</span>
+          </div>
+          <h3>Analog engine module</h3>
+          <p>
+            Planned eight configurable analog channels, three pulse inputs,
+            separate RPM input, thermocouple adapters and manifold pressure.
+          </p>
+          <span class="module-footer">
+            Concept / active development <span>↗</span>
+          </span>
+        </article>
+        <article class="module-card">
+          <div class="module-top">
+            <span class="status">In development</span>
+            <span class="module-index">04</span>
+          </div>
+          <h3>KRT2 Remote</h3>
+          <p>Planned interface for remote control of a KRT2 radio.</p>
+          <span class="module-footer">
+            Concept / active development <span>↗</span>
+          </span>
+        </article>
+        <article class="module-card">
+          <div class="module-top">
+            <span class="status">In development</span>
+            <span class="module-index">05</span>
+          </div>
+          <h3>ESP32 Gateway</h3>
+          <p>
+            Planned DroneCAN to Wi-Fi/USB networking bridge using
+            Cannelloni-compatible transport.
+          </p>
+          <span class="module-footer">
+            Concept / active development <span>↗</span>
+          </span>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section-alt">
+    <div class="container split">
+      <div>
+        <div class="section-heading">
+          <span class="eyebrow">OPEN BY DESIGN</span>
+          <h2>A license for shared progress.</h2>
+          <p>
+            The planned hardware design files will use CERN-OHL-W-2.0 when
+            published. Firmware is planned under GPL-3.0-only, with
+            documentation under CC BY-SA 4.0.
+          </p>
+        </div>
+        <p class="fine-print">
+          A license choice does not mean the design files are currently
+          available. Publication status will be tracked transparently.
+        </p>
+        <a class="text-link" href="/docs/licensing/">
+          Read the licensing approach →
+        </a>
+      </div>
+      <div class="callout">
+        <span class="eyebrow">IMPORTANT</span>
+        <h3>Experimental avionics.</h3>
+        <p>
+          No hardware module described here is claimed to be certified,
+          flight-approved, or ready for installation. Independent verification
+          and applicable aviation requirements remain essential.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

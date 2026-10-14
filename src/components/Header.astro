@@ -1,0 +1,72 @@
+---
+import Brand from './Brand.astro';
+---
+
+<header class="site-header">
+  <div class="container navwrap">
+    <Brand />
+    <nav aria-label="Main navigation" class="desktop-nav">
+      <a class="" href="/app/">
+        App
+      </a>
+      <a class="" href="/hardware/">
+        Hardware
+      </a>
+      <a class="" href="/docs/">
+        Documentation
+      </a>
+      <a class="" href="https://community.stork-nav.app">
+        Community
+      </a>
+    </nav>
+    <div class="nav-actions">
+      <button
+        aria-label="Toggle color theme"
+        class="theme-toggle"
+        title="Toggle color theme"
+        type="button"
+      >
+        <span class="theme-icon">◐</span>
+      </button>
+      <button
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        aria-label="Open navigation"
+        class="menu-toggle"
+        type="button"
+      >
+        ☰
+      </button>
+    </div>
+  </div>
+  <nav
+    aria-label="Mobile navigation"
+    class="mobile-nav"
+    hidden=""
+    id="mobile-nav"
+  >
+    <a class="" href="/app/">
+      App
+    </a>
+    <a class="" href="/hardware/">
+      Hardware
+    </a>
+    <a class="" href="/docs/">
+      Documentation
+    </a>
+    <a class="" href="https://community.stork-nav.app">
+      Community
+    </a>
+  </nav>
+</header>
+<script is:inline>
+  document.querySelectorAll('.site-header nav a').forEach((a) => {
+    a.classList.toggle(
+      'active',
+      a.origin === location.origin &&
+        (a.pathname === '/'
+          ? location.pathname === '/'
+          : location.pathname.startsWith(a.pathname)),
+    );
+  });
+</script>

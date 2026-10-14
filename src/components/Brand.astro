@@ -1,0 +1,52 @@
+---
+const { footer = false } = Astro.props;
+---
+
+<a
+  class:list={['stork-brand', { 'stork-brand-footer': footer }]}
+  href="/"
+  aria-label="STORK home"
+>
+  <span class="stork-logo" aria-hidden="true">
+    <img src="/assets/stork-icon-double.png" alt="" width="2103" height="748" />
+  </span>
+</a>
+
+<style>
+  .stork-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .stork-logo {
+    display: block;
+    width: 96px;
+    aspect-ratio: 1051.5 / 748;
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .stork-logo img {
+    display: block;
+    width: 200%;
+    max-width: none;
+    height: auto;
+  }
+
+  :global([data-theme='light']) .stork-logo img {
+    /* Crop past the divider between the two logo variants. */
+    width: 202%;
+    margin-left: -102%;
+  }
+
+  .stork-brand-footer .stork-logo {
+    width: 160px;
+  }
+
+  @media (max-width: 760px) {
+    .stork-logo {
+      width: 80px;
+    }
+  }
+</style>

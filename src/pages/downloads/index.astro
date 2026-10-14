@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={'Downloads \u2014 STORK'}
+  description={
+    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
+  }
+>
+  <section class="page-hero container">
+    <span class="eyebrow">DOWNLOADS</span>
+    <h1>
+      Get started
+      <br />
+      <span class="gradient-text">with STORK.</span>
+    </h1>
+    <p class="lead">
+      Follow the Android app's development and access its source. Official
+      distribution channels will appear here as they become available.
+    </p>
+  </section>
+  <section class="section">
+    <div class="container download-grid">
+      <article class="download-card">
+        <span class="eyebrow">AVAILABLE NOW</span>
+        <h2>Source code</h2>
+        <p>
+          Explore the Flutter/Dart application, inspect the implementation, or
+          contribute changes.
+        </p>
+        <a
+          class="btn primary"
+          href="https://github.com/jobes/stork"
+          rel="noopener"
+          target="_blank"
+        >
+          Open GitHub repository ↗
+        </a>
+      </article>
+      <article class="download-card muted">
+        <span class="eyebrow">PLANNED</span>
+        <h2>Google Play</h2>
+        <p>
+          Public Google Play distribution is planned but not yet announced. No
+          store listing is linked until it is live.
+        </p>
+        <span class="disabled-cta">Coming later</span>
+      </article>
+      <article class="download-card muted">
+        <span class="eyebrow">NOT YET RELEASED</span>
+        <h2>Hardware files</h2>
+        <p>
+          Editable schematics, PCB designs and manufacturing packages will be
+          linked once a module is ready for publication.
+        </p>
+        <span class="disabled-cta">In development</span>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
