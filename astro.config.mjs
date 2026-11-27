@@ -20,6 +20,8 @@ export default defineConfig({
           items: [
             'docs/getting-started',
             'docs/navigation',
+            'docs/app-features',
+            'docs/data-sources',
             'docs/traffic',
             'docs/hardware-architecture',
             'docs/licensing',

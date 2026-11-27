@@ -1,0 +1,82 @@
+---
+// Provider links belong next to the feature they supply, not only in the index.
+const notes = {
+  maps: [
+    'Map data: ',
+    {
+      text: '© OpenStreetMap contributors',
+      url: 'https://www.openstreetmap.org/copyright',
+    },
+    ', with vector tiles from ',
+    { text: 'Protomaps', url: 'https://protomaps.com/' },
+    ' and terrain elevation from ',
+    { text: 'Mapterhorn', url: 'https://mapterhorn.com/' },
+    '.',
+  ],
+  aeronautical: [
+    'Airport, airspace and frequency data: ',
+    { text: 'openAIP', url: 'https://www.openaip.net/' },
+    '.',
+  ],
+  activity: [
+    'Airspace activity: ',
+    { text: 'LPS SR', url: 'https://gis.lps.sk/' },
+    ' in Slovakia and ',
+    { text: 'ŘLP ČR / AMC ČR', url: 'https://aup.rlp.cz/' },
+    ' in Czechia.',
+  ],
+  weather: [
+    'Forecasts delivered by ',
+    { text: 'Open-Meteo', url: 'https://open-meteo.com/en/docs/dwd-api' },
+    ', using the ICON EU Native model from ',
+    {
+      text: 'Deutscher Wetterdienst (DWD)',
+      url: 'https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html',
+    },
+    '.',
+  ],
+  traffic: [
+    'Traffic positions: ',
+    { text: 'OGN', url: 'https://www.glidernet.org/' },
+    ', ',
+    { text: 'PureTrack', url: 'https://puretrack.io/' },
+    ' or your local GDL90 receiver. Aircraft identification: ',
+    { text: 'OGN Device Database', url: 'https://ddb.glidernet.org/' },
+    '.',
+  ],
+};
+type Topic = keyof typeof notes;
+interface Props {
+  topics: readonly Topic[];
+}
+const { topics } = Astro.props;
+---
+
+{topics.map((topic) => (
+  <p class="data-attribution">
+    {notes[topic].map((part) =>
+      typeof part === 'string' ? (
+        part
+      ) : (
+        <a href={part.url} target="_blank" rel="noopener">
+          {part.text}
+        </a>
+      ),
+    )}
+  </p>
+))}
+
+<style>
+  .data-attribution {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    margin: 12px 0 18px;
+  }
+  .data-attribution a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+</style>

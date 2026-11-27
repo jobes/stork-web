@@ -21,6 +21,7 @@ Generated output, dependencies, and the npm lockfile are excluded.
 
 - Public pages: `src/pages/`
 - Documentation: `src/content/docs/*.md` (Starlight content collection)
+- App feature catalog: `src/data/app-features.ts` (implementation summaries and source documentation links)
 - Hardware registry: `src/data/hardware.ts`
 - Roadmap registry: `src/data/roadmap.ts`
 - Shared header/footer and layout: `src/components/`, `src/layouts/`
@@ -43,7 +44,9 @@ Run `npm run build` to generate the static site and its Pagefind search index.
 
 ## Editorial status
 
-This is a structural migration, **not** a completed technical accuracy audit. Existing marketing copy and documentation need review against the Android source and hardware development state before publishing. Do not treat the current docs as a certified flight manual.
+The home page, app feature catalog and app feature guide were reviewed against the local STORK implementation and published `jobes/stork` documentation on 27 November 2026. Keep feature summaries tied to their source documentation, and distinguish implementation from binary release availability. Live weather, traffic and aeronautical data have connectivity and coverage limits.
+
+This review does not establish hardware availability or certification, and is not a complete audit of the remaining site. Recheck hardware claims and distribution links before publication. Do not treat the current docs as a certified flight manual.
 
 ## Licensing
 

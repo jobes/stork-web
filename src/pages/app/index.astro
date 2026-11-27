@@ -1,136 +1,161 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { appFeatures } from '../../data/app-features';
+import DataAttribution from '../../components/DataAttribution.astro';
 ---
 
 <BaseLayout
-  title={'Android flight navigation \u2014 STORK'}
-  description={
-    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
-  }
+  title="Android flight navigation — STORK"
+  description="Explore STORK features: offline vector maps, route forecasts, airspace, traffic, custom instruments, DroneCAN telemetry, VHF radio and flight logging."
 >
-  <section class="page-hero container">
+  <section class="page-hero container app-intro">
     <span class="eyebrow">THE ANDROID APPLICATION</span>
     <h1>
-      Your flight.
+      Flight tools.
       <br />
-      <span class="gradient-text">Your perspective.</span>
+      <span class="gradient-text">On your terms.</span>
     </h1>
     <p class="lead">
-      A standalone GPS navigation app with a map-first interface, configurable
-      flight data, and an evolving set of connectivity options.
+      Flight navigation, route weather and connected instruments in one
+      map-first interface. Explore the capabilities implemented in the
+      open-source STORK application.
     </p>
     <div class="actions">
-      <a class="btn primary" href="/downloads/">
-        Get STORK →
+      <a class="btn primary" href="/docs/getting-started/">
+        Get started
       </a>
-      <a
-        class="btn outline"
-        href="https://github.com/jobes/stork"
-        rel="noopener"
-        target="_blank"
-      >
-        Browse source ↗
+      <a class="btn outline" href="/downloads/">
+        Source &amp; availability
       </a>
     </div>
+    <nav class="feature-jump-links" aria-label="App features">
+      {appFeatures.map((feature) => (
+        <a href={`#${feature.id}`}>{feature.label}</a>
+      ))}
+    </nav>
   </section>
-  <section class="section">
-    <div class="container app-showcase">
-      <div class="app-image">
-        <img
-          alt="STORK navigation in light mode"
-          src="/assets/navigation-light.webp"
-        />
-      </div>
-      <div class="app-copy">
-        <div class="section-heading">
-          <span class="eyebrow">MAP-FIRST EXPERIENCE</span>
-          <h2>Navigation without the clutter.</h2>
-          <p>
-            A moving map, clear heading information and configurable data
-            widgets help you focus on flying.
-          </p>
-        </div>
-        <ul class="check-list">
-          <li>Offline-capable map data</li>
-          <li>Waypoints and route navigation</li>
-          <li>Airspace visualization</li>
-          <li>Configurable flight data widgets</li>
-          <li>Flight logging and flight information</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+
   <section class="section section-alt">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">TRAFFIC &amp; AWARENESS</span>
-        <h2>Know what is around you.</h2>
-        <p>
-          STORK includes traffic-related capabilities and configurable awareness
-          tools. Availability depends on the configured data source and
-          connectivity.
-        </p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon">◉</div>
-          <h3>Traffic sources</h3>
-          <p>
-            Support for OGN, PureTrack and local GDL90/UDP receiver workflows,
-            subject to setup and connectivity.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">◇</div>
-          <h3>Collision prediction</h3>
-          <p>
-            Configurable 3D trajectory prediction and warning thresholds in the
-            traffic settings.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">≋</div>
-          <h3>Filtering controls</h3>
-          <p>
-            Tune horizontal and vertical traffic filtering to suit your use
-            case.
-          </p>
-        </article>
-      </div>
-      <div class="screens-pair showcase-pair">
-        <img
-          alt="STORK traffic settings in light mode with account details removed"
-          src="/assets/traffic-light.webp"
-        />
-        <img
-          alt="STORK traffic settings in dark mode with account details removed"
-          src="/assets/traffic-dark.webp"
-        />
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container split">
+    <div class="container split app-modes">
       <div>
         <div class="section-heading">
-          <span class="eyebrow">INTEGRATION</span>
-          <h2>Designed to connect.</h2>
+          <span class="eyebrow">A MAP-FIRST EXPERIENCE</span>
+          <h2>
+            A familiar view.
+            <br />
+            In light or dark.
+          </h2>
           <p>
-            STORK already includes DroneCAN-related telemetry capabilities. The
-            broader family of custom avionics modules is still in development.
+            Keep your route and flight information together. Arrange the widgets
+            you need, choose your units and switch between light and dark
+            interfaces.
           </p>
         </div>
-        <a class="text-link" href="/hardware/">
-          Explore the hardware roadmap →
+        <DataAttribution topics={['maps', 'aeronautical']} />
+        <a class="text-link" href="/docs/app-features/">
+          Read the feature guide
+        </a>
+      </div>
+      <div class="screens-pair">
+        <img
+          src="/assets/navigation-light.webp"
+          alt="STORK light interface with a moving map and flight widgets"
+          width="991"
+          height="1536"
+          loading="lazy"
+        />
+        <img
+          src="/assets/navigation-dark.webp"
+          alt="STORK dark interface with a moving map and flight widgets"
+          width="987"
+          height="1536"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">EXPLORE THE CAPABILITIES</span>
+        <h2>
+          From your first waypoint
+          <br />
+          to your flight record.
+        </h2>
+        <p>
+          Some features work with local data. Live information needs a
+          configured source; connected instruments need compatible equipment.
+        </p>
+      </div>
+      <p class="app-data-credit">
+        Maps, weather, airspace and traffic come from different providers.{' '}
+        <a class="text-link" href="/docs/data-sources/">
+          See data sources &amp; attribution
+        </a>
+        .
+      </p>
+      <div class="app-feature-grid">
+        {appFeatures.map((feature) => (
+          <article class="app-feature" id={feature.id}>
+            <div class="app-feature-heading">
+              <span class="eyebrow">{feature.label}</span>
+              <h3>{feature.title}</h3>
+            </div>
+            <div class="app-feature-copy">
+              <p>{feature.description}</p>
+              <DataAttribution topics={feature.dataTopics} />
+              <a
+                class="text-link"
+                href={`https://github.com/jobes/stork/blob/main/documentation/features/${feature.source}`}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${feature.label}: technical documentation`}
+              >
+                Technical documentation
+              </a>
+            </div>
+            <ul>
+              {feature.details.map((detail) => (
+                <li>{detail}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container split">
+      <div class="section-heading">
+        <span class="eyebrow">KNOW BEFORE YOU START</span>
+        <h2>
+          Open development.
+          <br />
+          Clear expectations.
+        </h2>
+        <p>
+          These are source-code capabilities, not a guarantee of a public binary
+          release or of service coverage in your area. Check setup requirements,
+          map freshness and data availability before use.
+        </p>
+        <a class="text-link" href="/docs/getting-started/">
+          Read the setup guide
         </a>
       </div>
       <div class="callout">
-        <span class="eyebrow">A NOTE ON SAFETY</span>
-        <h3>Situational awareness, not certification.</h3>
+        <span class="eyebrow">SAFETY &amp; LIMITATIONS</span>
+        <h3>Supplemental situational awareness.</h3>
         <p>
-          STORK is not presented as certified avionics. Always use appropriate
-          approved or required flight instruments and verify data independently.
+          STORK is not certified avionics. Forecasts, airspace status and
+          traffic may be incomplete or unavailable. Verify information against
+          appropriate official sources and use the required flight instruments.
         </p>
+        <a class="text-link" href="/docs/safety/">
+          Read the safety guidance
+        </a>
       </div>
     </div>
   </section>

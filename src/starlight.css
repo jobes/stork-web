@@ -1,32 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
 :root {
-  --sl-font: 'DM Sans', system-ui, sans-serif;
-  --sl-color-accent-low: #202d3b;
-  --sl-color-accent: #74b0f2;
-  --sl-color-accent-high: #9bc8ff;
-  --sl-color-white: #e9eef4;
-  --sl-color-gray-1: #e9eef4;
-  --sl-color-gray-2: #a3afbb;
+  --sl-font: 'Roboto', system-ui, sans-serif;
+  --sl-color-accent-low: #232323;
+  --sl-color-accent: #80cee4;
+  --sl-color-accent-high: #80cee4;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #ffffff;
+  --sl-color-gray-2: #d1d5db;
   --sl-color-gray-3: #8493a3;
-  --sl-color-gray-4: #2d3946;
-  --sl-color-gray-5: #1b242e;
-  --sl-color-gray-6: #151c24;
-  --sl-color-black: #10151b;
+  --sl-color-gray-4: #505050;
+  --sl-color-gray-5: #181818;
+  --sl-color-gray-6: #121212;
+  --sl-color-black: #000000;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #e5ecf5;
-  --sl-color-accent: #245b8c;
-  --sl-color-accent-high: #396a96;
-  --sl-color-white: #202a36;
-  --sl-color-gray-1: #202a36;
-  --sl-color-gray-2: #596a7c;
-  --sl-color-gray-3: #596a7c;
-  --sl-color-gray-4: #dbe1e9;
-  --sl-color-gray-5: #eef1f5;
-  --sl-color-gray-6: #f6f7fa;
-  --sl-color-gray-7: #f6f7fa;
+  --sl-color-accent-low: #e6eff3;
+  --sl-color-accent: #12647b;
+  --sl-color-accent-high: #12647b;
+  --sl-color-white: #182934;
+  --sl-color-gray-1: #182934;
+  --sl-color-gray-2: #526976;
+  --sl-color-gray-3: #526976;
+  --sl-color-gray-4: #d4e0e5;
+  --sl-color-gray-5: #edf3f6;
+  --sl-color-gray-6: #f6f9fb;
+  --sl-color-gray-7: #f6f9fb;
   --sl-color-black: #fff;
 }
 
@@ -37,7 +37,7 @@ h4,
 h5,
 h6,
 .site-title {
-  font-family: 'Space Grotesk', var(--sl-font);
+  font-family: 'Roboto', var(--sl-font);
 }
 
 /* Fit the full brand artwork within the documentation header. */

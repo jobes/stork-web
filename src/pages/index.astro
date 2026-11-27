@@ -1,224 +1,417 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RouteDiagram from '../components/RouteDiagram.astro';
+import DataCredits from '../components/DataCredits.astro';
+import DataAttribution from '../components/DataAttribution.astro';
+import '../styles/home.css';
+
+const flightTools = [
+  {
+    label: 'Navigation & offline maps',
+    title: 'Plot it. Save it. Fly it.',
+    text: 'Build waypoint routes, save favourite places and download vector maps before departure. Follow your position with ETA, ETE and automatic waypoint advancement.',
+    href: '/docs/navigation/',
+    link: 'Navigation guide',
+    dataTopics: ['maps', 'aeronautical'],
+  },
+  {
+    label: 'Weather along the route',
+    title: 'Account for the wind.',
+    text: 'Check forecast wind at your planned altitude and arrival time. Wind-adjusted ETA and aircraft-specific wind and gust limits bring weather into the plan.',
+    href: '/app/#weather',
+    link: 'Flight forecast features',
+    dataTopics: ['weather'],
+  },
+  {
+    label: 'Traffic & airspace',
+    title: 'Put the surroundings in context.',
+    text: 'Inspect airports and airspace information. Combine available traffic sources with configurable filtering and predictive collision warnings. Active-airspace integrations cover Slovakia and Czechia.',
+    href: '/docs/traffic/',
+    link: 'Traffic sources & limitations',
+    dataTopics: ['aeronautical', 'activity', 'traffic'],
+  },
+  {
+    label: 'Instruments & flight records',
+    title: 'Arrange the cockpit. Keep the flight.',
+    text: 'Drag and resize instrument widgets around your map. Automatic flight logging stores your track and available telemetry, with statistics and GPX export after landing.',
+    href: '/app/#logging',
+    link: 'Explore flight records',
+    dataTopics: [],
+  },
+] as const;
 ---
 
 <BaseLayout
-  title={'Open avionics. Your aircraft. Your rules. \u2014 STORK'}
-  description={
-    'STORK \u2014 open-source Android flight navigation and an evolving open avionics ecosystem.'
-  }
+  title="STORK — Open-source flight navigation"
+  description="Independent, open-source flight navigation. Offline maps, route forecasts, traffic awareness and connected instruments. Open source, from map to cockpit."
 >
-  <section class="hero container">
-    <div class="hero-copy">
-      <div class="pill">
-        <span class="live-dot"></span> OPEN-SOURCE AVIATION ECOSYSTEM
-      </div>
-      <h1>
-        Open avionics.
-        <br />
-        <span class="gradient-text">Your aircraft.</span>
-        <br />
-        Your rules.
-      </h1>
-      <p class="lead">
-        STORK brings independent Android flight navigation together with a
-        growing family of open hardware modules. Designed for pilots who want to
-        understand, connect, and shape their cockpit.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="/hardware/">
-          Explore the ecosystem <span>↗</span>
-        </a>
-        <a
-          class="btn outline"
-          href="https://github.com/jobes/stork"
-          rel="noopener"
-          target="_blank"
-        >
-          View on GitHub ↗
-        </a>
-      </div>
-      <div class="hero-metrics">
-        <div>
-          <strong>Android</strong>
-          <span>Flight navigation</span>
-        </div>
-        <div>
-          <strong>DroneCAN</strong>
-          <span>Connected telemetry</span>
-        </div>
-        <div>
-          <strong>Open source</strong>
-          <span>Built to be extended</span>
+  <section class="heading-hero" aria-labelledby="home-title">
+    <div class="container heading-layout">
+      <div class="heading-copy">
+        <p class="technical-label hero-kicker">Open-source flight navigation</p>
+        <h1 id="home-title">
+          Your cockpit.
+          <br />
+          <span>All in view.</span>
+        </h1>
+        <p class="heading-description">
+          Maps, route weather and aircraft data in one open-source application.
+          Built for glider and aircraft pilots.
+        </p>
+        <div class="heading-actions">
+          <a class="flight-button" href="/app/">
+            Discover STORK
+          </a>
+          <a class="quiet-link" href="/docs/getting-started/">
+            Read the guide
+          </a>
         </div>
       </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-halo"></div>
-      <div class="phone-shell">
-        <img
-          alt="STORK navigation app displaying a three-dimensional map with airspace overlays and flight instrument widgets"
-          src="/assets/navigation-dark.webp"
-        />
-      </div>
+      <figure class="navigation-view" data-display="dark">
+        <div class="view-toolbar">
+          <span class="technical-label">Inside STORK</span>
+          <div
+            class="display-controls"
+            role="group"
+            aria-label="App screenshot appearance"
+          >
+            <button
+              type="button"
+              data-display-mode="light"
+              aria-pressed="false"
+            >
+              Light
+            </button>
+            <button type="button" data-display-mode="dark" aria-pressed="true">
+              Dark
+            </button>
+          </div>
+        </div>
+        <div class="navigation-capture">
+          <img
+            class="capture-dark"
+            src="/assets/navigation-dark.webp"
+            width="987"
+            height="1536"
+            fetchpriority="high"
+            alt="Actual STORK dark interface: a moving map of Terlet and Deelen, airspace boundaries and flight instrument widgets"
+          />
+          <img
+            class="capture-light"
+            src="/assets/navigation-light.webp"
+            width="991"
+            height="1536"
+            alt="Actual STORK light interface: airport and airspace overlays with heading, speed, altitude and vertical-speed widgets"
+          />
+        </div>
+        <figcaption>
+          <span>Actual app interface</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">ONE CONNECTED SYSTEM</span>
-        <h2>From the map to the machine.</h2>
+
+  <section class="editorial-section container flight-tools" id="flight-tools">
+    <div class="editorial-heading">
+      <p class="technical-label">The flight toolkit</p>
+      <h2>
+        Before takeoff.
+        <br />
+        <span>Beyond the map.</span>
+      </h2>
+      <p>
+        There’s a lot to keep track of in a small cockpit. Start with a map. Add
+        the information your flight calls for.
+      </p>
+      <a class="underlined-link" href="/app/">
+        See every app feature
+      </a>
+    </div>
+    <div class="tool-index">
+      {flightTools.map((tool, index) => (
+        <details class="tool-entry" open={index === 0}>
+          <summary>
+            {tool.label}
+            <span class="disclosure-mark" aria-hidden="true"></span>
+          </summary>
+          <div class="tool-body">
+            <h3>{tool.title}</h3>
+            <p>{tool.text}</p>
+            <DataAttribution topics={tool.dataTopics} />
+            <a class="underlined-link" href={tool.href}>
+              {tool.link}
+            </a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="weather-feature" id="weather">
+    <div class="container weather-feature-top">
+      <p class="technical-label">Route forecast</p>
+      <h2>
+        The wind is part
+        <br />
+        of <span>the route.</span>
+      </h2>
+      <div class="weather-intro">
         <p>
-          STORK is more than a navigation screen. The vision is an extensible
-          ecosystem where navigation and aircraft data come together.
+          Forecasts from{' '}
+          <a
+            class="underlined-link"
+            href="https://open-meteo.com/en/docs/dwd-api"
+            target="_blank"
+            rel="noopener"
+          >
+            Open-Meteo
+          </a>
+          using{' '}
+          <a
+            class="underlined-link"
+            href="https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html"
+            target="_blank"
+            rel="noopener"
+          >
+            DWD’s ICON EU Native model
+          </a>
+          show the weather along your route at your planned altitude and arrival
+          time.
+        </p>
+        <a class="underlined-link" href="/app/#weather">
+          Explore route weather
+        </a>
+      </div>
+    </div>
+    <div class="container route-illustration">
+      <RouteDiagram />
+      <p class="diagram-caption technical-label">
+        Route forecast workflow · schematic illustration
+      </p>
+    </div>
+    <div class="container weather-facts">
+      <div>
+        <h3>Altitude matters.</h3>
+        <p>
+          Wind and temperature at planned altitude. Surface gusts and
+          precipitation at route points.
         </p>
       </div>
-      <div aria-label="STORK ecosystem architecture" class="ecosystem">
-        <div class="eco-node eco-app">
-          <div class="eco-symbol">▣</div>
-          <strong>STORK Android</strong>
-          <span>Navigation · instruments · flight data</span>
-          <small>APPLICATION</small>
-        </div>
-        <div class="eco-line">
-          <span>Wi-Fi / USB</span>
-        </div>
-        <div class="eco-node eco-gateway">
-          <div class="eco-symbol">⇄</div>
-          <strong>ESP32 Gateway</strong>
-          <span>CAN ↔ network bridge</span>
-          <small>IN DEVELOPMENT</small>
-        </div>
-        <div class="eco-line">
-          <span>DroneCAN</span>
-        </div>
-        <div class="eco-stack">
-          <div class="eco-node">
-            <strong>Airspeed</strong>
-            <span>Differential pressure · IAS</span>
-          </div>
-          <div class="eco-node">
-            <strong>Airpressure</strong>
-            <span>Barometric altitude input</span>
-          </div>
-          <div class="eco-node">
-            <strong>Engine monitoring</strong>
-            <span>Analog &amp; pulse inputs</span>
-          </div>
-          <div class="eco-node">
-            <strong>KRT2 Remote</strong>
-            <span>Radio integration concept</span>
-          </div>
-        </div>
-      </div>
-      <p class="fine-print center">
-        Architecture is a development concept, not a statement of product
-        availability or flight certification.
-      </p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="section-heading">
-        <span class="eyebrow">WHY STORK</span>
-        <h2>Built for the way you fly.</h2>
-        <p>Practical navigation today. A more adaptable cockpit tomorrow.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon">⌖</div>
-          <h3>Independent navigation</h3>
-          <p>
-            An Android-based moving map with configurable flight information,
-            built for real-world flying.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">◈</div>
-          <h3>Offline-first maps</h3>
-          <p>
-            Keep navigating with locally available map data when connectivity is
-            limited.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">◎</div>
-          <h3>Traffic awareness</h3>
-          <p>
-            Integrations for supported traffic sources and configurable
-            collision prediction tools.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">⌁</div>
-          <h3>Hardware that speaks</h3>
-          <p>
-            A planned modular avionics family designed around open interfaces
-            and DroneCAN.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">◫</div>
-          <h3>Your instruments</h3>
-          <p>
-            Customize the information visible on the screen, from flight data to
-            connected telemetry.
-          </p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">⌘</div>
-          <h3>Open by design</h3>
-          <p>
-            Source code you can inspect, learn from, and contribute to. Hardware
-            designs will be released as they become ready.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="section section-alt">
-    <div class="container split">
       <div>
-        <div class="section-heading">
-          <span class="eyebrow">REAL APP. REAL COCKPIT.</span>
-          <h2>A clear view in light or dark.</h2>
-          <p>
-            STORK adapts to different lighting conditions with legible
-            instrument widgets and a map-first interface.
-          </p>
-        </div>
-        <a class="text-link" href="/app/">
-          Discover the Android app →
-        </a>
+        <h3>Timing matters.</h3>
+        <p>
+          Planned departure, waypoint altitudes and wind-adjusted arrival
+          estimates.
+        </p>
       </div>
-      <div class="screens-pair">
-        <img
-          alt="STORK light navigation mode"
-          src="/assets/navigation-light.webp"
-        />
-        <img
-          alt="STORK dark navigation mode"
-          src="/assets/navigation-dark.webp"
-        />
+      <div>
+        <h3>Your aircraft matters.</h3>
+        <p>
+          Aircraft-specific wind and gust limits highlight forecast exceedances.
+        </p>
       </div>
     </div>
+    <p class="container weather-source">
+      Precipitation radar imagery from{' '}
+      <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">
+        RainViewer
+      </a>
+      is available as a map layer. Internet required to fetch data. Planning aid
+      only; local conditions may differ.
+    </p>
   </section>
-  <section class="section">
-    <div class="container cta">
-      <span class="eyebrow">BUILD WITH US</span>
-      <h2>The cockpit is yours to shape.</h2>
+
+  <section class="editorial-section container traffic-feature" id="awareness">
+    <div class="editorial-heading">
+      <p class="technical-label">Traffic awareness</p>
+      <h2>
+        A wider
+        <br />
+        <span>picture.</span>
+      </h2>
       <p>
-        Explore the code, follow development, and help make independent avionics
-        more accessible.
-      </p>
-      <div class="actions centered">
-        <a class="btn primary" href="/docs/">
-          Read the documentation ↗
+        Bring traffic from{' '}
+        <a
+          class="underlined-link"
+          href="https://www.glidernet.org/"
+          target="_blank"
+          rel="noopener"
+        >
+          Open Glider Network (OGN)
         </a>
-        <a class="btn outline" href="https://community.stork-nav.app">
-          Join the community →
+        and{' '}
+        <a
+          class="underlined-link"
+          href="https://puretrack.io/"
+          target="_blank"
+          rel="noopener"
+        >
+          PureTrack
+        </a>{' '}
+        or your local GDL90 receiver into your map. Filter by distance and
+        altitude, with configurable predictive collision warnings.
+      </p>
+      <a class="underlined-link" href="/docs/traffic/">
+        Sources, setup &amp; limitations
+      </a>
+    </div>
+    <div class="source-index">
+      <div>
+        <h3>
+          <a href="https://www.glidernet.org/" target="_blank" rel="noopener">
+            OGN
+          </a>
+        </h3>
+        <p>Open Glider Network</p>
+        <span class="technical-label">Network traffic</span>
+      </div>
+      <div>
+        <h3>
+          <a href="https://puretrack.io/" target="_blank" rel="noopener">
+            PureTrack
+          </a>
+        </h3>
+        <p>Live traffic feed</p>
+        <span class="technical-label">Configured service</span>
+      </div>
+      <div>
+        <h3>GDL90</h3>
+        <p>Local receiver connection</p>
+        <span class="technical-label">UDP traffic</span>
+      </div>
+      <p class="source-limitation">
+        Source coverage and connectivity determine what you see. Traffic
+        awareness supplements visual lookout.
+      </p>
+    </div>
+  </section>
+
+  <section class="connected-feature" id="connected">
+    <div class="container">
+      <div class="connected-heading">
+        <p class="technical-label">Beyond the screen</p>
+        <h2>
+          The cockpit
+          <br />
+          is <span>open.</span>
+        </h2>
+        <p>
+          A map is the starting point. With compatible equipment, STORK also
+          speaks the language of your aircraft.
+        </p>
+      </div>
+      <div class="connection-layout">
+        <div
+          class="connection-drawing"
+          aria-label="Telemetry connection: STORK Android connects through a compatible Cannelloni UDP bridge to DroneCAN instruments"
+        >
+          <div class="connection-app">
+            <span class="technical-label">Navigation application</span>
+            <strong>STORK</strong>
+            <span>Android</span>
+          </div>
+          <div class="connection-wire">
+            <span class="technical-label">Cannelloni / UDP</span>
+            <i aria-hidden="true"></i>
+          </div>
+          <div class="connection-bus">
+            <span class="technical-label">Compatible bridge</span>
+            <strong>DroneCAN</strong>
+            <div class="bus-ports" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+          </div>
+          <p class="technical-label connection-note">
+            Connection architecture · compatible equipment required
+          </p>
+        </div>
+        <div class="instrument-index">
+          <div>
+            <h3>Engine telemetry</h3>
+            <p>
+              RPM, fuel, oil pressure and temperature, CHT and EGT. Gauges with
+              configurable threshold alarms.
+            </p>
+          </div>
+          <div>
+            <h3>Flight instruments</h3>
+            <p>
+              Indicated airspeed, barometric and GPS vertical-speed estimation,
+              plus DroneCAN node diagnostics.
+            </p>
+          </div>
+          <div>
+            <h3>VHF radio</h3>
+            <p>
+              Monitor and control a compatible DroneCAN radio. Discover nearby
+              frequencies and save favourites.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="hardware-horizon">
+        <p>
+          <span class="technical-label">Hardware in development</span> A modular
+          avionics family is taking shape. Follow the proposed architecture and
+          module status.
+        </p>
+        <a class="underlined-link" href="/hardware/">
+          Explore the hardware
+        </a>
+      </div>
+      <p class="hardware-caveat">
+        App protocol support does not imply hardware availability or flight
+        certification.
+      </p>
+    </div>
+  </section>
+
+  <DataCredits />
+
+  <section class="editorial-section container open-invitation">
+    <p class="technical-label">Independent navigation. Open development.</p>
+    <h2>
+      Make it
+      <br />
+      <span>yours.</span>
+    </h2>
+    <div class="invitation-copy">
+      <p>
+        Read the code. Understand the instruments. Help build what comes next.
+      </p>
+      <p>STORK is an evolving open-source project for pilots and makers.</p>
+      <div class="heading-actions">
+        <a
+          class="flight-button"
+          href="https://github.com/jobes/stork"
+          target="_blank"
+          rel="noopener"
+        >
+          Explore the source
+        </a>
+        <a class="quiet-link" href="/docs/">
+          Read the guides
         </a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.navigation-view').forEach((view) => {
+    const controls = view.querySelectorAll<HTMLButtonElement>(
+      '[data-display-mode]',
+    );
+    controls.forEach((button) => {
+      button.addEventListener('click', () => {
+        view.dataset.display = button.dataset.displayMode;
+        controls.forEach((control) =>
+          control.setAttribute('aria-pressed', String(control === button)),
+        );
+      });
+    });
+  });
+</script>

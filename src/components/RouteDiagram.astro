@@ -1,0 +1,84 @@
+<svg
+  class="route-diagram"
+  viewBox="0 0 1100 360"
+  role="img"
+  aria-labelledby="route-title route-description"
+>
+  <title id="route-title">Weather along the route</title>
+  <desc id="route-description">
+    Schematic illustration of departure, en-route weather sampling and arrival.
+    Curved wind lines pass across a route; no live forecast or flight data is
+    shown.
+  </desc>
+  <defs>
+    <pattern
+      id="route-grid"
+      width="40"
+      height="40"
+      patternUnits="userSpaceOnUse"
+    >
+      <path
+        d="M 40 0 L 0 0 0 40"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="0.5"
+        opacity="0.16"
+      />
+    </pattern>
+  </defs>
+  <rect width="1100" height="360" fill="url(#route-grid)" />
+  <g
+    class="wind-lines"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1"
+    opacity="0.25"
+  >
+    <path d="M260 -20 C210 90 390 120 300 220 S260 300 300 380" />
+    <path d="M300 -20 C250 90 430 120 340 220 S300 300 340 380" />
+    <path d="M340 -20 C290 90 470 120 380 220 S340 300 380 380" />
+    <path d="M680 -20 C630 90 810 120 720 220 S680 300 720 380" />
+    <path d="M720 -20 C670 90 850 120 760 220 S720 300 760 380" />
+    <path d="M760 -20 C710 90 890 120 800 220 S760 300 800 380" />
+  </g>
+  <path
+    d="M100 242 L480 118 L970 205"
+    class="route-track"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+  />
+  <g fill="currentColor">
+    <circle cx="100" cy="242" r="5" />
+    <circle cx="970" cy="205" r="5" />
+  </g>
+  <g fill="none" stroke="currentColor">
+    <circle cx="100" cy="242" r="17" />
+    <circle cx="970" cy="205" r="17" />
+    <circle cx="480" cy="118" r="8" />
+    <circle cx="480" cy="118" r="24" opacity="0.3" />
+  </g>
+  <g class="forecast-points" fill="currentColor">
+    <circle cx="245" cy="195" r="3" />
+    <circle cx="375" cy="152" r="3" />
+    <circle cx="650" cy="148" r="3" />
+    <circle cx="820" cy="178" r="3" />
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1.5">
+    <path d="M246 160 v-35 m0 0 l-7 9 m7 -9 l7 9 M376 116 v-35 m0 0 l-7 9 m7 -9 l7 9 M650 112 v-35 m0 0 l-7 9 m7 -9 l7 9 M820 141 v-35 m0 0 l-7 9 m7 -9 l7 9" />
+  </g>
+  <g class="route-labels" fill="currentColor">
+    <text x="100" y="303" text-anchor="middle">
+      DEPARTURE
+    </text>
+    <text x="480" y="62" text-anchor="middle">
+      EN ROUTE
+    </text>
+    <text x="970" y="267" text-anchor="middle">
+      ARRIVAL
+    </text>
+  </g>
+  <g fill="currentColor" transform="translate(568 134) rotate(100)">
+    <path d="M0 -18 L4 -3 L17 7 L17 11 L4 7 L3 17 L8 21 L8 24 L0 21 L-8 24 L-8 21 L-3 17 L-4 7 L-17 11 L-17 7 L-4 -3 Z" />
+  </g>
+</svg>

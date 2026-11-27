@@ -4,7 +4,9 @@ description: 'STORK — open-source Android flight navigation and an evolving op
 order: 3
 ---
 
-STORK includes traffic settings for OGN, PureTrack and local GDL90/UDP reception workflows, alongside configurable traffic filtering and collision prediction.
+STORK includes traffic settings for [Open Glider Network (OGN)](https://www.glidernet.org/), [PureTrack](https://puretrack.io/) and local GDL90/UDP reception workflows, alongside configurable traffic filtering and collision prediction.
+
+Aircraft identification and registration details use the [OGN Device Database](https://ddb.glidernet.org/). GDL90 traffic comes from your connected receiver; GDL90 is a data format rather than a central provider.
 
 ## Configurable parameters
 

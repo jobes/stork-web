@@ -4,6 +4,15 @@ import Brand from './Brand.astro';
 
 <header class="site-header">
   <div class="container navwrap">
+    <button
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+      aria-label="Open navigation"
+      class="menu-toggle"
+      type="button"
+    >
+      ☰
+    </button>
     <Brand />
     <nav aria-label="Main navigation" class="desktop-nav">
       <a class="" href="/app/">
@@ -15,8 +24,8 @@ import Brand from './Brand.astro';
       <a class="" href="/docs/">
         Documentation
       </a>
-      <a class="" href="https://community.stork-nav.app">
-        Community
+      <a class="" href="/docs/contributing/">
+        Contribute
       </a>
     </nav>
     <div class="nav-actions">
@@ -28,45 +37,63 @@ import Brand from './Brand.astro';
       >
         <span class="theme-icon">◐</span>
       </button>
-      <button
-        aria-controls="mobile-nav"
-        aria-expanded="false"
-        aria-label="Open navigation"
-        class="menu-toggle"
-        type="button"
-      >
-        ☰
-      </button>
     </div>
   </div>
-  <nav
-    aria-label="Mobile navigation"
-    class="mobile-nav"
-    hidden=""
-    id="mobile-nav"
-  >
-    <a class="" href="/app/">
-      App
-    </a>
-    <a class="" href="/hardware/">
-      Hardware
-    </a>
-    <a class="" href="/docs/">
-      Documentation
-    </a>
-    <a class="" href="https://community.stork-nav.app">
-      Community
-    </a>
-  </nav>
 </header>
+<dialog aria-label="Navigation" class="mobile-menu" id="mobile-nav">
+  <div class="mobile-menu-heading">
+    <span>Navigation</span>
+    <button
+      aria-label="Close navigation"
+      class="mobile-nav-close"
+      type="button"
+      autofocus
+    >
+      <svg
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path
+          d="m6 6 12 12M18 6 6 18"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile navigation" class="mobile-nav">
+    <a href="/app/">App</a>
+    <a href="/hardware/">Hardware</a>
+    <a href="/docs/">Documentation</a>
+    <a href="/docs/contributing/">Contribute</a>
+  </nav>
+  <div class="mobile-menu-settings">
+    <button
+      aria-label="Toggle color theme"
+      class="theme-toggle mobile-theme-toggle"
+      type="button"
+    >
+      <span class="theme-icon" aria-hidden="true">
+        ◐
+      </span>
+      <span>Switch color theme</span>
+    </button>
+  </div>
+</dialog>
 <script is:inline>
-  document.querySelectorAll('.site-header nav a').forEach((a) => {
-    a.classList.toggle(
-      'active',
-      a.origin === location.origin &&
-        (a.pathname === '/'
-          ? location.pathname === '/'
-          : location.pathname.startsWith(a.pathname)),
-    );
-  });
+  document
+    .querySelectorAll('.site-header nav a, .mobile-nav a')
+    .forEach((a) => {
+      a.classList.toggle(
+        'active',
+        a.origin === location.origin &&
+          (a.pathname === '/'
+            ? location.pathname === '/'
+            : location.pathname.startsWith(a.pathname)),
+      );
+    });
 </script>

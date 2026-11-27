@@ -1,0 +1,200 @@
+---
+const groups = [
+  {
+    title: 'Maps & terrain',
+    providers: [
+      {
+        name: '© OpenStreetMap contributors',
+        url: 'https://www.openstreetmap.org/copyright',
+        role: 'geographic map data',
+      },
+      {
+        name: 'Protomaps',
+        url: 'https://protomaps.com/',
+        role: 'base-map vector tiles',
+      },
+      {
+        name: 'Mapterhorn',
+        url: 'https://mapterhorn.com/',
+        role: 'terrain elevation',
+      },
+    ],
+  },
+  {
+    title: 'Forecasts & radar',
+    providers: [
+      {
+        name: 'Open-Meteo',
+        url: 'https://open-meteo.com/en/docs/dwd-api',
+        role: 'forecast API',
+      },
+      {
+        name: 'Deutscher Wetterdienst (DWD)',
+        url: 'https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html',
+        role: 'ICON EU Native forecast model',
+      },
+      {
+        name: 'RainViewer',
+        url: 'https://www.rainviewer.com/',
+        role: 'precipitation radar imagery',
+      },
+    ],
+  },
+  {
+    title: 'Aeronautical information',
+    providers: [
+      {
+        name: 'openAIP',
+        url: 'https://www.openaip.net/',
+        role: 'airports, airspaces, navigation aids and frequencies',
+      },
+      {
+        name: 'LPS SR',
+        url: 'https://gis.lps.sk/',
+        role: 'current Slovak airspace reservations',
+      },
+      {
+        name: 'ŘLP ČR / AMC ČR',
+        url: 'https://aup.rlp.cz/',
+        role: 'Czech airspace use plans and updates',
+      },
+    ],
+  },
+  {
+    title: 'Traffic',
+    providers: [
+      {
+        name: 'Open Glider Network (OGN)',
+        url: 'https://www.glidernet.org/',
+        role: 'aircraft positions',
+      },
+      {
+        name: 'OGN Device Database',
+        url: 'https://ddb.glidernet.org/',
+        role: 'aircraft identification',
+      },
+      {
+        name: 'PureTrack',
+        url: 'https://puretrack.io/',
+        role: 'additional aircraft position feed',
+      },
+    ],
+  },
+];
+---
+
+<section
+  class="container data-credits"
+  id="data-sources"
+  aria-labelledby="data-credits-title"
+>
+  <div class="credits-heading">
+    <div>
+      <p class="technical-label">Data sources</p>
+      <h2 id="data-credits-title">The data behind STORK.</h2>
+    </div>
+    <a class="underlined-link" href="/docs/data-sources/">
+      All sources &amp; how they are used
+    </a>
+  </div>
+  <div class="credits-grid">
+    {groups.map((group) => (
+      <div class="credits-group">
+        <h3>{group.title}</h3>
+        <ul>
+          {group.providers.map((provider) => (
+            <li>
+              <a href={provider.url} target="_blank" rel="noopener">
+                {provider.name}
+              </a>
+              <span> — {provider.role}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="credits-note">
+    Local GDL90 traffic comes from your connected receiver. Flight and engine
+    readings come from your device and compatible onboard instruments.
+  </p>
+</section>
+
+<style>
+  #data-credits-title {
+    scroll-margin-top: 120px;
+  }
+  .data-credits {
+    padding-block: 75px 15px;
+  }
+  .credits-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+  .credits-heading p {
+    margin: 0 0 12px;
+  }
+  .credits-heading h2 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .credits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 70px;
+  }
+  .credits-group {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .credits-group h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 12px;
+  }
+  .credits-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .credits-group li {
+    font-size: 0.9375rem;
+    margin-block: 9px;
+    color: var(--muted);
+  }
+  .credits-group a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+  }
+  .credits-group a:hover {
+    text-decoration-color: currentColor;
+  }
+  .credits-note {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin: 28px 0 0;
+    max-width: 850px;
+  }
+  @media (max-width: 760px) {
+    .data-credits {
+      padding-block: 50px 5px;
+    }
+    .credits-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .credits-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+  }
+</style>
