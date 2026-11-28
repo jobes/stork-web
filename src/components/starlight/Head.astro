@@ -1,0 +1,17 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+import StructuredData from '../StructuredData.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<DefaultHead />
+{entry.id !== '404' && (
+  <StructuredData
+    title={entry.data.title}
+    description={entry.data.description ?? ''}
+    canonical={canonical}
+    reviewedAt={entry.data.reviewedAt}
+  />
+)}

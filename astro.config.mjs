@@ -4,12 +4,17 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://stork-nav.app',
   output: 'static',
+  build: { inlineStylesheets: 'never' },
   trailingSlash: 'always',
   redirects: { '/roadmap/': '/docs/roadmap/' },
   integrations: [
     starlight({
       title: 'STORK',
-      components: { SiteTitle: './src/components/starlight/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/components/starlight/SiteTitle.astro',
+        Head: './src/components/starlight/Head.astro',
+        MarkdownContent: './src/components/starlight/MarkdownContent.astro',
+      },
       favicon: '/assets/favicon.svg',
       customCss: ['./src/starlight.css'],
       sidebar: [

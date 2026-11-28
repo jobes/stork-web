@@ -1,6 +1,6 @@
 ---
 title: 'Licensing & branding'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Understand STORK software licensing, planned hardware and documentation licenses, and separate policies for the project name and logos.'
 order: 5
 ---
 

@@ -2,9 +2,10 @@
 title: 'Data sources & attribution'
 description: 'Providers of STORK maps, terrain, aviation information, forecasts, radar, traffic and location services.'
 order: 4
+reviewedAt: '2026-11-27'
 ---
 
-STORK combines data from the providers below. This list follows the application's [Data sources screen](https://github.com/jobes/stork/blob/main/lib/features/settings/presentation/pages/data_sources_page.dart) and the corresponding service implementations, reviewed on 27 November 2026.
+STORK combines data from the providers below. This list follows the application's [Data sources screen](https://github.com/jobes/stork/blob/main/lib/features/settings/presentation/pages/data_sources_page.dart) and the corresponding service implementations.
 
 ## Maps and terrain
 

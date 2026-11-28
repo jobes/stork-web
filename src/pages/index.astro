@@ -4,7 +4,8 @@ import HeroDemo from '../components/HeroDemo.astro';
 import RouteDiagram from '../components/RouteDiagram.astro';
 import DataCredits from '../components/DataCredits.astro';
 import DataAttribution from '../components/DataAttribution.astro';
-import '../styles/home.css';
+import heroStyles from '../styles/home-hero.css?url';
+import homeStyles from '../styles/home.css?url';
 
 const flightTools = [
   {
@@ -46,6 +47,31 @@ const flightTools = [
   title="STORK — Open-source flight navigation"
   description="Independent, open-source flight navigation. Offline maps, route forecasts, traffic awareness and connected instruments. Open source, from map to cockpit."
 >
+  <script is:inline slot="preload">
+    // Select and preload the LCP poster before waiting for external styles.
+    const posterTheme =
+      document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const posterPreload = document.createElement('link');
+    posterPreload.rel = 'preload';
+    posterPreload.as = 'image';
+    posterPreload.type = 'image/avif';
+    posterPreload.href = `/assets/hero-poster-${posterTheme}.avif`;
+    posterPreload.fetchPriority = 'high';
+    document.head.append(posterPreload);
+  </script>
+  <Fragment slot="head">
+    <link rel="preload" as="style" href={heroStyles} />
+    <link rel="stylesheet" href={heroStyles} />
+    <link
+      rel="stylesheet"
+      href={homeStyles}
+      media="print"
+      onload="this.removeAttribute('onload');this.setAttribute('media','all')"
+    />
+    <noscript>
+      <link rel="stylesheet" href={homeStyles} />
+    </noscript>
+  </Fragment>
   <section class="heading-hero" aria-labelledby="home-title">
     <div class="container heading-layout">
       <div class="heading-copy">

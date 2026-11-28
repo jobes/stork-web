@@ -1,11 +1,14 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import '../styles.css';
+import StructuredData from '../components/StructuredData.astro';
+import sharedStyles from '../styles/shared.css?url';
+import catalogStyles from '../styles.css?url';
 const {
   title = 'STORK',
   description = 'Open-source Android flight navigation and an evolving open avionics ecosystem.',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -15,6 +18,17 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#12161d" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="STORK" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <StructuredData
+      title={title}
+      description={description}
+      canonical={canonical}
+    />
     <title>{title}</title>
     <link rel="icon" href="/assets/favicon.svg" />
     <script is:inline>
@@ -28,6 +42,13 @@ const {
               : 'dark';
       } catch (e) {}
     </script>
+    <slot name="preload" />
+    <link rel="preload" as="style" href={sharedStyles} />
+    <link rel="stylesheet" href={sharedStyles} />
+    {Astro.url.pathname !== '/' && (
+      <link rel="stylesheet" href={catalogStyles} />
+    )}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">

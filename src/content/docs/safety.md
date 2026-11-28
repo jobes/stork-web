@@ -1,6 +1,6 @@
 ---
 title: 'Safety & limitations'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Read STORK safety limitations: experimental navigation, unreliable data and connections, independent instruments and pilot responsibilities.'
 order: 6
 ---
 

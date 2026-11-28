@@ -1,0 +1,34 @@
+---
+import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+
+const { reviewedAt } = Astro.locals.starlightRoute.entry.data;
+const reviewDate = reviewedAt
+  ? new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(new Date(reviewedAt))
+  : undefined;
+---
+
+<DefaultMarkdownContent>
+  <slot />
+</DefaultMarkdownContent>
+{reviewedAt && (
+  <p class="source-review">
+    Sources last reviewed: <time datetime={reviewedAt}>{reviewDate}</time>.
+    Release and service availability can change; check the linked sources for
+    current status.
+  </p>
+)}
+
+<style>
+  .source-review {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+  }
+</style>

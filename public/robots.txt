@@ -1,0 +1,6 @@
+# Public content is available to search engines and AI crawlers, including
+# crawlers that collect content for model training.
+User-agent: *
+Allow: /
+
+Sitemap: https://stork-nav.app/sitemap-index.xml

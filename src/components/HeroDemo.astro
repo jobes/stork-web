@@ -58,6 +58,7 @@ const themes = ['dark', 'light'] as const;
     const playback = view.querySelector<HTMLButtonElement>('.demo-playback')!;
     const scenes = [...view.querySelectorAll<HTMLElement>('[data-demo-theme]')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
     const pausedByUser = new WeakSet<HTMLVideoElement>();
     const failed = new WeakSet<HTMLVideoElement>();
     const activeScene = () =>
@@ -103,8 +104,9 @@ const themes = ['dark', 'light'] as const;
         ),
       );
       const video = activeVideo();
-      load(video);
+      if (visible && !reducedMotion.matches) load(video);
       if (
+        visible &&
         !reducedMotion.matches &&
         !pausedByUser.has(video) &&
         !video.ended &&
@@ -120,6 +122,7 @@ const themes = ['dark', 'light'] as const;
       video.addEventListener('canplaythrough', () => {
         if (
           video === activeVideo() &&
+          visible &&
           !reducedMotion.matches &&
           !pausedByUser.has(video) &&
           !video.ended
@@ -160,6 +163,7 @@ const themes = ['dark', 'light'] as const;
     });
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches) activeVideo().pause();
+      else selectTheme(view.dataset.display!);
     });
     new MutationObserver(() =>
       selectTheme(document.documentElement.dataset.theme!),
@@ -168,5 +172,20 @@ const themes = ['dark', 'light'] as const;
       attributeFilter: ['data-theme'],
     });
     selectTheme(document.documentElement.dataset.theme!);
+
+    // Let the initial images and fonts finish before downloading the video.
+    // On mobile the demo starts below the fold; keep its poster until visible.
+    function observeVisibility() {
+      new IntersectionObserver(
+        ([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) selectTheme(view.dataset.display!);
+          else activeVideo().pause();
+        },
+        { threshold: 0.1 },
+      ).observe(view);
+    }
+    if (document.readyState === 'complete') observeVisibility();
+    else window.addEventListener('load', observeVisibility, { once: true });
   });
 </script>

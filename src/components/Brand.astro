@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/stork-brand.webp';
+
 const { footer = false } = Astro.props;
 ---
 
@@ -8,7 +11,16 @@ const { footer = false } = Astro.props;
   aria-label="STORK home"
 >
   <span class="stork-logo" aria-hidden="true">
-    <img src="/assets/stork-icon-double.png" alt="" width="2103" height="748" />
+    <Image
+      src={logo}
+      alt=""
+      widths={[320, 576, 640]}
+      sizes={footer ? '324px' : '(max-width: 760px) 162px, 194px'}
+      format="webp"
+      quality={86}
+      loading={footer ? 'lazy' : 'eager'}
+      decoding="async"
+    />
   </span>
 </a>
 

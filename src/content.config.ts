@@ -6,7 +6,12 @@ const docs = defineCollection({
   loader: docsLoader({
     generateId: ({ entry }) => `docs/${entry.replace(/\.(md|mdx)$/, '')}`,
   }),
-  schema: docsSchema({ extend: z.object({ order: z.number() }) }),
+  schema: docsSchema({
+    extend: z.object({
+      order: z.number(),
+      reviewedAt: z.string().date().optional(),
+    }),
+  }),
 });
 
 export const collections = { docs };

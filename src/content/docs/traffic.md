@@ -1,6 +1,6 @@
 ---
 title: 'Traffic & collision awareness'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Understand STORK traffic inputs, connection requirements, collision-awareness settings and the limits of traffic coverage and predictions.'
 order: 3
 ---
 

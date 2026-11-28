@@ -1,6 +1,6 @@
 ---
 title: 'Navigation & maps'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Plan waypoint routes in STORK, use offline maps and navigation estimates, and understand map-data freshness and positioning limitations.'
 order: 2
 ---
 

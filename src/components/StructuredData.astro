@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  reviewedAt?: string;
+}
+
+const { title, description, canonical, reviewedAt } = Astro.props;
+const siteUrl = new URL('/', canonical).href;
+const appUrl = new URL('/app/', canonical).href;
+const isAppPage = canonical === appUrl;
+const graph = [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}#website`,
+    name: 'STORK',
+    url: siteUrl,
+    inLanguage: 'en',
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${siteUrl}#website` },
+    ...(reviewedAt ? { lastReviewed: reviewedAt } : {}),
+    ...(isAppPage ? { mainEntity: { '@id': `${appUrl}#software` } } : {}),
+  },
+  ...(isAppPage
+    ? [
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${appUrl}#software`,
+          name: 'STORK',
+          url: appUrl,
+          operatingSystem: 'Android',
+          description: 'Open-source Android flight navigation.',
+          sameAs: 'https://github.com/jobes/stork',
+        },
+      ]
+    : []),
+];
+// Keep data as JSON even if a future description contains HTML-like text.
+const json = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+}).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" is:inline set:html={json} />

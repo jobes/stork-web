@@ -2,9 +2,10 @@
 title: 'App features & requirements'
 description: 'What STORK implements, which features need a connection, and where to find the technical documentation.'
 order: 3
+reviewedAt: '2026-11-27'
 ---
 
-STORK is an open-source Android flight navigation application. The capabilities below are documented in the [application repository](https://github.com/jobes/stork). They describe the implementation, rather than the availability of a published binary or compatibility with every device. Source documentation was reviewed on 27 November 2026.
+STORK is an open-source Android flight navigation application. The capabilities below are documented in the [application repository](https://github.com/jobes/stork). They describe the implementation, rather than the availability of a published binary or compatibility with every device.
 
 ## Plan and navigate
 

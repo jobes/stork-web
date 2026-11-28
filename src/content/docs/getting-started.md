@@ -1,6 +1,6 @@
 ---
 title: 'Getting started'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Start with STORK source and setup instructions, review app settings, and check navigation data and safety limitations before use.'
 order: 1
 ---
 

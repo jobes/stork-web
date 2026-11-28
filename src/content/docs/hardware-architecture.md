@@ -1,6 +1,6 @@
 ---
 title: 'Hardware architecture'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Explore the proposed STORK hardware architecture: STM32 sensor modules, DroneCAN networking and an ESP32 gateway under development.'
 order: 4
 ---
 

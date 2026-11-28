@@ -1,6 +1,6 @@
 ---
 title: 'Contributing'
-description: 'STORK — open-source Android flight navigation and an evolving open avionics ecosystem.'
+description: 'Help improve STORK through reproducible bug reports, code, documentation and responsible field feedback.'
 order: 7
 ---
 
