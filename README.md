@@ -31,6 +31,21 @@ Generated output, dependencies, and the npm lockfile are excluded.
 
 For a new hardware module: open a forum proposal when the forum is live; create a GitHub repository/issue for source work; add a registry entry with accurate status; add a documentation page with its revision and limitations; link a discussion and release only when real URLs exist.
 
+## Homepage demo
+
+`src/components/HeroDemo.astro` displays the first video frame as an AVIF image
+with a WebP fallback. It loads only the selected theme's silent MP4 in the
+background, starts when it can play through, and retains the final frame without
+looping. The light/dark selector and site theme select matching recordings.
+Visitors can pause or replay; reduced-motion preferences disable automatic
+playback. If playback fails, the static image remains available.
+
+Recordings are in `public/assets/video/hero-{dark,light}.mp4`; matching first-frame
+images are `public/assets/hero-poster-{dark,light}.{avif,webp}`. Keep all media at
+360 × 640 to preserve the full interface without cropping. The footage uses the
+real app with a simulated stationary position. Local recording tools and their
+instructions live in `tools/video-demo/`.
+
 ## Documentation
 
 Starlight renders guides at `/docs/<filename>/` with search, a table of contents,

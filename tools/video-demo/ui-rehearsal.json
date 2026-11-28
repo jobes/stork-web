@@ -1,0 +1,97 @@
+[
+  {
+    "action": "shot",
+    "name": "rehearsal-start.png",
+    "description": "Capture the starting map"
+  },
+  {
+    "action": "click",
+    "x": 40,
+    "y": 40,
+    "description": "Open navigation menu"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.6
+  },
+  {
+    "action": "shot",
+    "name": "rehearsal-menu.png"
+  },
+  {
+    "action": "click",
+    "x": 340,
+    "y": 400,
+    "description": "Close navigation menu outside the drawer"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.5
+  },
+  {
+    "action": "click",
+    "x": 95,
+    "y": 40,
+    "description": "Open search"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.4
+  },
+  {
+    "action": "type",
+    "text": "Brno",
+    "description": "Enter a search query"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.8
+  },
+  {
+    "action": "shot",
+    "name": "rehearsal-search.png"
+  },
+  {
+    "action": "key",
+    "key": "Escape",
+    "description": "Return to map"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.5
+  },
+  {
+    "action": "drag",
+    "x": 180,
+    "y": 350,
+    "end_x": 230,
+    "end_y": 400,
+    "duration": 0.8,
+    "description": "Pan map smoothly"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.8
+  },
+  {
+    "action": "shot",
+    "name": "rehearsal-panned.png"
+  },
+  {
+    "action": "drag",
+    "x": 230,
+    "y": 400,
+    "end_x": 180,
+    "end_y": 350,
+    "duration": 0.8,
+    "description": "Pan back"
+  },
+  {
+    "action": "wait",
+    "seconds": 0.8
+  },
+  {
+    "action": "shot",
+    "name": "rehearsal-end.png"
+  }
+]

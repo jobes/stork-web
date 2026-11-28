@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDemo from '../components/HeroDemo.astro';
 import RouteDiagram from '../components/RouteDiagram.astro';
 import DataCredits from '../components/DataCredits.astro';
 import DataAttribution from '../components/DataAttribution.astro';
@@ -67,47 +68,7 @@ const flightTools = [
           </a>
         </div>
       </div>
-      <figure class="navigation-view" data-display="dark">
-        <div class="view-toolbar">
-          <span class="technical-label">Inside STORK</span>
-          <div
-            class="display-controls"
-            role="group"
-            aria-label="App screenshot appearance"
-          >
-            <button
-              type="button"
-              data-display-mode="light"
-              aria-pressed="false"
-            >
-              Light
-            </button>
-            <button type="button" data-display-mode="dark" aria-pressed="true">
-              Dark
-            </button>
-          </div>
-        </div>
-        <div class="navigation-capture">
-          <img
-            class="capture-dark"
-            src="/assets/navigation-dark.webp"
-            width="987"
-            height="1536"
-            fetchpriority="high"
-            alt="Actual STORK dark interface: a moving map of Terlet and Deelen, airspace boundaries and flight instrument widgets"
-          />
-          <img
-            class="capture-light"
-            src="/assets/navigation-light.webp"
-            width="991"
-            height="1536"
-            alt="Actual STORK light interface: airport and airspace overlays with heading, speed, altitude and vertical-speed widgets"
-          />
-        </div>
-        <figcaption>
-          <span>Actual app interface</span>
-        </figcaption>
-      </figure>
+      <HeroDemo />
     </div>
   </section>
 
@@ -399,19 +360,3 @@ const flightTools = [
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  document.querySelectorAll<HTMLElement>('.navigation-view').forEach((view) => {
-    const controls = view.querySelectorAll<HTMLButtonElement>(
-      '[data-display-mode]',
-    );
-    controls.forEach((button) => {
-      button.addEventListener('click', () => {
-        view.dataset.display = button.dataset.displayMode;
-        controls.forEach((control) =>
-          control.setAttribute('aria-pressed', String(control === button)),
-        );
-      });
-    });
-  });
-</script>

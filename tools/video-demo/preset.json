@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 360,
+    "height": 640
+  },
+  "settings": {
+    "mapDefaultZoom": 8.0,
+    "mapOverviewZoom": 8.0,
+    "mapFollowZoom": 12.0,
+    "mapFollowPitch": 60.0,
+    "mapFontSize": 1.0,
+    "mapControlScale": 0.8,
+    "showUtcClock": true,
+    "sunsetWarningMinutes": 60,
+    "courseLineSegmentsCount": 5,
+    "courseLineSegmentDuration": 60,
+    "areWidgetsDraggable": false,
+    "widgetPositions": {
+      "utc_clock_widget": {
+        "top": 552.4000000000001,
+        "left": 0.0
+      },
+      "flight_time_widget": {
+        "top": 509.60000000000014,
+        "left": 0.0
+      },
+      "altitude_widget": {
+        "top": 581.0,
+        "left": 236.0
+      },
+      "vario_widget": {
+        "top": 588.2,
+        "left": 99.54096374511718
+      },
+      "speed_widget": {
+        "top": 588.2,
+        "left": 0.0
+      },
+      "navigation_widget": {
+        "top": 512.8,
+        "left": 229.49385986328124
+      }
+    },
+    "speedUnit": "kmh",
+    "windSpeedUnit": "kmh",
+    "altitudeUnit": "meters",
+    "heightUnit": "meters",
+    "temperatureUnit": "celsius",
+    "pressureUnit": "bar",
+    "showFlightWeather": true
+  },
+  "appThemeMode": "dark",
+  "appLanguage": "english"
+}

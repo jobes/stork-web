@@ -1,0 +1,172 @@
+---
+const themes = ['dark', 'light'] as const;
+---
+
+<figure class="navigation-view" data-display="dark" data-hero-demo>
+  <div class="view-toolbar">
+    <span class="technical-label">Inside STORK</span>
+    <div class="display-controls" role="group" aria-label="App demo appearance">
+      <button type="button" data-display-mode="light" aria-pressed="false">
+        Light
+      </button>
+      <button type="button" data-display-mode="dark" aria-pressed="true">
+        Dark
+      </button>
+    </div>
+  </div>
+  <div class="navigation-capture">
+    {themes.map((theme) => (
+      <div class="demo-scene" data-demo-theme={theme}>
+        <video
+          width="360"
+          height="640"
+          muted
+          playsinline
+          preload="none"
+          data-src={`/assets/video/hero-${theme}.mp4`}
+          aria-label={`STORK ${theme} demo: plan a route, view its weather and switch to Follow at Prievidza`}
+        ></video>
+        <picture class="demo-poster">
+          <source
+            srcset={`/assets/hero-poster-${theme}.avif`}
+            type="image/avif"
+          />
+          <img
+            src={`/assets/hero-poster-${theme}.webp`}
+            width="360"
+            height="640"
+            fetchpriority="high"
+            alt={`STORK ${theme} interface: stationary aircraft at Prievidza with heading 220 degrees and flight instrument widgets`}
+          />
+        </picture>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <span>Actual app · Simulated position</span>
+    <button class="demo-playback" type="button" hidden>
+      Play demo
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-demo]').forEach((view) => {
+    const controls = view.querySelectorAll<HTMLButtonElement>(
+      '[data-display-mode]',
+    );
+    const playback = view.querySelector<HTMLButtonElement>('.demo-playback')!;
+    const scenes = [...view.querySelectorAll<HTMLElement>('[data-demo-theme]')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const pausedByUser = new WeakSet<HTMLVideoElement>();
+    const failed = new WeakSet<HTMLVideoElement>();
+    const activeScene = () =>
+      scenes.find((scene) => scene.dataset.demoTheme === view.dataset.display)!;
+    const activeVideo = () => activeScene().querySelector('video')!;
+
+    function updatePlayback() {
+      const video = activeVideo();
+      playback.hidden = failed.has(video);
+      playback.textContent = video.ended
+        ? 'Replay demo'
+        : video.paused
+          ? 'Play demo'
+          : 'Pause demo';
+    }
+
+    async function play(video: HTMLVideoElement) {
+      try {
+        // Set the property as well as the attribute for mobile autoplay policies.
+        video.muted = true;
+        await video.play();
+      } catch {
+        // Keep the poster and offer explicit playback when autoplay is blocked.
+      }
+      updatePlayback();
+    }
+
+    function load(video: HTMLVideoElement) {
+      if (!video.hasAttribute('src')) {
+        video.preload = 'auto';
+        video.src = video.dataset.src!;
+        video.load();
+      }
+    }
+
+    function selectTheme(theme: string) {
+      scenes.forEach((scene) => scene.querySelector('video')!.pause());
+      view.dataset.display = theme === 'light' ? 'light' : 'dark';
+      controls.forEach((button) =>
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.displayMode === view.dataset.display),
+        ),
+      );
+      const video = activeVideo();
+      load(video);
+      if (
+        !reducedMotion.matches &&
+        !pausedByUser.has(video) &&
+        !video.ended &&
+        video.readyState >= 4
+      ) {
+        void play(video);
+      }
+      updatePlayback();
+    }
+
+    scenes.forEach((scene) => {
+      const video = scene.querySelector('video')!;
+      video.addEventListener('canplaythrough', () => {
+        if (
+          video === activeVideo() &&
+          !reducedMotion.matches &&
+          !pausedByUser.has(video) &&
+          !video.ended
+        ) {
+          void play(video);
+        }
+      });
+      video.addEventListener('playing', () => {
+        scene.dataset.started = 'true';
+        updatePlayback();
+      });
+      // Keep the decoded last frame visible. Do not reload, rewind or loop.
+      video.addEventListener('ended', updatePlayback);
+      video.addEventListener('pause', updatePlayback);
+      video.addEventListener('error', () => {
+        failed.add(video);
+        delete scene.dataset.started;
+        updatePlayback();
+      });
+    });
+
+    controls.forEach((button) =>
+      button.addEventListener('click', () => {
+        selectTheme(button.dataset.displayMode!);
+      }),
+    );
+    playback.addEventListener('click', () => {
+      const video = activeVideo();
+      if (video.paused || video.ended) {
+        pausedByUser.delete(video);
+        if (video.ended) video.currentTime = 0;
+        load(video);
+        void play(video);
+      } else {
+        pausedByUser.add(video);
+        video.pause();
+      }
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) activeVideo().pause();
+    });
+    new MutationObserver(() =>
+      selectTheme(document.documentElement.dataset.theme!),
+    ).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    selectTheme(document.documentElement.dataset.theme!);
+  });
+</script>
