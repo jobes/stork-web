@@ -4,7 +4,7 @@ description: 'Explore the proposed STORK hardware architecture: STM32 sensor mod
 order: 4
 ---
 
-The planned ecosystem uses STM32-based sensor modules on DroneCAN, connected through an ESP32 gateway to the Android app over Wi-Fi or USB.
+The planned ecosystem uses STM32-based sensor modules on DroneCAN, connected through an ESP32 gateway to the STORK app over Wi-Fi or USB.
 
 ## Planned modules
 

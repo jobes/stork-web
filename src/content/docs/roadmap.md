@@ -8,7 +8,7 @@ A transparent view of what exists, what is being built, and what is still a long
 
 ## Available in the app
 
-- Android GPS moving-map navigation
+- GPS moving-map navigation
 - Offline-capable maps and waypoints
 - Configurable instrument widgets and flight logging
 - Traffic integrations and collision-prediction settings

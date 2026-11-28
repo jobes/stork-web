@@ -8,7 +8,7 @@ STORK separates software, hardware design, documentation and project identity.
 
 | Component                        | License / policy                        |
 | -------------------------------- | --------------------------------------- |
-| Android application              | GPL-3.0-only                            |
+| STORK application                | GPL-3.0-only                            |
 | STM32 and ESP32 firmware         | GPL-3.0-only (planned for new firmware) |
 | Hardware designs when published  | CERN-OHL-W-2.0 (planned)                |
 | Original technical documentation | CC BY-SA 4.0 (planned)                  |

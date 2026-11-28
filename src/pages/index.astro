@@ -79,11 +79,11 @@ const flightTools = [
         <h1 id="home-title">
           Your cockpit.
           <br />
-          <span>All in view.</span>
+          <span>Your layout.</span>
         </h1>
         <p class="heading-description">
           Maps, route weather and aircraft data in one open-source application.
-          Built for glider and aircraft pilots.
+          Built for ultralight and experimental aircraft pilots.
         </p>
         <div class="heading-actions">
           <a class="flight-button" href="/app/">
@@ -235,8 +235,17 @@ const flightTools = [
         >
           PureTrack
         </a>{' '}
-        or your local GDL90 receiver into your map. Filter by distance and
-        altitude, with configurable predictive collision warnings.
+        or your local GDL90 receiver /{' '}
+        <a
+          class="underlined-link"
+          href="https://www.safesky.app/"
+          target="_blank"
+          rel="noopener"
+        >
+          SafeSky
+        </a>{' '}
+        into your map. Filter by distance and altitude, with configurable
+        predictive collision warnings.
       </p>
       <a class="underlined-link" href="/docs/traffic/">
         Sources, setup &amp; limitations
@@ -290,12 +299,11 @@ const flightTools = [
       <div class="connection-layout">
         <div
           class="connection-drawing"
-          aria-label="Telemetry connection: STORK Android connects through a compatible Cannelloni UDP bridge to DroneCAN instruments"
+          aria-label="Telemetry connection: STORK connects through a compatible Cannelloni UDP bridge to DroneCAN instruments"
         >
           <div class="connection-app">
             <span class="technical-label">Navigation application</span>
             <strong>STORK</strong>
-            <span>Android</span>
           </div>
           <div class="connection-wire">
             <span class="technical-label">Cannelloni / UDP</span>

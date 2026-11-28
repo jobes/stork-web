@@ -5,7 +5,7 @@ order: 3
 reviewedAt: '2026-11-27'
 ---
 
-STORK is an open-source Android flight navigation application. The capabilities below are documented in the [application repository](https://github.com/jobes/stork). They describe the implementation, rather than the availability of a published binary or compatibility with every device.
+STORK is an open-source flight navigation application. The capabilities below are documented in the [application repository](https://github.com/jobes/stork). They describe the implementation, rather than the availability of a published binary or compatibility with every device.
 
 ## Plan and navigate
 

@@ -4,7 +4,7 @@ description: 'Start with STORK source and setup instructions, review app setting
 order: 1
 ---
 
-STORK is an Android flight navigation project. Before using it, read the safety notes and inspect the current project documentation.
+STORK is an open-source flight navigation project. Before using it, read the safety notes and inspect the current project documentation.
 
 ## First steps
 
