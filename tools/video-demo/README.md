@@ -248,23 +248,23 @@ delays from accumulating. A dry run saves eight checkpoint images and actual
 step times in the session's `output/hero-timing.json`. It does not start a video
 recorder. Fixed click coordinates were selected from this exact layout:
 
-| Time | Action | Click coordinates |
-| --- | --- | --- |
-| 0–2.5 s | Hold on Prievidza with the aircraft ready for departure. | — |
-| 2.5 s | Select Novaky on the map. | 151, 352 |
-| 3.6 s | Navigate to the selected point. | 145, 599 |
-| 6.4 s | Select Partizanske on the map. | 98, 401 |
-| 7.5 s | Add the selected point to navigation. | 143, 599 |
-| 9.8 s | Open the main menu. | 40, 40 |
-| 10.7 s | Open Route. | 117, 193 |
-| 12–14 s | Hold on route duration, ETA and destination wind. | — |
-| 14 s | Open the Novaky waypoint forecast. | 147, 444 |
-| 14–20.5 s | Hold on wind, gusts, components and temperature. | — |
-| 20.5 s | Close the forecast. | 296, 68 |
-| 21.2 s | Return to the map. | 28, 28 |
-| 23 s | Final input: switch to Follow. | 320, 40 |
-| 23–26 s | Allow the camera rotation and pitch transition to settle. | — |
-| 26–30 s | Hold the final Follow view, with no further input. | — |
+| Time      | Action                                                    | Click coordinates |
+| --------- | --------------------------------------------------------- | ----------------- |
+| 0–2.5 s   | Hold on Prievidza with the aircraft ready for departure.  | —                 |
+| 2.5 s     | Select Novaky on the map.                                 | 151, 352          |
+| 3.6 s     | Navigate to the selected point.                           | 145, 599          |
+| 6.4 s     | Select Partizanske on the map.                            | 98, 401           |
+| 7.5 s     | Add the selected point to navigation.                     | 143, 599          |
+| 9.8 s     | Open the main menu.                                       | 40, 40            |
+| 10.7 s    | Open Route.                                               | 117, 193          |
+| 12–14 s   | Hold on route duration, ETA and destination wind.         | —                 |
+| 14 s      | Open the Novaky waypoint forecast.                        | 147, 444          |
+| 14–20.5 s | Hold on wind, gusts, components and temperature.          | —                 |
+| 20.5 s    | Close the forecast.                                       | 296, 68           |
+| 21.2 s    | Return to the map.                                        | 28, 28            |
+| 23 s      | Final input: switch to Follow.                            | 320, 40           |
+| 23–26 s   | Allow the camera rotation and pitch transition to settle. | —                 |
+| 26–30 s   | Hold the final Follow view, with no further input.        | —                 |
 
 Both points are selected through STORK's own place features and point menus.
 Weather remains real Open-Meteo data. The aircraft never moves; ground speed

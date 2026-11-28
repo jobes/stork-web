@@ -12,8 +12,43 @@ npm run dev
 Visit http://localhost:4321. Production build: `npm run build`; upload the generated `dist/` directory to a static web host.
 
 Before publishing and after deployment, use the
-[production checklist](PRODUCTION-CHECKLIST.md) for the 16-page review, hosting,
+[production checklist](PRODUCTION-CHECKLIST.md) for the 15-page review, hosting,
 SEO, crawler access, performance, accessibility and search-indexing follow-up.
+
+## Apache hosting
+
+`public/.htaccess` is copied to `dist/.htaccess` during the build. Upload it as a
+hidden file into the same document root as `index.html`, merging with any existing
+hosting rules. It configures a real `/roadmap/` redirect, explicit `index.html`
+and directory-slash redirects, the STORK error page, cache policies, text
+compression and Pagefind binary content types. It requires Apache 2.4 and hosting
+permission for the corresponding `.htaccess` directives. Optional module blocks
+take effect only when the host enables those modules.
+
+The canonical host is `https://stork-nav.app`. The production review observed an
+apex-to-`www` redirect at the hosting proxy. Disable that redirect in the hosting
+panel or through provider support before enabling the commented `www`-to-apex
+rule in `.htaccess`; enabling both directions creates a redirect loop. Keep the
+host's HTTP-to-HTTPS redirect enabled. Path-normalization rules explicitly target
+HTTPS to avoid the observed proxy-related downgrade. Until the proxy setting is
+corrected, those paths may still incur an extra domain redirect.
+
+After uploading, verify the actual responses: canonical pages should return
+`200`; `/roadmap/`, `/app` and `/app/index.html` should redirect permanently to
+their canonical paths; an unknown route should return `404` with STORK navigation.
+Check gzip on JavaScript, `no-cache` on HTML and sitemaps, and the one-year
+immutable policy only on content-hashed `_astro/` assets. Purge the hosting cache
+when deploying this configuration, and retain the previous deployment for rollback.
+Astro's development and preview servers do not execute `.htaccess`.
+
+The retired `/identity/` proposals and its three `assets/mark-*.svg` files are
+excluded from the build. Remove their old copies from the server when deploying;
+the included rewrite rules also return `404` for them if an additive upload leaves
+those copies behind.
+
+Directive references: Apache's [redirect flags](https://httpd.apache.org/docs/2.4/rewrite/flags.html),
+[response headers](https://httpd.apache.org/docs/2.4/mod/mod_headers.html) and
+[gzip compression](https://httpd.apache.org/docs/2.4/mod/mod_deflate.html).
 
 ## Formatting
 
@@ -51,6 +86,12 @@ locally from `src/assets/fonts/` as Latin and Latin Extended variable WOFF2 file
 (weights 400–700), shared by the website and documentation. Its SIL Open Font
 License is included in `src/assets/fonts/OFL.txt`. These source assets receive
 content-hashed URLs during the Astro build.
+
+Both layouts preload the Latin font and use Arial before the system fallback to
+reduce text reflow while Roboto loads. Marketing pages and documentation share
+the `starlight-theme` preference; an existing `stork-theme` choice is migrated
+when no shared preference exists. Documentation's Auto option follows the
+system theme across both layouts, including returning with browser history.
 
 The homepage preloads the poster matching the saved or system color theme.
 All stylesheets remain external cacheable files. The shared layout and homepage

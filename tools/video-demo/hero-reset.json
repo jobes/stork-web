@@ -1,5 +1,10 @@
 [
-  { "action": "click", "x": 320, "y": 40, "description": "From a completed hero take: return Follow to north-up overview" },
+  {
+    "action": "click",
+    "x": 320,
+    "y": 40,
+    "description": "From a completed hero take: return Follow to north-up overview"
+  },
   { "action": "wait", "seconds": 1.5 },
   { "action": "click", "x": 40, "y": 40 },
   { "action": "wait", "seconds": 0.5 },
@@ -7,11 +12,26 @@
   { "action": "wait", "seconds": 0.5 },
   { "action": "click", "x": 336, "y": 28, "description": "Open route actions" },
   { "action": "wait", "seconds": 0.4 },
-  { "action": "click", "x": 260, "y": 40, "description": "Clear the two demo waypoints" },
+  {
+    "action": "click",
+    "x": 260,
+    "y": 40,
+    "description": "Clear the two demo waypoints"
+  },
   { "action": "wait", "seconds": 0.4 },
-  { "action": "click", "x": 268, "y": 381, "description": "Confirm clearing the demo route" },
+  {
+    "action": "click",
+    "x": 268,
+    "y": 381,
+    "description": "Confirm clearing the demo route"
+  },
   { "action": "wait", "seconds": 0.5 },
-  { "action": "click", "x": 28, "y": 28, "description": "Return to the empty overview map" },
+  {
+    "action": "click",
+    "x": 28,
+    "y": 28,
+    "description": "Return to the empty overview map"
+  },
   { "action": "wait", "seconds": 1 },
   { "action": "shot", "name": "hero-reset-ready.png" }
 ]

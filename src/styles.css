@@ -84,8 +84,7 @@
 .module-card,
 .doc-card,
 .download-card,
-.callout,
-.logo-option {
+.callout {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -97,8 +96,7 @@
   margin: 8px 0;
 }
 .module-card p,
-.download-card p,
-.logo-option p {
+.download-card p {
   color: var(--muted);
   font-size: 14px;
 }
@@ -431,25 +429,6 @@
 .docs-content td {
   color: var(--muted);
 }
-.logo-options {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-.logo-preview {
-  display: grid;
-  place-items: center;
-  background: #172431;
-  border-radius: 12px;
-  height: 210px;
-  margin-bottom: 25px;
-}
-.logo-preview img {
-  width: 125px;
-}
-.logo-option h2 {
-  font: 700 26px 'Roboto';
-}
 @media (max-width: 1050px) {
   .hero h1 {
     font-size: 65px;
@@ -477,8 +456,7 @@
   }
   .module-grid,
   .download-grid,
-  .doc-cards,
-  .logo-options {
+  .doc-cards {
     grid-template-columns: 1fr;
   }
   .split,

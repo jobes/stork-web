@@ -1,0 +1,55 @@
+# Apache 2.4 configuration for the static STORK build at the domain root.
+# Upload this hidden file together with the rest of dist/.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Enable ONLY after disabling the hosting proxy's apex-to-www redirect.
+    # Otherwise the proxy and this rule would redirect visitors in a loop.
+    # RewriteCond %{HTTP_HOST} ^www\.stork-nav\.app$ [NC]
+    # RewriteRule ^ https://stork-nav.app%{REQUEST_URI} [R=301,L]
+
+    # Keep retired branding proposals unavailable even after an additive upload.
+    RewriteRule ^identity(?:/.*)?$ - [R=404,L]
+    RewriteRule ^assets/mark-(?:wing|orbit|route)\.svg$ - [R=404,L]
+
+    # Replace Astro's HTML-only legacy redirect with a real HTTP redirect.
+    RewriteRule ^roadmap(?:/index\.html|/)?$ https://stork-nav.app/docs/roadmap/ [R=301,L]
+
+    # Match explicit client requests, never Apache's internal DirectoryIndex.
+    RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html(?:[?\s]) [NC]
+    RewriteRule ^(.*/)?index\.html$ https://stork-nav.app/$1 [R=301,L]
+
+    # Normalize existing directories before mod_dir can issue an HTTP redirect
+    # behind a TLS-terminating proxy. Unknown routes remain actual 404s.
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^(.+[^/])$ https://stork-nav.app/$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Revalidate HTML, robots, sitemaps and search manifests on repeat visits.
+    Header set Cache-Control "no-cache" "expr=%{REQUEST_STATUS} < 400"
+
+    # These public files keep their names between builds: cache briefly.
+    Header set Cache-Control "public, max-age=3600" "expr=%{REQUEST_STATUS} == 200 && %{REQUEST_URI} =~ m#\.(?:css|js|woff2|avif|webp|png|jpe?g|svg|ico|mp4)$#"
+
+    # Only successful, content-hashed Astro assets are immutable.
+    Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_STATUS} == 200 && %{REQUEST_URI} =~ m#^/_astro/[^/]+\.[A-Za-z0-9_-]+\.(?:css|js|woff2|avif|webp|png|jpe?g|svg)$#"
+
+    # Do not cache missing assets across a deployment correction.
+    Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} >= 400"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        # Already compressed images, fonts, video and Pagefind data are omitted.
+        AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml text/xml image/svg+xml
+    </IfModule>
+</IfModule>
+
+<IfModule mod_mime.c>
+    # Pagefind decompresses its custom binary files in the browser.
+    AddType application/octet-stream .pf_fragment .pf_index .pf_meta .pagefind
+</IfModule>

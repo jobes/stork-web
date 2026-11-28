@@ -1,7 +1,7 @@
 @import './fonts.css';
 
 :root {
-  --sl-font: 'Roboto', system-ui, sans-serif;
+  --sl-font: 'Roboto', Arial, system-ui, sans-serif;
   --sl-color-accent-low: #232323;
   --sl-color-accent: #80cee4;
   --sl-color-accent-high: #80cee4;

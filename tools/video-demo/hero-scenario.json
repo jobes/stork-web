@@ -12,23 +12,108 @@
   },
   "start_state": "Map visible, north-up overview at zoom 8, stationary GPS at LZPE, no menus or route, saved preset applied; map and weather warmed up.",
   "steps": [
-    { "at": 0, "action": "shot", "name": "hero-00-start.png", "description": "Hold on Prievidza, ready for departure" },
-    { "at": 2.5, "action": "click", "x": 151, "y": 352, "description": "Select Novaky on the map" },
-    { "at": 3.6, "action": "click", "x": 145, "y": 599, "description": "Navigate to Novaky" },
+    {
+      "at": 0,
+      "action": "shot",
+      "name": "hero-00-start.png",
+      "description": "Hold on Prievidza, ready for departure"
+    },
+    {
+      "at": 2.5,
+      "action": "click",
+      "x": 151,
+      "y": 352,
+      "description": "Select Novaky on the map"
+    },
+    {
+      "at": 3.6,
+      "action": "click",
+      "x": 145,
+      "y": 599,
+      "description": "Navigate to Novaky"
+    },
     { "at": 5.8, "action": "shot", "name": "hero-06-first-waypoint.png" },
-    { "at": 6.4, "action": "click", "x": 98, "y": 401, "description": "Select Partizanske on the map" },
-    { "at": 7.5, "action": "click", "x": 143, "y": 599, "description": "Add Partizanske to the route" },
+    {
+      "at": 6.4,
+      "action": "click",
+      "x": 98,
+      "y": 401,
+      "description": "Select Partizanske on the map"
+    },
+    {
+      "at": 7.5,
+      "action": "click",
+      "x": 143,
+      "y": 599,
+      "description": "Add Partizanske to the route"
+    },
     { "at": 9, "action": "shot", "name": "hero-09-route.png" },
-    { "at": 9.8, "action": "click", "x": 40, "y": 40, "description": "Open navigation menu" },
-    { "at": 10.7, "action": "click", "x": 117, "y": 193, "description": "Open Route" },
-    { "at": 12, "action": "shot", "name": "hero-12-route-overview.png", "description": "Hold on route timing and forecast wind" },
-    { "at": 14, "action": "click", "x": 147, "y": 444, "description": "Open Novaky forecast details" },
-    { "at": 15, "action": "shot", "name": "hero-15-weather.png", "description": "Hold on wind, gusts and temperature" },
-    { "at": 20.5, "action": "click", "x": 296, "y": 68, "description": "Close forecast details" },
-    { "at": 21.2, "action": "click", "x": 28, "y": 28, "description": "Return to the prepared route map" },
+    {
+      "at": 9.8,
+      "action": "click",
+      "x": 40,
+      "y": 40,
+      "description": "Open navigation menu"
+    },
+    {
+      "at": 10.7,
+      "action": "click",
+      "x": 117,
+      "y": 193,
+      "description": "Open Route"
+    },
+    {
+      "at": 12,
+      "action": "shot",
+      "name": "hero-12-route-overview.png",
+      "description": "Hold on route timing and forecast wind"
+    },
+    {
+      "at": 14,
+      "action": "click",
+      "x": 147,
+      "y": 444,
+      "description": "Open Novaky forecast details"
+    },
+    {
+      "at": 15,
+      "action": "shot",
+      "name": "hero-15-weather.png",
+      "description": "Hold on wind, gusts and temperature"
+    },
+    {
+      "at": 20.5,
+      "action": "click",
+      "x": 296,
+      "y": 68,
+      "description": "Close forecast details"
+    },
+    {
+      "at": 21.2,
+      "action": "click",
+      "x": 28,
+      "y": 28,
+      "description": "Return to the prepared route map"
+    },
     { "at": 22, "action": "shot", "name": "hero-22-prepared-map.png" },
-    { "at": 23, "action": "click", "x": 320, "y": 40, "description": "Final click: enter Follow at heading 220 degrees" },
-    { "at": 26, "action": "shot", "name": "hero-26-follow.png", "description": "Hold the settled Follow view; no further input" },
-    { "at": 30, "action": "shot", "name": "hero-30-final.png", "description": "End on the stationary aircraft, ready for departure" }
+    {
+      "at": 23,
+      "action": "click",
+      "x": 320,
+      "y": 40,
+      "description": "Final click: enter Follow at heading 220 degrees"
+    },
+    {
+      "at": 26,
+      "action": "shot",
+      "name": "hero-26-follow.png",
+      "description": "Hold the settled Follow view; no further input"
+    },
+    {
+      "at": 30,
+      "action": "shot",
+      "name": "hero-30-final.png",
+      "description": "End on the stationary aircraft, ready for departure"
+    }
   ]
 }
