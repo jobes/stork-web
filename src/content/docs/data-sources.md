@@ -49,6 +49,8 @@ These activity feeds complement openAIP airspace geometry and metadata. Current 
 
 Source coverage, receiver equipment, service configuration and connectivity affect the displayed traffic. See [Traffic & collision awareness](/docs/traffic/).
 
+[SafeSky](https://www.safesky.app/) can also supply traffic through the local GDL90 connection.
+
 ## Search, location and aircraft measurements
 
 | Provider or input                            | What STORK uses                                                                                             |

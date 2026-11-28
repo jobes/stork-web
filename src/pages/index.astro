@@ -144,26 +144,9 @@ const flightTools = [
       </h2>
       <div class="weather-intro">
         <p>
-          Forecasts from{' '}
-          <a
-            class="underlined-link"
-            href="https://open-meteo.com/en/docs/dwd-api"
-            target="_blank"
-            rel="noopener"
-          >
-            Open-Meteo
-          </a>
-          using{' '}
-          <a
-            class="underlined-link"
-            href="https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html"
-            target="_blank"
-            rel="noopener"
-          >
-            DWD’s ICON EU Native model
-          </a>
-          show the weather along your route at your planned altitude and arrival
-          time.
+          Check the weather along your route at your planned altitude and
+          arrival time. See how forecast winds affect your progress and where
+          conditions exceed your aircraft’s wind and gust limits.
         </p>
         <a class="underlined-link" href="/app/#weather">
           Explore route weather
@@ -199,7 +182,23 @@ const flightTools = [
       </div>
     </div>
     <p class="container weather-source">
-      Precipitation radar imagery from{' '}
+      Forecasts from{' '}
+      <a
+        href="https://open-meteo.com/en/docs/dwd-api"
+        target="_blank"
+        rel="noopener"
+      >
+        Open-Meteo
+      </a>{' '}
+      use{' '}
+      <a
+        href="https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html"
+        target="_blank"
+        rel="noopener"
+      >
+        DWD’s ICON EU Native model
+      </a>
+      . Precipitation radar imagery from{' '}
       <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">
         RainViewer
       </a>
@@ -217,7 +216,8 @@ const flightTools = [
         <span>picture.</span>
       </h2>
       <p>
-        Bring traffic from{' '}
+        See nearby traffic alongside your route. Filter by distance and
+        altitude, with configurable predictive collision warnings. Connect{' '}
         <a
           class="underlined-link"
           href="https://www.glidernet.org/"
@@ -244,8 +244,7 @@ const flightTools = [
         >
           SafeSky
         </a>{' '}
-        into your map. Filter by distance and altitude, with configurable
-        predictive collision warnings.
+        to bring available traffic into your map.
       </p>
       <a class="underlined-link" href="/docs/traffic/">
         Sources, setup &amp; limitations
@@ -271,9 +270,14 @@ const flightTools = [
         <span class="technical-label">Configured service</span>
       </div>
       <div>
-        <h3>GDL90</h3>
-        <p>Local receiver connection</p>
-        <span class="technical-label">UDP traffic</span>
+        <h3>
+          GDL90 /{' '}
+          <a href="https://www.safesky.app/" target="_blank" rel="noopener">
+            SafeSky
+          </a>
+        </h3>
+        <p>Local traffic connection</p>
+        <span class="technical-label">GDL90 / UDP</span>
       </div>
       <p class="source-limitation">
         Source coverage and connectivity determine what you see. Traffic
@@ -334,14 +338,14 @@ const flightTools = [
           <div>
             <h3>Flight instruments</h3>
             <p>
-              Indicated airspeed, barometric and GPS vertical-speed estimation,
-              plus DroneCAN node diagnostics.
+              View indicated airspeed and barometric or GPS vertical-speed
+              estimates.
             </p>
           </div>
           <div>
             <h3>VHF radio</h3>
             <p>
-              Monitor and control a compatible DroneCAN radio. Discover nearby
+              Monitor and control a compatible radio. Discover nearby
               frequencies and save favourites.
             </p>
           </div>
