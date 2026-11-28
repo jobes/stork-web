@@ -14,6 +14,7 @@ export default defineConfig({
         SiteTitle: './src/components/starlight/SiteTitle.astro',
         Head: './src/components/starlight/Head.astro',
         MarkdownContent: './src/components/starlight/MarkdownContent.astro',
+        MobileMenuToggle: './src/components/starlight/MobileMenuToggle.astro',
       },
       favicon: '/assets/favicon.png',
       customCss: ['./src/starlight.css'],

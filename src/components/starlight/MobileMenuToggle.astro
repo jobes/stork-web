@@ -1,0 +1,26 @@
+---
+import DefaultMobileMenuToggle from '@astrojs/starlight/components/MobileMenuToggle.astro';
+---
+
+<DefaultMobileMenuToggle />
+
+<script>
+  document.querySelectorAll('starlight-menu-button').forEach((menu) => {
+    const button = menu.querySelector('button');
+    if (!button) return;
+
+    // Starlight 0.37 updates the wrapper; announce that state on its button too.
+    const syncExpanded = () => {
+      button.setAttribute(
+        'aria-expanded',
+        String(menu.getAttribute('aria-expanded') === 'true'),
+      );
+    };
+
+    syncExpanded();
+    new MutationObserver(syncExpanded).observe(menu, {
+      attributes: true,
+      attributeFilter: ['aria-expanded'],
+    });
+  });
+</script>
