@@ -91,7 +91,7 @@
   padding: 30px;
 }
 .module-card h3,
-.doc-card h3 {
+.doc-card h2 {
   font: 700 21px 'Roboto';
   margin: 8px 0;
 }

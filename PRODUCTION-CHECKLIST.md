@@ -7,7 +7,7 @@ Unchecked items are pending production verification, even when local checks pass
 
 ## Before deployment
 
-- [ ] Finish the review of all 16 content pages listed below. Update the list if
+- [ ] Finish the review of all 15 content pages listed below. Update the list if
       pages are added, removed or intentionally excluded from indexing.
 - [ ] Confirm `site` in `astro.config.mjs`, canonical URLs, structured data and
       `public/robots.txt` all use `https://stork-nav.app`.
@@ -33,7 +33,7 @@ HTTP responses when deciding whether pages can be crawled and indexed.
       content or certificate errors.
 - [ ] HTTP redirects permanently to the intended HTTPS URL. If `www` is supported,
       its certificate and redirect to the non-www canonical host also work.
-- [ ] All 16 canonical content URLs return `200` with the intended new content,
+- [ ] All 15 canonical content URLs return `200` with the intended new content,
       including when opened directly or refreshed on a nested documentation URL.
 - [ ] Trailing slash variants such as `/app` resolve consistently to `/app/`.
       Avoid duplicate indexable `/index.html` URLs and redirect loops or chains.
@@ -79,7 +79,7 @@ Use consistent canonical URLs across page metadata, internal links and sitemaps.
       canonical destinations and do not need avoidable redirects.
 - [ ] `https://stork-nav.app/sitemap-index.xml` returns `200` and valid XML,
       referencing `https://stork-nav.app/sitemap-0.xml`.
-- [ ] `https://stork-nav.app/sitemap-0.xml` returns `200` and contains the 16
+- [ ] `https://stork-nav.app/sitemap-0.xml` returns `200` and contains the 15
       intended canonical content URLs exactly once. It excludes `/404/`, the
       `/roadmap/` redirect, preview URLs and any intentionally non-indexable page.
 - [ ] Every sitemap URL returns `200` and agrees with the page canonical.
@@ -109,9 +109,6 @@ Use consistent canonical URLs across page metadata, internal links and sitemaps.
       external project, provider and license links for errors or changed targets.
 - [ ] No orphan content page is reachable only through the sitemap. All intended
       pages have relevant internal links.
-- [ ] Review whether `/identity/` should remain public and indexable: it contains
-      exploratory branding proposals. If excluded, update indexing directives,
-      navigation and sitemap deliberately.
 
 ## Structured data and AI access
 
@@ -122,8 +119,9 @@ a particular Google rich result are separate checks.
 - [ ] Parse JSON-LD from the public HTML and check it with the
       [Schema.org validator](https://validator.schema.org/). `WebSite` and
       `WebPage` identifiers and URLs use the production domain consistently.
-- [ ] `/app/` describes STORK as `SoftwareApplication` with the verified platform
-      and source identity. No invented offers, reviews, ratings, download URL,
+- [ ] `/app/` describes STORK as `SoftwareApplication` with its source
+      identity. Leave platform metadata unspecified until release support is
+      documented. No invented offers, reviews, ratings, download URL,
       release version or certification is added to satisfy a validator.
 - [ ] Use the [Rich Results Test](https://search.google.com/test/rich-results)
       for supported result types, if pursued. Classify warnings against the
@@ -140,7 +138,7 @@ a particular Google rich result are separate checks.
       or operating interactive controls. A good automated agent score alone
       does not demonstrate indexing or citation by AI services.
 
-## Review all 16 content pages
+## Review all 15 content pages
 
 For each page, review factual accuracy and availability claims; spelling and
 readability; all links and images; mobile and desktop layouts in both themes;
@@ -151,7 +149,6 @@ the public HTML. Check the box only after the page passes that complete review.
 - [ ] `/app/` — implemented capabilities, connection requirements and limitations.
 - [ ] `/hardware/` — development status, design intentions and release claims.
 - [ ] `/downloads/` — actual distribution and design-file availability.
-- [ ] `/identity/` — clearly labeled proposals and accurate current-brand copy.
 - [ ] `/docs/` — guide descriptions and complete navigation.
 - [ ] `/docs/getting-started/` — usable setup instructions and distribution status.
 - [ ] `/docs/navigation/` — navigation behavior, offline scope and data freshness.
@@ -237,12 +234,40 @@ Lighthouse SEO 100 as proof that pages have been indexed.
       canonical. Request indexing of key pages where appropriate.
 - [ ] Monitor indexing exclusions, soft 404s, duplicate/canonical conflicts,
       crawl failures, security issues and manual actions. Investigate important
-      missing pages; indexing all 16 immediately is not a launch requirement.
+      missing pages; indexing all 15 immediately is not a launch requirement.
 - [ ] Review uptime, certificate renewal, error logs and crawler access after
       launch. Check broken links and indexing reports again over the following
       days and weeks; watch search impressions, clicks and real-user performance.
 - [ ] Record an owner for unresolved issues and a rollback decision if public
       pages become inaccessible, content is wrong or production assets break.
+
+## Accepted hosting limitations — 28 November 2026
+
+The following findings from the production review are accepted as non-blocking
+hosting limitations for this release. The maintainer reports no access to the
+required hosting/proxy settings. The affected checklist items remain unchecked;
+this acceptance does not mean those checks passed.
+
+1. **Canonical host mismatch:** the hosting proxy redirects
+   `https://stork-nav.app/` and all 15 content URLs to `https://www.stork-nav.app/`,
+   while canonical URLs, sitemaps and JSON-LD declare the non-www host. This adds
+   redirects and leaves conflicting canonical signals. Follow-up requires
+   hosting-provider access or support to align the redirects with the declared
+   host. Do not enable the commented www-to-apex rule in `public/.htaccess`
+   while the proxy still redirects in the opposite direction; that would create
+   a redirect loop.
+2. **Stale cached redirect:** `https://www.stork-nav.app/app` returned a cached
+   `301` to `http://www.stork-nav.app/app/`, followed by a redirect back to HTTPS.
+   The response had `X-Aruba-Cache: HIT`; the same path with a new query parameter
+   returned an HTTPS destination with `X-Aruba-Cache: MISS`. This indicates a
+   stale proxy-cache entry rather than a failure of the current normalization
+   rule. Follow-up is to recheck after cache expiry, or ask the provider to purge
+   the cached redirect if it persists. Expiry and resolution have not been
+   verified.
+
+Follow-up coordination rests with the maintainer; changes to the proxy settings
+or cache require hosting access or provider support. These exceptions cover only
+the two findings above, not the other pending production checks.
 
 ## Release record
 
