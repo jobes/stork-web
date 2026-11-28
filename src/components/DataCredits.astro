@@ -97,31 +97,37 @@ const groups = [
       All sources &amp; how they are used
     </a>
   </div>
-  <div class="credits-grid">
-    {groups.map((group) => (
-      <div class="credits-group">
-        <h3>{group.title}</h3>
-        <ul>
-          {group.providers.map((provider) => (
-            <li>
-              <a href={provider.url} target="_blank" rel="noopener">
-                {provider.name}
-              </a>
-              <span> — {provider.role}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>
-  <p class="credits-note">
-    Local traffic can come from a compatible GDL90 receiver or{' '}
-    <a href="https://www.safesky.app/" target="_blank" rel="noopener">
-      SafeSky
-    </a>
-    . Flight and engine readings come from your device and compatible onboard
-    instruments.
-  </p>
+  <details class="credits-disclosure">
+    <summary>
+      View data providers
+      <span class="credits-disclosure-mark" aria-hidden="true"></span>
+    </summary>
+    <div class="credits-grid">
+      {groups.map((group) => (
+        <div class="credits-group">
+          <h3>{group.title}</h3>
+          <ul>
+            {group.providers.map((provider) => (
+              <li>
+                <a href={provider.url} target="_blank" rel="noopener">
+                  {provider.name}
+                </a>
+                <span> — {provider.role}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="credits-note">
+      Local traffic can come from a compatible GDL90 receiver or{' '}
+      <a href="https://www.safesky.app/" target="_blank" rel="noopener">
+        SafeSky
+      </a>
+      . Flight and engine readings come from your device and compatible onboard
+      instruments.
+    </p>
+  </details>
 </section>
 
 <style>
@@ -152,6 +158,40 @@ const groups = [
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 70px;
+  }
+  .credits-disclosure {
+    border-block: 1px solid var(--line);
+  }
+  .credits-disclosure summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 22px;
+    color: var(--blue);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .credits-disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+  .credits-disclosure summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+  .credits-disclosure-mark {
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    flex-shrink: 0;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .credits-disclosure[open] .credits-disclosure-mark {
+    transform: rotate(225deg);
   }
   .credits-group {
     border-top: 1px solid var(--line);
@@ -184,7 +224,7 @@ const groups = [
   .credits-note {
     font-size: 0.875rem;
     color: var(--muted);
-    margin: 28px 0 0;
+    margin: 28px 0;
     max-width: 850px;
   }
   @media (max-width: 760px) {

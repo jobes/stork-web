@@ -33,9 +33,17 @@ const flightTools = [
     dataTopics: ['aeronautical', 'activity', 'traffic'],
   },
   {
-    label: 'Instruments & flight records',
-    title: 'Arrange the cockpit. Keep the flight.',
-    text: 'Drag and resize instrument widgets around your map. Automatic flight logging stores your track and available telemetry, with statistics and GPX export after landing.',
+    label: 'Your cockpit layout',
+    title: 'Put your flight data where you want it.',
+    text: 'Drag instrument widgets around your map to arrange the view that suits your cockpit. Your layout is saved for your active pilot profile.',
+    href: '/app/#instruments',
+    link: 'Explore cockpit customization',
+    dataTopics: [],
+  },
+  {
+    label: 'Flight records',
+    title: 'Keep the flight.',
+    text: 'Automatic flight logging stores your track and available telemetry, with statistics and GPX export after landing.',
     href: '/app/#logging',
     link: 'Explore flight records',
     dataTopics: [],
@@ -217,34 +225,7 @@ const flightTools = [
       </h2>
       <p>
         See nearby traffic alongside your route. Filter by distance and
-        altitude, with configurable predictive collision warnings. Connect{' '}
-        <a
-          class="underlined-link"
-          href="https://www.glidernet.org/"
-          target="_blank"
-          rel="noopener"
-        >
-          Open Glider Network (OGN)
-        </a>
-        and{' '}
-        <a
-          class="underlined-link"
-          href="https://puretrack.io/"
-          target="_blank"
-          rel="noopener"
-        >
-          PureTrack
-        </a>{' '}
-        or your local GDL90 receiver /{' '}
-        <a
-          class="underlined-link"
-          href="https://www.safesky.app/"
-          target="_blank"
-          rel="noopener"
-        >
-          SafeSky
-        </a>{' '}
-        to bring available traffic into your map.
+        altitude, with configurable predictive collision warnings.
       </p>
       <a class="underlined-link" href="/docs/traffic/">
         Sources, setup &amp; limitations
@@ -373,26 +354,24 @@ const flightTools = [
   <section class="editorial-section container open-invitation">
     <p class="technical-label">Independent navigation. Open development.</p>
     <h2>
-      Make it
+      Help shape
       <br />
-      <span>yours.</span>
+      <span>STORK.</span>
     </h2>
     <div class="invitation-copy">
-      <p>
-        Read the code. Understand the instruments. Help build what comes next.
-      </p>
+      <p>Share feedback, report issues or contribute to the project.</p>
       <p>STORK is an evolving open-source project for pilots and makers.</p>
       <div class="heading-actions">
+        <a class="flight-button" href="/docs/contributing/">
+          Contribute
+        </a>
         <a
-          class="flight-button"
+          class="quiet-link"
           href="https://github.com/jobes/stork"
           target="_blank"
           rel="noopener"
         >
           Explore the source
-        </a>
-        <a class="quiet-link" href="/docs/">
-          Read the guides
         </a>
       </div>
     </div>
