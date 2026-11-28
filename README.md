@@ -36,10 +36,21 @@ corrected, those paths may still incur an extra domain redirect.
 After uploading, verify the actual responses: canonical pages should return
 `200`; `/roadmap/`, `/app` and `/app/index.html` should redirect permanently to
 their canonical paths; an unknown route should return `404` with STORK navigation.
-Check gzip on JavaScript, `no-cache` on HTML and sitemaps, and the one-year
-immutable policy only on content-hashed `_astro/` assets. Purge the hosting cache
-when deploying this configuration, and retain the previous deployment for rollback.
+Check gzip on JavaScript, `public, max-age=300` on HTML and sitemaps, and the
+one-year immutable policy only on content-hashed `_astro/` assets. Other static
+assets have a one-hour lifetime; errors use `no-store`. HiSpeed Cache stays enabled.
+Purge its stored content once after uploading a complete release so existing
+entries with the previous lifetime are replaced. Retain the previous deployment
+for rollback.
 Astro's development and preview servers do not execute `.htaccess`.
+
+Upload new `_astro/` and Pagefind files before replacing the HTML. Preserve older
+generated assets on the server while cached HTML or open browser tabs may still
+reference them; do not deploy by deleting those asset directories first. Changing
+the cache policy does not shorten the lifetime of responses already cached under
+the old policy. For the initial transition from Aruba's default caching, retain
+the previous assets for at least 12 hours and clear the hosting cache after the
+upload. Asset retention also protects browsers that have not yet refreshed HTML.
 
 The retired `/identity/` proposals and its three `assets/mark-*.svg` files are
 excluded from the build. Remove their old copies from the server when deploying;

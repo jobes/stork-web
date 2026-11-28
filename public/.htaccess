@@ -29,8 +29,8 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-    # Revalidate HTML, robots, sitemaps and search manifests on repeat visits.
-    Header set Cache-Control "no-cache" "expr=%{REQUEST_STATUS} < 400"
+    # Cache HTML, robots, sitemaps and search manifests for five minutes.
+    Header set Cache-Control "public, max-age=300" "expr=%{REQUEST_STATUS} < 400"
 
     # These public files keep their names between builds: cache briefly.
     Header set Cache-Control "public, max-age=3600" "expr=%{REQUEST_STATUS} == 200 && %{REQUEST_URI} =~ m#\.(?:css|js|woff2|avif|webp|png|jpe?g|svg|ico|mp4)$#"
