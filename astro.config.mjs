@@ -15,7 +15,7 @@ export default defineConfig({
         Head: './src/components/starlight/Head.astro',
         MarkdownContent: './src/components/starlight/MarkdownContent.astro',
       },
-      favicon: '/assets/favicon.svg',
+      favicon: '/assets/favicon.png',
       customCss: ['./src/starlight.css'],
       sidebar: [
         { label: 'STORK website', link: '/' },

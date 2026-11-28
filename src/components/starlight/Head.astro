@@ -1,12 +1,14 @@
 ---
 import DefaultHead from '@astrojs/starlight/components/Head.astro';
 import StructuredData from '../StructuredData.astro';
+import FaviconTheme from '../FaviconTheme.astro';
 
 const { entry } = Astro.locals.starlightRoute;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <DefaultHead />
+<FaviconTheme />
 {entry.id !== '404' && (
   <StructuredData
     title={entry.data.title}

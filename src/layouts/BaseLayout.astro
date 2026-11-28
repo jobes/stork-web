@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StructuredData from '../components/StructuredData.astro';
+import FaviconTheme from '../components/FaviconTheme.astro';
 import sharedStyles from '../styles/shared.css?url';
 import catalogStyles from '../styles.css?url';
 const {
@@ -30,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       canonical={canonical}
     />
     <title>{title}</title>
-    <link rel="icon" href="/assets/favicon.svg" />
+    <link rel="icon" href="/assets/favicon.png" />
     <script is:inline>
       try {
         const v = localStorage.getItem('stork-theme');
@@ -42,6 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
               : 'dark';
       } catch (e) {}
     </script>
+    <FaviconTheme />
     <slot name="preload" />
     <link rel="preload" as="style" href={sharedStyles} />
     <link rel="stylesheet" href={sharedStyles} />

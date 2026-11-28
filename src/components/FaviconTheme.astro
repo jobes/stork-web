@@ -1,0 +1,24 @@
+<script is:inline>
+  (() => {
+    const icon = document.querySelector('link[rel="icon"]');
+    if (!icon) return;
+
+    const systemTheme = matchMedia('(prefers-color-scheme: light)');
+    const updateIcon = () => {
+      const theme = document.documentElement.dataset.theme;
+      const light =
+        theme === 'light' || (theme !== 'dark' && systemTheme.matches);
+      icon.setAttribute(
+        'href',
+        light ? '/assets/favicon-light.png' : '/assets/favicon.png',
+      );
+    };
+
+    updateIcon();
+    new MutationObserver(updateIcon).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    systemTheme.addEventListener('change', updateIcon);
+  })();
+</script>
