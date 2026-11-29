@@ -1,0 +1,48 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section
+  class:list={['heading-hero', 'container', { 'heading-layout': hasVisual }]}
+  aria-labelledby={id}
+>
+  <div class="heading-copy">
+    <p class="technical-label hero-kicker">{label}</p>
+    <h1 id={id}>
+      <slot name="title" />
+    </h1>
+    <p class="heading-description">
+      <slot name="description" />
+    </p>
+    {Astro.slots.has('actions') && (
+      <div class="heading-actions">
+        <slot name="actions" />
+      </div>
+    )}
+    <slot />
+  </div>
+  {hasVisual && (
+    <div class="hero-visual">
+      <slot name="visual" />
+    </div>
+  )}
+</section>
+
+<style>
+  .hero-visual {
+    min-width: 0;
+    padding-top: 34px;
+  }
+
+  @media (max-width: 760px) {
+    .hero-visual {
+      padding-top: 0;
+    }
+  }
+</style>

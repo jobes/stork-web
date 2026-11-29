@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 ---
 
 <BaseLayout
@@ -8,18 +9,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     'Find STORK source code and check the status of application distribution and planned hardware design-file releases.'
   }
 >
-  <section class="page-hero container">
-    <span class="eyebrow">DOWNLOADS</span>
-    <h1>
+  <PageHero id="downloads-title" label="Downloads">
+    <Fragment slot="title">
       Get started
       <br />
-      <span class="gradient-text">with STORK.</span>
-    </h1>
-    <p class="lead">
+      <span>with STORK.</span>
+    </Fragment>
+    <Fragment slot="description">
       Follow the STORK app's development and access its source. Official
       distribution channels will appear here as they become available.
-    </p>
-  </section>
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class="container download-grid">
       <article class="download-card">

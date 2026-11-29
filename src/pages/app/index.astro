@@ -4,7 +4,6 @@ import FeatureCopy from '../../components/app/FeatureCopy.astro';
 import AppScreenshot from '../../components/app/AppScreenshot.astro';
 import { appFeatures } from '../../data/app-features';
 import appStyles from '../../styles/app.css?url';
-import heroStyles from '../../styles/home-hero.css?url';
 
 const [
   navigation,
@@ -23,7 +22,6 @@ const [
   description="Explore STORK: offline navigation, weather along your route, airspace information, traffic awareness, connected engine instruments, radio control and flight records."
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href={heroStyles} />
     <link rel="stylesheet" href={appStyles} />
   </Fragment>
 

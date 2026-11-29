@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 ---
 
 <BaseLayout
@@ -8,18 +9,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     'Find STORK guides for setup, navigation, traffic, data sources, proposed hardware, safety and contributing to the project.'
   }
 >
-  <section class="page-hero container">
-    <span class="eyebrow">DOCUMENTATION</span>
-    <h1>
+  <PageHero id="documentation-title" label="Documentation">
+    <Fragment slot="title">
       Know the system.
       <br />
-      <span class="gradient-text">Make it yours.</span>
-    </h1>
-    <p class="lead">
+      <span>Make it yours.</span>
+    </Fragment>
+    <Fragment slot="description">
       Guides for using the STORK app, understanding traffic features, exploring
       the proposed hardware architecture and contributing responsibly.
-    </p>
-  </section>
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class="container doc-cards">
       <a class="doc-card" href="/docs/getting-started/">

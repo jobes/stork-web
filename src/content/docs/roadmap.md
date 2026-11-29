@@ -16,14 +16,21 @@ A transparent view of what exists, what is being built, and what is still a long
 
 ## In development
 
-- ESP32 CAN-to-network gateway
-- Airspeed and barometric pressure sensor modules
-- Analog engine monitoring module
-- KRT2 remote-control interface
-- Hardware validation and release documentation
+- DroneCAN Gateway connecting tablets and phones running STORK to DroneCAN, with USB power for the tablet
+- Airspeed sensor module
+- DroneCAN Bridge for connecting other devices and networks
 
 ## Planned
 
+- DroneCAN Bus for data connections and module power distribution
+- GPS module
+- Barometric pressure sensor module
+- Compass
+- DroneCAN Analog module for acquiring analog measurements
+- ADS-L Radio
+- Black Box hardware recorder
+- Bluetooth Audio Mixer
+- Hardware validation and release documentation
 - Public Google Play release
 - Community forum on Flarum
 - Broader interoperability with third-party avionics ecosystems

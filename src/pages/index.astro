@@ -4,7 +4,6 @@ import HeroDemo from '../components/HeroDemo.astro';
 import RouteDiagram from '../components/RouteDiagram.astro';
 import DataCredits from '../components/DataCredits.astro';
 import DataAttribution from '../components/DataAttribution.astro';
-import heroStyles from '../styles/home-hero.css?url';
 import homeStyles from '../styles/home.css?url';
 
 const flightTools = [
@@ -68,8 +67,6 @@ const flightTools = [
     document.head.append(posterPreload);
   </script>
   <Fragment slot="head">
-    <link rel="preload" as="style" href={heroStyles} />
-    <link rel="stylesheet" href={heroStyles} />
     <link
       rel="stylesheet"
       href={homeStyles}
