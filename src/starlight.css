@@ -44,3 +44,20 @@ h6,
 :root {
   --sl-nav-height: 5rem;
 }
+
+/* Keep portrait instructional screenshots readable without filling the page. */
+.sl-markdown-content .guide-map-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 12px;
+}
+.sl-markdown-content figure:has(.guide-map-screenshot) figcaption {
+  margin-top: 12px;
+  color: var(--sl-color-gray-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}

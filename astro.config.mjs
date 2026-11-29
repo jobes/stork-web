@@ -6,7 +6,10 @@ export default defineConfig({
   output: 'static',
   build: { inlineStylesheets: 'never' },
   trailingSlash: 'always',
-  redirects: { '/roadmap/': '/docs/roadmap/' },
+  redirects: {
+    '/roadmap/': '/docs/roadmap/',
+    '/docs/app-features/': '/docs/features/',
+  },
   integrations: [
     starlight({
       title: 'STORK',
@@ -22,19 +25,33 @@ export default defineConfig({
         { label: 'STORK website', link: '/' },
         { label: 'Documentation overview', link: '/docs/' },
         {
-          label: 'Guides',
+          label: 'Start here',
           items: [
             'docs/getting-started',
-            'docs/navigation',
-            'docs/app-features',
-            'docs/data-sources',
-            'docs/traffic',
-            'docs/hardware-architecture',
-            'docs/licensing',
+            'docs/features',
             'docs/safety',
-            'docs/contributing',
-            'docs/roadmap',
+            'docs/data-sources',
           ],
+        },
+        {
+          label: 'Navigation & maps',
+          collapsed: true,
+          items: ['docs/navigation', 'docs/aviation-map'],
+        },
+        {
+          label: 'Traffic & airspace',
+          collapsed: true,
+          items: ['docs/traffic'],
+        },
+        {
+          label: 'Connected equipment',
+          collapsed: true,
+          items: ['docs/hardware-architecture'],
+        },
+        {
+          label: 'Project',
+          collapsed: true,
+          items: ['docs/contributing', 'docs/roadmap', 'docs/licensing'],
         },
       ],
     }),

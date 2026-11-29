@@ -27,7 +27,7 @@ Downloaded map tiles and locally cached information can be used offline. Their p
 | [Deutscher Wetterdienst (DWD)](https://www.dwd.de/EN/ourservices/nwp_forecast_data/nwp_forecast_data.html) | The ICON EU Native numerical weather model requested through Open-Meteo (`dwd_icon_eu_native`). DWD supplies the model; Open-Meteo delivers the API data. |
 | [RainViewer](https://www.rainviewer.com/)                                                                  | Precipitation radar imagery displayed as a map layer. Radar imagery and model forecasts are separate sources.                                             |
 
-Forecasts are fetched over the internet and held in memory for the current app session. A previously fetched profile may remain usable for its covered times during a refresh failure; it is not a persistent offline forecast download. Forecast coverage and local accuracy vary. Read the [feature guide](/docs/app-features/#route-forecasts) for the planning limitations.
+Forecasts are fetched over the internet and held in memory for the current app session. A previously fetched profile may remain usable for its covered times during a refresh failure; it is not a persistent offline forecast download. Forecast coverage and local accuracy vary. Read the [feature guide](/docs/features/#route-forecasts) for the planning limitations.
 
 ## Airspace activity
 

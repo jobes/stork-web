@@ -6,6 +6,8 @@ order: 2
 
 The STORK app offers a moving-map interface with heading information, flight data overlays, and route-oriented navigation. The base map uses [OpenStreetMap](https://www.openstreetmap.org/copyright) data through [Protomaps](https://protomaps.com/) vector tiles. Terrain elevation comes from [Mapterhorn](https://mapterhorn.com/), and airport and airspace information comes from [openAIP](https://www.openaip.net/).
 
+For step-by-step map controls, read [Aviation map](/docs/aviation-map/).
+
 ## Core capabilities
 
 - GPS-based navigation and configurable instrument widgets.
@@ -19,4 +21,4 @@ The STORK app offers a moving-map interface with heading information, flight dat
 
 Check map freshness, GPS reception, airspace information and the accuracy of all displayed data. Offline operation does not guarantee that every external information source remains available.
 
-See [App features & requirements](/docs/app-features/) for route forecasts, connected instruments and flight records.
+See [All app features](/docs/features/) for route forecasts, connected instruments and flight records.
