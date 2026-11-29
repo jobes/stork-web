@@ -335,3 +335,49 @@ with matching AVIF/WebP first-frame posters. `HeroDemo.astro` loads the selected
 theme in the background, plays once inline and muted, and retains the last frame.
 It offers pause/replay controls and disables autoplay for reduced-motion preferences.
 The kit does not copy or publish new takes automatically.
+
+## App overview still images
+
+The homepage uses `HeroDemo`. The `/app/` overview has a compact, text-led
+introduction and uses stills in `public/assets/app/` within its feature sections. `route-{light,dark}.webp` and
+`weather-{light,dark}.webp` are frames extracted at 9 s and 17 s from the
+existing public hero recordings. They show a demonstration route, simulated
+position and historical example forecast, not current flight information.
+
+`widgets-{light,dark}.webp` are WebP copies of STORK's
+`test/visual/goldens/map_widgets_phone_portrait_en_{light,dark}.png` at the
+reviewed application snapshot `46f49e4`. These are actual rendered application
+widgets using test telemetry. The app overview presents SVG viewBox excerpts
+of the original screenshots; the engine figure arranges oil, cylinder/fuel and
+RPM excerpts together. It does not invent instrument readings or controls.
+
+These images were inspected for personal data before inclusion. They contain
+no profile identities, account credentials or private flight records. Captions
+distinguish the recorded app, sample telemetry and schematic illustrations.
+Keep those distinctions when replacing the images. The logbook diagram is an explanatory illustration rather than an application
+screenshot.
+
+The complete cockpit overview uses `overview-{dark,light}.webp`, converted
+from the user-reviewed `app-overview-{dark,light}-20261129.png` captures in
+session `20261129T091200363489Z`. The app content was 540 × 864 at scale 1,
+using an isolated portrait profile and the full mock's stationary GPS, engine,
+fuel and radio data. These are distinct static views for `/app/`; the homepage
+video is unchanged. The light capture includes a reported radio error, while
+the dark capture shows the radio's status at that earlier instant. Both are
+unaltered application captures, with a caption identifying simulated data.
+
+Traffic uses `traffic-{dark,light}.webp`, converted without cropping from
+`traffic-20261129-02.png` and `traffic-light-20261129.png` in the same isolated
+session. Both 540 × 864 captures show two traffic targets near Boleráz–Štefan
+Banič (LZTR) and Trnava, with no displayed aircraft identifiers or personal
+profile information. The captures are from different instants; target positions
+differ between themes. The caption identifies recorded traffic rather than
+current positions. These replace the former traffic schematic on `/app/`.
+
+The engine section now uses one continuous SVG viewBox (`0 656 380 208`)
+from `overview-{dark,light}.webp`, preserving the captured engine layout and
+readings instead of assembling separate warning-state widgets. The cockpit
+customization section compares the existing route capture with the connected
+cockpit overview. Both switch with the website theme and retain their original
+proportions. No suitable captured logbook screen was available; its compact
+workflow remains explicitly labelled as a schematic.

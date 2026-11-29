@@ -1,0 +1,96 @@
+---
+interface Props {
+  light: string;
+  dark: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  loading?: 'eager' | 'lazy';
+  crop?: string;
+  excerpts?: {
+    viewBox: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  }[];
+  class?: string;
+}
+const {
+  light,
+  dark,
+  alt,
+  width,
+  height,
+  caption,
+  loading = 'lazy',
+  crop,
+  excerpts,
+  class: className,
+} = Astro.props;
+---
+
+<figure class:list={['app-screenshot', className]}>
+  <a
+    class="app-preview-link"
+    href={light}
+    data-app-preview
+    data-preview-light={light}
+    data-preview-dark={dark}
+    data-preview-alt={alt}
+    data-preview-caption={caption}
+    aria-label={`Enlarge image: ${alt}`}
+    target="_blank"
+    rel="noopener"
+  >
+    {(['light', 'dark'] as const).map((theme) =>
+      crop ? (
+        <svg
+          class={`app-shot-${theme}`}
+          viewBox={crop}
+          role="img"
+          aria-label={alt}
+        >
+          {excerpts ? (
+            excerpts.map((part) => (
+              <svg
+                x={part.x}
+                y={part.y}
+                width={part.width}
+                height={part.height}
+                viewBox={part.viewBox}
+              >
+                <image
+                  href={theme === 'light' ? light : dark}
+                  width={width}
+                  height={height}
+                />
+              </svg>
+            ))
+          ) : (
+            <image
+              href={theme === 'light' ? light : dark}
+              width={width}
+              height={height}
+            />
+          )}
+        </svg>
+      ) : (
+        <img
+          class={`app-shot-${theme}`}
+          src={theme === 'light' ? light : dark}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={loading}
+          decoding="async"
+        />
+      ),
+    )}
+    <span class="app-enlarge" aria-hidden="true">
+      Enlarge
+    </span>
+  </a>
+  <figcaption>{caption}</figcaption>
+</figure>

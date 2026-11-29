@@ -1,130 +1,201 @@
-// Verified against jobes/stork README and documentation/features on 2026-11-27.
-// Describes source capabilities, not a promise of a published binary release.
-export const appFeatures = [
+// Source capabilities verified against jobes/stork at 46f49e4 on 2026-11-29.
+// Keep requirements alongside benefits; do not imply a published binary release.
+type DataTopic =
+  'maps' | 'aeronautical' | 'activity' | 'weather' | 'radar' | 'traffic';
+export interface AppFeature {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  details: { title: string; text: string }[];
+  requirement: string;
+  href: string;
+  link: string;
+  dataTopics: DataTopic[];
+}
+
+export const appFeatures: AppFeature[] = [
   {
     id: 'navigation',
-    label: 'Navigation',
-    title: 'A route that moves with you.',
+    label: 'Offline maps & navigation',
+    title: 'Plan the route. Take the map.',
     description:
-      'Build waypoint routes, reorder legs and follow your progress with ETA, ETE and automatic waypoint advancement.',
+      'Plan with waypoints, download your flying area and follow your flight offline.',
     details: [
-      'GPS follow mode and predictive course line',
-      'Saved favourites you can add to a route',
-      'Airport and airspace details from openAIP',
+      {
+        title: 'Prepare your route',
+        text: 'Search airports, save places and reorder waypoints.',
+      },
+      {
+        title: 'Take your maps offline',
+        text: 'Download base maps, aviation layers, terrain and airport details.',
+      },
+      {
+        title: 'Follow your progress',
+        text: 'Keep time and distance to your next point and destination in view.',
+      },
     ],
-    source: 'navigation.md',
-    dataTopics: ['aeronautical'],
-  },
-  {
-    id: 'offline',
-    label: 'Offline maps',
-    title: 'Take the map with you.',
-    description:
-      'Download PMTiles vector maps before departure, with background downloads and progress tracking.',
-    details: [
-      'Locally stored maps for offline use',
-      'Cached airport and airspace metadata',
-      'Live services still require connectivity',
-    ],
-    source: 'offline-maps.md',
+    requirement:
+      'Live services and online town search need an internet connection.',
+    href: '/docs/navigation/',
+    link: 'Navigation guide',
     dataTopics: ['maps', 'aeronautical'],
   },
   {
     id: 'weather',
-    label: 'Flight forecast',
-    title: 'See the wind along your route.',
+    label: 'Weather along your route',
+    title: 'The right altitude. The right time.',
     description:
-      'Explore forecasts at your planned altitude and arrival time, with wind-adjusted ETA and aircraft-specific wind and gust limits.',
+      'See forecast conditions where you expect to be, at your planned altitude and arrival time.',
     details: [
-      'Wind, surface gusts and precipitation',
-      'Planned departure and waypoint altitudes',
-      'Open-Meteo / DWD ICON EU model data; internet required',
+      {
+        title: 'Plan around the wind',
+        text: 'Inspect wind, temperature, surface gusts and precipitation along your route.',
+      },
+      {
+        title: 'Account for changing conditions',
+        text: 'Adjust departure time or altitude and see wind-adjusted arrival estimates.',
+      },
+      {
+        title: 'Use your aircraft’s limits',
+        text: 'Set wind and gust thresholds, review route warnings and precipitation radar.',
+      },
     ],
-    source: 'flight-weather.md',
-    dataTopics: ['weather'],
+    requirement:
+      'Internet required. Forecasts remain in memory for the current session.',
+    href: 'https://github.com/jobes/stork/blob/main/documentation/features/flight-weather.md',
+    link: 'Route weather guide',
+    dataTopics: ['weather', 'radar'],
   },
   {
     id: 'airspace',
-    label: 'Aeronautical information',
-    title: 'Give the map more context.',
+    label: 'Airspaces & airports',
+    title: 'Understand what is on your route.',
     description:
-      'Inspect airport and airspace information, with active-airspace highlighting for Slovakia and Czechia.',
+      'Tap the map for airport information, airspace boundaries and vertical limits.',
     details: [
-      'openAIP airport and airspace metadata',
-      'Slovak and Czech AUP/UUP activity sources',
-      'Published airspace activity where supported',
+      {
+        title: 'Airport details',
+        text: 'Inspect available runways, elevation and published frequencies.',
+      },
+      {
+        title: 'Airspace activity',
+        text: 'See active, inactive or unknown status, with source and validity where available.',
+      },
     ],
-    source: 'active-airspaces.md',
+    requirement:
+      'Live activity covers Slovakia and Czechia. Verify current official information.',
+    href: 'https://github.com/jobes/stork/blob/main/documentation/features/active-airspaces.md',
+    link: 'Airspace coverage',
     dataTopics: ['aeronautical', 'activity'],
   },
   {
     id: 'traffic',
     label: 'Traffic awareness',
-    title: 'Bring traffic into the picture.',
+    title: 'A wider view of the flight.',
     description:
-      'Combine OGN, PureTrack and local GDL90 traffic with filtering and configurable collision prediction.',
+      'Bring nearby traffic from network feeds and a compatible local receiver onto your map.',
     details: [
-      'Multiple sources with target deduplication',
-      'Horizontal and vertical traffic filters',
-      'Predictive warnings depend on available traffic data',
+      {
+        title: 'Choose your sources',
+        text: 'Combine OGN, configured PureTrack access and local GDL90 data.',
+      },
+      {
+        title: 'Focus on relevant traffic',
+        text: 'Filter by distance and relative altitude, inspect targets and configure predictive visual advisories.',
+      },
     ],
-    source: 'traffic.md',
+    requirement:
+      'Coverage depends on sources, equipment and connectivity. Traffic information supplements lookout.',
+    href: '/docs/traffic/',
+    link: 'Traffic guide',
     dataTopics: ['traffic'],
   },
   {
-    id: 'instruments',
-    label: 'Your cockpit',
-    title: 'Keep your flight data in view.',
-    description:
-      'Arrange draggable, resizable instrument widgets around the map and choose the units that suit your cockpit.',
-    details: [
-      'Light and dark interfaces',
-      'Altitude, speed and vertical-speed information',
-      'Pilot and aircraft profiles; English and Slovak UI',
-    ],
-    source: 'customizable-widgets-layout.md',
-    dataTopics: [],
-  },
-  {
     id: 'telemetry',
-    label: 'Connected instruments',
-    title: 'See what your aircraft is telling you.',
+    label: 'Connected engine instruments',
+    title: 'Listen to your aircraft.',
     description:
-      'Receive DroneCAN data over a compatible Cannelloni UDP bridge, including engine monitoring and indicated airspeed.',
+      'Keep engine readings beside your route, with limits saved for your aircraft.',
     details: [
-      'RPM, fuel, oil pressure and temperature, CHT and EGT',
-      'Gauges with configurable threshold alarms',
-      'Node discovery, diagnostics and parameter configuration',
+      {
+        title: 'Engine and fuel at a glance',
+        text: 'View RPM, CHT, EGT, oil temperature and pressure, and fuel quantity.',
+      },
+      {
+        title: 'Recognise changing readings',
+        text: 'Set warning thresholds and distinguish limit exceedances from missing or expired data.',
+      },
     ],
-    source: 'engine-telemetry.md',
+    requirement: 'Requires compatible sensors and a DroneCAN gateway.',
+    href: 'https://github.com/jobes/stork/blob/main/documentation/features/engine-telemetry.md',
+    link: 'Connection & instrument guide',
     dataTopics: [],
   },
   {
     id: 'radio',
-    label: 'VHF radio',
-    title: 'Keep frequencies close at hand.',
+    label: 'VHF radio control',
+    title: 'From the airport to standby.',
     description:
-      'Monitor and control a compatible DroneCAN VHF radio from the app, with nearby frequency discovery and saved favourites.',
+      'Send an airport frequency to a compatible radio without leaving your map.',
     details: [
-      'Map overlay and interactive radio controls',
-      'Quick and advanced control views',
-      'Requires compatible radio hardware and transport',
+      {
+        title: 'Tune and swap',
+        text: 'Set active or standby channels, swap frequencies and monitor reported radio status.',
+      },
+      {
+        title: 'Keep your regular channels',
+        text: 'Save favourite frequencies and use the audio controls supported by your radio.',
+      },
     ],
-    source: 'vhf-radio.md',
+    requirement:
+      'Requires a radio or adapter supporting the STORK DroneCAN protocol and a compatible gateway.',
+    href: 'https://github.com/jobes/stork/blob/main/documentation/features/vhf-radio.md',
+    link: 'Radio compatibility',
     dataTopics: ['aeronautical'],
   },
   {
-    id: 'logging',
-    label: 'Flight records',
-    title: 'Keep the story of every flight.',
+    id: 'instruments',
+    label: 'Your cockpit, your layout',
+    title: 'Put your flight data where it belongs.',
     description:
-      'Record flights automatically, review flight statistics and export your track as GPX.',
+      'Move widgets around the map and keep a layout for each pilot.',
     details: [
-      'Automatic takeoff and landing detection',
-      'Local flight and telemetry history',
-      'Pilot and aircraft associations for your records',
+      {
+        title: 'Make room for what matters',
+        text: 'Adjust controls independently of map labels; choose your theme and units.',
+      },
+      {
+        title: 'Switch profiles',
+        text: 'Keep pilot preferences and aircraft settings ready for your next flight.',
+      },
     ],
-    source: 'black-box-logging.md',
+    requirement:
+      'Readings depend on GPS, terrain data and connected sensors. Layouts are saved locally.',
+    href: 'https://github.com/jobes/stork/blob/main/documentation/features/customizable-widgets-layout.md',
+    link: 'Customize your cockpit',
     dataTopics: [],
   },
-] as const;
+  {
+    id: 'logging',
+    label: 'Automatic flight logbook',
+    title: 'Land with a record of the flight.',
+    description:
+      'Automatic takeoff and landing detection records your track and available telemetry.',
+    details: [
+      {
+        title: 'Review the flight',
+        text: 'Browse statistics and recorded alerts, add notes and filter by pilot or aircraft.',
+      },
+      {
+        title: 'Keep your track',
+        text: 'Export the recorded route as GPX.',
+      },
+    ],
+    requirement:
+      'Stored on your device. Background recording depends on system permissions.',
+    href: 'https://github.com/jobes/stork/blob/main/documentation/features/black-box-logging.md',
+    link: 'Flight records & GPX',
+    dataTopics: [],
+  },
+];

@@ -2,7 +2,7 @@
 title: 'App features & requirements'
 description: 'What STORK implements, which features need a connection, and where to find the technical documentation.'
 order: 3
-reviewedAt: '2026-11-27'
+reviewedAt: '2026-11-29'
 ---
 
 STORK is an open-source flight navigation application. The capabilities below are documented in the [application repository](https://github.com/jobes/stork). They describe the implementation, rather than the availability of a published binary or compatibility with every device.
@@ -37,7 +37,7 @@ Coverage, source freshness and connectivity affect what is displayed. Verify ope
 
 ## Instruments and connected equipment
 
-Widgets can be dragged and resized. The interface supports light and dark modes, configurable units, pilot and aircraft profiles, and English and Slovak languages.
+Widgets can be repositioned, with a shared control scale that is independent of map label size. Layout positions are saved per pilot, and instrument limits are saved per aircraft. The interface supports light and dark modes, configurable units, pilot and aircraft profiles, and English and Slovak languages.
 
 DroneCAN telemetry uses a compatible Cannelloni UDP bridge. Supported telemetry includes indicated airspeed and engine readings such as RPM, fuel, oil pressure and temperature, CHT and EGT. Engine gauges include configurable threshold alarms. Vertical-speed estimation can use barometric or GPS inputs.
 

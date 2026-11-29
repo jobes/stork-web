@@ -1,0 +1,36 @@
+---
+import type { AppFeature } from '../../data/app-features';
+import DataAttribution from '../DataAttribution.astro';
+interface Props {
+  feature: AppFeature;
+  headingId: string;
+}
+const { feature, headingId } = Astro.props;
+const external = feature.href.startsWith('https://');
+---
+
+<div class="app-feature-text">
+  <p class="app-kicker">{feature.label}</p>
+  <h2 id={headingId}>{feature.title}</h2>
+  <p class="app-description">{feature.description}</p>
+  <dl class="app-benefits">
+    {feature.details.map((detail) => (
+      <div>
+        <dt>{detail.title}</dt>
+        <dd>{detail.text}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="app-requirement">{feature.requirement}</p>
+  <div class="app-feature-sources">
+    <DataAttribution topics={feature.dataTopics} />
+  </div>
+  <a
+    class="app-link"
+    href={feature.href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener' : undefined}
+  >
+    {feature.link}
+  </a>
+</div>
