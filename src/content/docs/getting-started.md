@@ -13,4 +13,4 @@ STORK is an open-source flight navigation project. Before using it, read the saf
 3. Verify your positioning, map coverage and flight information before relying on any display.
 4. Use approved or otherwise required aircraft instruments independently of STORK.
 
-Public app distribution is planned; verified release links will be added when available.
+The Android app is not yet available for public download. See [Downloads & source code](/downloads/) for distribution status, the STORK app and DroneCAN firmware repositories, and supporting development tools.

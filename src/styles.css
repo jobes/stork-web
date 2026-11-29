@@ -83,7 +83,6 @@
 }
 .module-card,
 .doc-card,
-.download-card,
 .callout {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -95,8 +94,7 @@
   font: 700 21px 'Roboto';
   margin: 8px 0;
 }
-.module-card p,
-.download-card p {
+.module-card p {
   color: var(--muted);
   font-size: 14px;
 }
@@ -297,34 +295,6 @@
   display: flex;
   justify-content: space-between;
 }
-.download-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-.download-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-height: 320px;
-}
-.download-card h2 {
-  font: 700 30px 'Roboto';
-  margin: 8px 0;
-}
-.download-card .btn,
-.disabled-cta {
-  margin-top: auto;
-}
-.disabled-cta {
-  color: var(--muted);
-  font-weight: 700;
-  font-size: 13px;
-  padding: 12px;
-  border: 1px dashed var(--line);
-  border-radius: 10px;
-  text-align: center;
-}
 .pad-top {
   padding-top: 45px;
 }
@@ -441,7 +411,6 @@
     font-size: 65px;
   }
   .module-grid,
-  .download-grid,
   .doc-cards {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -462,7 +431,6 @@
     font-size: 35px;
   }
   .module-grid,
-  .download-grid,
   .doc-cards {
     grid-template-columns: 1fr;
   }
