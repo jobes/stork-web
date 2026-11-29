@@ -106,43 +106,41 @@ const flightTools = [
     </div>
   </section>
 
-  <section class="editorial-section container flight-tools" id="flight-tools">
-    <div class="editorial-heading">
-      <p class="technical-label">The flight toolkit</p>
-      <h2>
-        Before takeoff.
-        <br />
-        <span>Beyond the map.</span>
-      </h2>
-      <p>
-        There’s a lot to keep track of in a small cockpit. Start with a map. Add
-        the information your flight calls for.
-      </p>
-      <a class="underlined-link" href="/app/">
-        See every app feature
-      </a>
-    </div>
-    <div class="tool-index">
-      {flightTools.map((tool, index) => (
-        <details class="tool-entry" open={index === 0}>
-          <summary>
-            {tool.label}
-            <span class="disclosure-mark" aria-hidden="true"></span>
-          </summary>
-          <div class="tool-body">
-            <h3>{tool.title}</h3>
-            <p>{tool.text}</p>
-            <DataAttribution topics={tool.dataTopics} />
-            <a class="underlined-link" href={tool.href}>
-              {tool.link}
-            </a>
-          </div>
-        </details>
-      ))}
+  <section class="editorial-section toolkit-section" id="flight-tools">
+    <div class="container flight-tools">
+      <div class="editorial-heading">
+        <p class="technical-label">The flight toolkit</p>
+        <h2>Before takeoff. Beyond the map.</h2>
+        <p>
+          There’s a lot to keep track of in a small cockpit. Start with a map.
+          Add the information your flight calls for.
+        </p>
+        <a class="underlined-link" href="/app/">
+          See every app feature
+        </a>
+      </div>
+      <div class="tool-index">
+        {flightTools.map((tool, index) => (
+          <details class="tool-entry" open={index === 0}>
+            <summary>
+              {tool.label}
+              <span class="disclosure-mark" aria-hidden="true"></span>
+            </summary>
+            <div class="tool-body">
+              <h3>{tool.title}</h3>
+              <p>{tool.text}</p>
+              <DataAttribution topics={tool.dataTopics} />
+              <a class="underlined-link" href={tool.href}>
+                {tool.link}
+              </a>
+            </div>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="weather-feature" id="weather">
+  <section class="editorial-section weather-feature" id="weather">
     <div class="container weather-feature-top">
       <p class="technical-label">Route forecast</p>
       <h2>

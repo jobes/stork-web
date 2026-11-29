@@ -3,7 +3,17 @@
 .editorial-section {
   padding-block: 90px;
 }
-.flight-tools,
+.toolkit-section {
+  background: var(--bg2);
+  border-block: 1px solid var(--line);
+}
+.flight-tools .editorial-heading {
+  max-width: 760px;
+  margin-bottom: 36px;
+}
+.flight-tools .editorial-heading > p:not(.technical-label) {
+  max-width: 670px;
+}
 .traffic-feature {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -51,8 +61,8 @@
 }
 .tool-index {
   border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--bg2);
+  border-radius: 14px;
+  background: var(--surface);
   overflow: hidden;
 }
 .tool-entry + .tool-entry {
@@ -107,14 +117,7 @@
   line-height: 1.65;
 }
 .weather-feature {
-  width: min(1180px, calc(100% - 48px));
-  margin-inline: auto;
-  padding: 56px;
-  border-radius: 32px;
-  background: var(--bg2);
-}
-.weather-feature > .container {
-  width: 100%;
+  border-bottom: 1px solid var(--line);
 }
 .weather-feature-top {
   display: grid;
@@ -136,8 +139,9 @@
 .route-illustration {
   padding: 18px 24px;
   margin-block: 32px;
-  border-radius: 20px;
-  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg2);
   color: var(--blue);
 }
 .route-diagram {
@@ -410,7 +414,6 @@
   .editorial-section {
     padding-block: 60px;
   }
-  .flight-tools,
   .traffic-feature,
   .open-invitation,
   .weather-feature-top,
@@ -432,11 +435,6 @@
   }
   .tool-body {
     padding: 0 20px 24px;
-  }
-  .weather-feature {
-    width: calc(100% - 36px);
-    border-radius: 24px;
-    padding: 32px 24px;
   }
   .weather-feature-top {
     gap: 14px;
