@@ -1,81 +1,240 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+
+const groups = [
+  {
+    id: 'using-the-app',
+    title: 'Using the app',
+    links: [
+      {
+        href: '/docs/features/',
+        title: 'All app features',
+        description: 'An overview of app capabilities and related guides.',
+      },
+      {
+        href: '/docs/navigation/',
+        title: 'Navigation & maps',
+        description: 'Maps, route planning and navigation data limitations.',
+      },
+      {
+        href: '/docs/traffic/',
+        title: 'Traffic & collision awareness',
+        description: 'Traffic sources, coverage and limitations.',
+      },
+      {
+        href: '/docs/data-sources/',
+        title: 'Data sources & attribution',
+        description: 'Data providers, attribution and freshness.',
+      },
+    ],
+  },
+  {
+    id: 'hardware',
+    title: 'Hardware',
+    links: [
+      {
+        href: '/docs/hardware-architecture/',
+        title: 'Hardware architecture',
+        description:
+          'Proposed modules, network and gateway. Hardware is in development or planned.',
+      },
+    ],
+  },
+  {
+    id: 'project',
+    title: 'Project & contributing',
+    links: [
+      {
+        href: '/docs/contributing/',
+        title: 'Contributing',
+        description: 'How to contribute code, documentation and reviews.',
+      },
+      {
+        href: '/docs/roadmap/',
+        title: 'Development roadmap',
+        description: 'Current development areas and planned work.',
+      },
+      {
+        href: '/docs/licensing/',
+        title: 'Licensing & branding',
+        description:
+          'Terms for software, hardware, documentation and branding.',
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title={'Documentation \u2014 STORK'}
-  description={
-    'Find STORK guides for setup, navigation, traffic, data sources, proposed hardware, safety and contributing to the project.'
-  }
+  description="Find STORK setup guides, safety limitations, app documentation, proposed hardware architecture and ways to contribute."
 >
-  <PageHero id="documentation-title" label="Documentation">
-    <Fragment slot="title">
-      Know the system.
-      <br />
-      <span>Make it yours.</span>
-    </Fragment>
-    <Fragment slot="description">
-      Guides for using the STORK app, understanding traffic features, exploring
-      the proposed hardware architecture and contributing responsibly.
-    </Fragment>
-  </PageHero>
-  <section class="section">
-    <div class="container doc-cards">
-      <a class="doc-card" href="/docs/getting-started/">
-        <span class="doc-glyph">↗</span>
-        <h2>Getting started</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/features/">
-        <span class="doc-glyph" aria-hidden="true">
-          ◫
-        </span>
-        <h2>All app features</h2>
-        <span>Explore features</span>
-      </a>
-      <a class="doc-card" href="/docs/data-sources/">
-        <span class="doc-glyph" aria-hidden="true">
-          ◎
-        </span>
-        <h2>Data sources &amp; attribution</h2>
-        <span>See providers</span>
-      </a>
-      <a class="doc-card" href="/docs/navigation/">
-        <span class="doc-glyph">⌖</span>
-        <h2>Navigation &amp; maps</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/traffic/">
-        <span class="doc-glyph">◎</span>
-        <h2>Traffic &amp; collision awareness</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/hardware-architecture/">
-        <span class="doc-glyph">⌁</span>
-        <h2>Hardware architecture</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/licensing/">
-        <span class="doc-glyph">§</span>
-        <h2>Licensing &amp; branding</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/safety/">
-        <span class="doc-glyph">!</span>
-        <h2>Safety &amp; limitations</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/contributing/">
-        <span class="doc-glyph">+</span>
-        <h2>Contributing</h2>
-        <span>Read guide →</span>
-      </a>
-      <a class="doc-card" href="/docs/roadmap/">
-        <span class="doc-glyph">↗</span>
-        <h2>Development roadmap</h2>
-        <span>View roadmap →</span>
-      </a>
-    </div>
-  </section>
+  <div class="docs-hero">
+    <PageHero id="documentation-title" label="Guides & reference">
+      <Fragment slot="title">
+        STORK
+        <br />
+        <span>documentation</span>
+      </Fragment>
+      <Fragment slot="description">
+        Start with the essentials, find an app guide or explore the hardware
+        ecosystem in development.
+      </Fragment>
+    </PageHero>
+  </div>
+
+  <div class="container docs-overview">
+    <section class="start-section" aria-labelledby="start-title">
+      <h2 id="start-title">Start here</h2>
+      <div class="start-grid">
+        <a class="guide-card" href="/docs/getting-started/">
+          <h3>Getting started</h3>
+          <p>Setup guidance and checks before using the app.</p>
+          <span class="guide-action">Read guide</span>
+        </a>
+        <a class="guide-card" href="/docs/safety/">
+          <h3>Safety &amp; limitations</h3>
+          <p>
+            Experimental status, data limitations and independent instruments.
+          </p>
+          <span class="guide-action">Read guide</span>
+        </a>
+      </div>
+    </section>
+
+    {groups.map((group) => (
+      <section class="topic-section" aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        <div
+          class:list={[
+            'guide-grid',
+            { 'project-grid': group.id === 'project' },
+          ]}
+        >
+          {group.links.map((link) => (
+            <a class="guide-card" href={link.href}>
+              <h3>{link.title}</h3>
+              <p>{link.description}</p>
+              <span class="guide-action">Read guide</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
+
+<style>
+  .docs-overview {
+    display: grid;
+    gap: 40px;
+    padding-bottom: 88px;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    scroll-margin-top: 120px;
+  }
+
+  .start-grid,
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .guide-grid > .guide-card:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .guide-card:hover {
+    border-color: var(--blue);
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .guide-card:focus-visible {
+    outline-offset: 4px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .guide-card p {
+    max-width: 75ch;
+    margin: 0 0 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .guide-action {
+    margin-top: auto;
+    color: var(--blue);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .guide-card:hover .guide-action {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 761px) and (max-width: 1050px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-grid > .guide-card:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .docs-hero :global(.heading-hero) {
+      padding-bottom: 40px;
+    }
+
+    .docs-overview {
+      padding-bottom: 56px;
+    }
+
+    .start-grid,
+    .guide-grid,
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .guide-card {
+      padding: 16px;
+    }
+
+    h2 {
+      scroll-margin-top: 88px;
+    }
+  }
+</style>
