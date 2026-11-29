@@ -212,7 +212,7 @@ Read [DroneCAN instrument management][instruments] and [Hardware architecture](/
 - **Problem details:** inspect causes and available supporting readings.
 - **Display awake:** keep the display awake while the app is in use.
 - **Source information:** inspect data-provider descriptions and attribution.
-- **Development platforms:** Android and Linux are implemented development targets, subject to platform requirements. This does not imply a published package or store listing.
+- **Development builds:** Check the [source repository](https://github.com/jobes/stork) for current platform requirements and build instructions. Development support does not imply a published package or store listing.
 - **Open source:** inspect and modify the application under GPL-3.0-only, subject to that license and third-party licenses.
 
 See [availability](/downloads/), [Licensing & branding](/docs/licensing/) and [Data sources & attribution](/docs/data-sources/).
