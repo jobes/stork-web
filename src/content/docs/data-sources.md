@@ -2,16 +2,15 @@
 title: 'Data sources & attribution'
 description: 'Providers of STORK maps, terrain, aviation information, forecasts, radar, traffic and location services.'
 order: 4
-reviewedAt: '2026-11-27'
 ---
 
-STORK combines data from the providers below. This list follows the application's [Data sources screen](https://github.com/jobes/stork/blob/main/lib/features/settings/presentation/pages/data_sources_page.dart) and the corresponding service implementations.
+STORK brings maps, aviation information, weather and traffic into one view. Explore the sources below to understand where the information comes from, what works offline and where coverage or data freshness may affect what you see.
 
 ## Maps and terrain
 
 | Provider                                                                                            | What STORK uses                                                                                                                                     |
 | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)                             | Geographic base-map data, including settlements, roads and landscape features.                                                                      |
+| [© OpenStreetMap contributors](https://www.openstreetmap.org/) ([license](https://www.openstreetmap.org/copyright)) | Geographic base-map data, including settlements, roads and landscape features.                                                                      |
 | [Protomaps](https://protomaps.com/)                                                                 | Vector tiles for the OpenStreetMap base map.                                                                                                        |
 | [openAIP](https://www.openaip.net/)                                                                 | Aeronautical layers and information about airports, airspaces, navigation aids and radio frequencies, including airport images.                     |
 | [Mapterhorn](https://mapterhorn.com/)                                                               | Terrain elevation tiles used for hillshading and height-above-ground calculations.                                                                  |

@@ -4,7 +4,7 @@ description: 'Plan waypoint routes in STORK, use offline maps and navigation est
 order: 2
 ---
 
-The STORK app offers a moving-map interface with heading information, flight data overlays, and route-oriented navigation. The base map uses [OpenStreetMap](https://www.openstreetmap.org/copyright) data through [Protomaps](https://protomaps.com/) vector tiles. Terrain elevation comes from [Mapterhorn](https://mapterhorn.com/), and airport and airspace information comes from [openAIP](https://www.openaip.net/).
+The STORK app offers a moving-map interface with heading information, flight data overlays, and route-oriented navigation. The base map uses [OpenStreetMap](https://www.openstreetmap.org/) data through [Protomaps](https://protomaps.com/) vector tiles. Terrain elevation comes from [Mapterhorn](https://mapterhorn.com/), and airport and airspace information comes from [openAIP](https://www.openaip.net/).
 
 For step-by-step map controls, read [Aviation map](/docs/aviation-map/).
 

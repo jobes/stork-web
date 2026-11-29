@@ -6,7 +6,7 @@ order: 3
 
 Explore STORK's implemented capabilities by area. For a visual introduction, visit [the app page](/app/); for setup, start with [Getting started](/docs/getting-started/).
 
-This overview reflects the [application source][source]. Features depend on platform, permissions, data coverage and connected equipment. Check [current availability](/downloads/) for distribution information.
+This overview reflects the application source. Features depend on platform, permissions, data coverage and connected equipment. Check [current availability](/downloads/) for distribution information.
 
 ## Maps and search
 
@@ -44,7 +44,7 @@ Read [Navigation & maps](/docs/navigation/) and [Data sources & attribution](/do
 
 External GPS requires compatible equipment and a gateway. Wind-adjusted estimates require usable forecast data. Opening Windy leaves STORK for an external service.
 
-Read [Navigation & maps](/docs/navigation/), [position sources][position] and [course prediction][course].
+Read [Navigation & maps](/docs/navigation/).
 
 ## Airports, airspaces and saved places
 
@@ -60,7 +60,7 @@ Read [Navigation & maps](/docs/navigation/), [position sources][position] and [c
 
 Airport information depends on source completeness. Live airspace activity sources cover **Slovakia and Czechia**; equivalent activity coverage elsewhere is not established. Check source validity and current official information.
 
-Read [airspace activity and coverage][airspaces], [saved places][favorites] and [data sources](/docs/data-sources/).
+Read [Data sources & attribution](/docs/data-sources/).
 
 ## Route forecasts
 
@@ -79,7 +79,7 @@ Read [airspace activity and coverage][airspaces], [saved places][favorites] and 
 
 Forecasts use Open-Meteo/DWD ICON EU and require internet access. Profiles stay in memory for the current session and are not saved for the next app start. Radar requires network data. Forecast warnings do not provide a complete visibility or cloud-ceiling assessment or establish that a route is safe to fly.
 
-Read the [route forecast guide][weather] and [weather data sources](/docs/data-sources/).
+Read [weather data sources](/docs/data-sources/).
 
 ## Clock and daylight
 
@@ -111,8 +111,6 @@ Solar calculations work offline from GPS coordinates. The sunset warning require
 - **Reading status:** distinguish threshold violations from unavailable or expired readings; inspect temperature trends in alert details.
 
 Engine readings, IAS and barometric pressure require compatible external sensors and a working connection. The speed dialog shows IAS and GS; a separate TAS readout is not established. TAS is used for route planning and arrival calculations.
-
-Read [engine telemetry][engine], [airspeed telemetry][airspeed], [altitude and QNH][altitude] and [variometer details][vario].
 
 ## Traffic and visual advisories
 
@@ -149,8 +147,6 @@ Read [Traffic & collision awareness](/docs/traffic/).
 
 Requires a radio or adapter implementing the STORK DroneCAN radio protocol and a compatible gateway. Controls depend on what the connected radio exposes; an on-screen PTT control is not established.
 
-Read [radio control and compatibility][radio].
-
 ## Flight recording and logbook
 
 <!-- Inventory coverage: L01–L13, L15–L16, L19–L20 -->
@@ -168,8 +164,6 @@ Read [radio control and compatibility][radio].
 
 Background operation is not guaranteed after force-stop or process termination. Recorded telemetry contains selected fields; radio fields are excluded.
 
-Read [flight recording and logbook details][blackbox].
-
 ## Profiles and display preferences
 
 <!-- Inventory coverage: L14, L17–L18, U01–U06, U08 -->
@@ -181,8 +175,6 @@ Read [flight recording and logbook details][blackbox].
 - **Map labels and controls:** adjust map text independently of the shared control and instrument scale.
 - **Widget arrangement:** move map widgets in layout-edit mode and retain positions for each pilot. Shared scaling does not mean independent resizing of every widget.
 - **Units:** configure speed, altitude, AGL, temperature and pressure units, with an independent wind-speed preference.
-
-Read [profile management][profiles] and [profile-scoped settings][scoped].
 
 ## Connected instrument management
 
@@ -202,7 +194,7 @@ Read [profile management][profiles] and [profile-scoped settings][scoped].
 
 Available actions depend on each node's implemented services. App support does not establish availability or certification of a hardware product.
 
-Read [DroneCAN instrument management][instruments] and [Hardware architecture](/docs/hardware-architecture/).
+Read [Hardware architecture](/docs/hardware-architecture/).
 
 ## System status and platforms
 
@@ -220,40 +212,3 @@ See [availability](/downloads/), [Licensing & branding](/docs/licensing/) and [D
 ## Before use
 
 Read [Safety & limitations](/docs/safety/). STORK provides supplemental situational awareness and is not certified avionics. Use required aircraft instruments and current official information.
-
-[source]: https://github.com/jobes/stork/tree/46f49e4bae571165edbda863c01316f5d545a55d
-[offline]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/offline-maps.md
-[search]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/data/services/map_search.dart
-[navigation]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/navigation.md
-[position]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/map-location.md
-[course]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/course-line.md
-[metadata]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/aeronautical-metadata.md
-[airspaces]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/active-airspaces.md
-[favorites]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/favorites.md
-[weather]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/flight-weather.md
-[radar]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/providers/map_radar.dart
-[engine]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/engine-telemetry.md
-[airspeed]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/airspeed-telemetry.md
-[altitude]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/architecture/altitude-resolution-and-terrain.md
-[vario]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/vario.md
-[speed-dialog]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/telemetry/presentation/dialogs/speed_details_dialog.dart
-[alert-ui]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/components/controls/map_alert_indicator.dart
-[traffic]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/traffic.md
-[cas]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/telemetry/domain/utils/cas_evaluator.dart
-[radio]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/vhf-radio.md
-[radio-controller]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/telemetry/presentation/providers/vhf_radio_controller.dart
-[blackbox]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/black-box-logging.md
-[profiles]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/pilot-and-aircraft-management.md
-[telemetry]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/telemetry/presentation/providers/telemetry_provider.dart
-[location-provider]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/core/services/location_provider.dart
-[flight-records]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/telemetry/presentation/pages/flight_records_page.dart
-[telemetry-state]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/telemetry/domain/models/telemetry_state.dart
-[instruments]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/dronecan-instruments.md
-[telemetry-architecture]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/architecture/telemetry-architecture.md
-[display]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/settings/presentation/providers/display_preferences_provider.dart
-[scoped]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/scoped-settings.md
-[app-settings]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/settings/domain/models/app_settings.dart
-[alerts]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/providers/map_alerts_provider.dart
-[main]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/main.dart
-[platform]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/AGENTS.md
-[readme]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/README.md
