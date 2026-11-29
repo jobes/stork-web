@@ -47,3 +47,13 @@ Read [Flight and engine instruments](/docs/features/#flight-and-engine-instrumen
 Get familiar with the app and connected equipment on the ground. Before departure, check device power, positioning, downloaded map coverage, data freshness and connections. Keep independent navigation information and required aircraft instruments available if the app, device or connected equipment fails.
 
 Read [Getting started](/docs/getting-started/#3-prepare-before-every-flight).
+
+### Pre-flight app checklist
+
+- Check device charge, power supply, mounting and screen readability.
+- Confirm a usable position fix; an initial map centre alone is not a GPS fix.
+- With network access disabled, inspect your intended area at the zoom levels you need and open airport and airspace details. Restore connectivity if you need live services.
+- Check data dates and validity against your current official briefing, including weather, NOTAMs and airspace restrictions.
+- Confirm units, pressure settings, selected aircraft and its configured thresholds.
+- Check connected sensors and traffic-source status; investigate stale or missing readings on the ground.
+- Keep independent navigation information and required aircraft instruments available if the device or app fails.

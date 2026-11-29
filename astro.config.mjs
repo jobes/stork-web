@@ -1,11 +1,15 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import remarkRoadmap, {
+  remarkHardwareStatus,
+} from './src/plugins/remark-roadmap';
 
 export default defineConfig({
   site: 'https://stork-nav.app',
   output: 'static',
   build: { inlineStylesheets: 'never' },
   trailingSlash: 'always',
+  markdown: { remarkPlugins: [remarkRoadmap, remarkHardwareStatus] },
   redirects: {
     '/roadmap/': '/docs/roadmap/',
     '/docs/app-features/': '/docs/features/',

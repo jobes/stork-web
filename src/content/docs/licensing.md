@@ -1,25 +1,41 @@
 ---
 title: 'Licensing & branding'
-description: 'Understand STORK software licensing, planned hardware and documentation licenses, and separate policies for the project name and logos.'
+description: 'Current STORK app and authored documentation licenses, the intended hardware license and draft brand guidance.'
 order: 5
 ---
 
-STORK separates software, hardware design, documentation and project identity.
+Software, hardware designs, authored documentation and project identity have separate terms. The table distinguishes a current license notice from a policy for future materials.
 
-| Component                        | License / policy                        |
-| -------------------------------- | --------------------------------------- |
-| STORK application                | GPL-3.0-only                            |
-| STM32 and ESP32 firmware         | GPL-3.0-only (planned for new firmware) |
-| Hardware designs when published  | CERN-OHL-W-2.0 (planned)                |
-| Original technical documentation | CC BY-SA 4.0 (planned)                  |
-| STORK name and logos             | Separate brand-use policy               |
+| Component                              | Current terms and scope                                                                                                                                                             |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| STORK application                      | [GPL-3.0-only](https://github.com/jobes/stork/blob/main/LICENSE), as specified in the [app repository](https://github.com/jobes/stork#license).                                     |
+| STORK-authored firmware                | Project policy: GPL-3.0-only. Check the license notice in the specific firmware repository or source package before reuse; this page does not supply missing notices for a package. |
+| Hardware design files                  | Intended license for published STORK design packages: CERN-OHL-W-2.0. This does not imply that design files or a build-ready release are available.                                 |
+| Original documentation on this website | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The notice below applies now to STORK-authored documentation.                                                      |
+| STORK name and logos                   | Governed separately. The brand guidance below is a draft, not a finalized brand-use license.                                                                                        |
 
-## Commercial use and attribution
+## Documentation license and attribution
 
-Open hardware licenses permit commercial manufacturing and sale under their terms. Recipients of covered designs and products must receive the required licensing and source-design information. Publishing a modified design does not automatically make it an official STORK product.
+Copyright STORK contributors. Unless a specific notice says otherwise, original explanatory text and diagrams in this website's documentation are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en).
 
-## Brand policy — draft
+When sharing or adapting covered documentation, credit STORK contributors, link to the source page and license, and identify your changes. Distribute adaptations under the applicable ShareAlike terms. For example:
 
-Truthful references such as “compatible with STORK” may be used without implying endorsement. Use of STORK logos or “official STORK” labeling for third-party products requires separate authorization. These brand rules are a proposed policy, not a claim of trademark registration.
+> Adapted from “Aviation map” by STORK contributors, https://stork-nav.app/docs/aviation-map/, CC BY-SA 4.0. Changes: shortened instructions.
 
-Licenses for future hardware releases will take effect when the corresponding source materials are actually published with their license notices. Third-party content may have separate terms.
+The documentation license does not relicense third-party map data, imagery, screenshots of third-party content, software dependencies, the STORK name or logos. Follow the notices for those materials. Website source code is a separate licensing question; this notice covers authored documentation.
+
+## Software and hardware reuse
+
+For the application, follow the license and notices supplied in its repository, including the requirements that apply when distributing modified software. Third-party components retain their own terms.
+
+For hardware, the planned license is the [CERN Open Hardware Licence Version 2 — Weakly Reciprocal](https://spdx.org/licenses/CERN-OHL-W-2.0.html). Use the actual design package's notices and license text when published; a license policy is not a substitute for the corresponding source files. See [hardware release evidence](/docs/hardware-architecture/#evidence-for-a-hardware-release) and [source availability](/downloads/).
+
+Commercial use depends on the license covering each material. Publishing or selling a derivative does not make it an official STORK product or grant rights to project branding.
+
+## Brand guidance — draft
+
+The proposed policy would allow truthful references such as “compatible with STORK” without implying endorsement, and would require separate authorization for STORK logos or “official STORK” labeling on third-party products. This draft does not grant a final logo-use license or claim trademark registration. Seek explicit authorization before presenting a third-party product as official or endorsed.
+
+## Third-party material
+
+Check the [data-source and attribution guide](/docs/data-sources/#licenses-and-provider-terms) for provider links. A software or documentation license does not grant unrestricted access to an external service or override its data license and usage conditions.

@@ -4,11 +4,27 @@ description: 'Explore the proposed STORK hardware architecture: STM32 sensor mod
 order: 4
 ---
 
-The ecosystem in development uses STM32-based sensor modules on DroneCAN. The DroneCAN Bus provides data connections and distributes power to connected modules. The DroneCAN Gateway connects a tablet or phone running the STORK app to this network over Wi-Fi or USB. For example, the intended airspeed data path is pressure measurement → DroneCAN → DroneCAN Gateway → STORK app on a tablet or phone.
+The proposed ecosystem is intended to use STM32-based sensor modules on DroneCAN. The planned DroneCAN Bus would provide data connections and distribute module power. The DroneCAN Gateway under development is intended to connect this network to the STORK app over Wi-Fi or USB.
 
 **Development status:** Airspeed, DroneCAN Gateway and DroneCAN Bridge are in development; all other modules are planned. The descriptions below explain their intended roles. This site does not provide build-ready hardware packages, verified hardware revisions or module test reports. An “In development” label does not establish that a working prototype has been validated.
 
+## Proposed data and power paths
+
+<figure class="docs-hardware-diagram">
+  <div class="docs-hardware-inputs">
+    <div><strong>Sensor modules</strong><span>Measurements over DroneCAN</span></div>
+    <div><strong>DroneCAN Bridge</strong><span>Other devices and networks</span></div>
+  </div>
+  <p class="docs-diagram-link">DroneCAN data through the bus</p>
+  <div class="docs-hardware-node"><strong>DroneCAN Gateway</strong><span>Intended connection to the app</span></div>
+  <p class="docs-diagram-link">Wi-Fi or USB data</p>
+  <div class="docs-hardware-node"><strong>Phone or tablet running STORK</strong><span>Display and app-side processing</span></div>
+  <figcaption>Proposed topology, not a wiring diagram. The bus is intended to distribute module power; the gateway is intended to supply tablet power through USB. Power-source requirements, ratings, protection and simultaneous USB data and charging remain to be validated.</figcaption>
+</figure>
+
 ## Hardware modules
+
+STORK_HARDWARE_STATUS
 
 ### DroneCAN Bus
 

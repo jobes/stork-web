@@ -1,14 +1,18 @@
 ---
 title: 'Getting started'
-description: 'Get started with the STORK app, explore the hardware projects, prepare for flight and find ways to contribute.'
+description: 'Run a development build, find your position, inspect the map and prepare for your first ground session with STORK.'
 order: 1
 ---
 
-STORK is an open-source flight navigation project with an evolving hardware ecosystem. Choose where to begin: the app, the hardware projects, or contributing to their development.
+Start here for your first ground session with the STORK Android app. Hardware exploration and contributing are optional next steps.
 
-## 1. Start with the STORK app
+## 1. Get a development build running
 
 Start with [Downloads & source code](/downloads/) for the current distribution status and source links. The STORK app is not yet available for public download. If you want to build it yourself, follow the prerequisites and setup instructions in the [STORK repository](https://github.com/jobes/stork#readme).
+
+The repository setup covers Flutter, native dependencies and the required openAIP API key. An Android device with location services and an internet connection is enough to explore the map; external instruments are optional.
+
+## 2. Find your position and explore the map
 
 Once you have a development build running, get familiar with it on the ground:
 
@@ -17,9 +21,23 @@ Once you have a development build running, get familiar with it on the ground:
 3. Find your flying area, then inspect an airport or airspace using the [Aviation map guide](/docs/aviation-map/).
 4. Review the map and instrument settings for readability on your device before use in the cockpit.
 
-Continue with [Navigation & maps](/docs/navigation/) for route planning and offline map workflows. Read [Data sources](/docs/data-sources/) to understand where displayed information comes from and its coverage and limitations.
+You should be able to locate your area, open an airport's details and distinguish browsing the map from following your position. If you cannot, use the [map troubleshooting table](/docs/aviation-map/#if-something-looks-wrong) before continuing.
 
-## 2. Explore STORK hardware
+## 3. Prepare before every flight
+
+**Complete a pre-flight briefing and check current weather, NOTAMs, and other relevant aeronautical information from official sources before departure.**
+
+Use the [pre-flight app checklist](/docs/safety/#pre-flight-app-checklist) to check positioning, offline coverage, power and connections. Read [Safety & limitations](/docs/safety/) before use. STORK supplements your preparation and required instruments; its data can be incomplete, delayed or out of date.
+
+## Choose your next guide
+
+- [Aviation map](/docs/aviation-map/) — step-by-step controls and map readability.
+- [Traffic & collision awareness](/docs/traffic/) — connect a source and understand the display.
+- [All app features](/docs/features/) — capability reference, requirements and technical reading.
+- [Navigation & maps](/docs/navigation/) — navigation overview.
+- [Data sources](/docs/data-sources/) — coverage, connectivity and freshness.
+
+## Explore hardware
 
 The hardware projects are intended to connect sensors and other equipment to the app through a DroneCAN network. The DroneCAN Gateway is intended to provide the connection between that network and a phone or tablet.
 
@@ -29,16 +47,6 @@ The hardware projects are intended to connect sensors and other equipment to the
 
 Check the documentation for the specific module before attempting a build or connection. App protocol support alone does not establish that a physical module is available or compatible with your equipment.
 
-## 3. Prepare before every flight
-
-**Complete a pre-flight briefing and check current weather, NOTAMs, and other relevant aeronautical information from official sources before departure.**
-
-Use STORK as a supplementary navigation aid during flight. Its data may be incomplete, delayed, or out of date and does not replace official information, proper flight preparation, or pilot judgement.
-
-Before departure, check positioning, map coverage, data freshness and device power. Use required aircraft instruments independently of STORK and cross-check displayed information with reliable independent sources.
-
-Read [Safety & limitations](/docs/safety/) before using the app or considering prototype hardware for an aircraft.
-
-## 4. Build or contribute
+## Build or contribute
 
 Developers, pilots and electronics enthusiasts can help with code, documentation, reproducible bug reports and feedback. Start with the [Contributing guide](/docs/contributing/) and review the [development roadmap](/docs/roadmap/) for the wider project direction.

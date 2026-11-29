@@ -8,13 +8,13 @@ STORK brings maps, aviation information, weather and traffic into one view. Expl
 
 ## Maps and terrain
 
-| Provider                                                                                            | What STORK uses                                                                                                                                     |
-| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Provider                                                                                                            | What STORK uses                                                                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/) ([license](https://www.openstreetmap.org/copyright)) | Geographic base-map data, including settlements, roads and landscape features.                                                                      |
-| [Protomaps](https://protomaps.com/)                                                                 | Vector tiles for the OpenStreetMap base map.                                                                                                        |
-| [openAIP](https://www.openaip.net/)                                                                 | Aeronautical layers and information about airports, airspaces, navigation aids and radio frequencies, including airport images.                     |
-| [Mapterhorn](https://mapterhorn.com/)                                                               | Terrain elevation tiles used for hillshading and height-above-ground calculations.                                                                  |
-| [STORK data distribution on Hugging Face](https://huggingface.co/datasets/jobes666/openaip-mptiles) | Hosting for STORK's packaged openAIP data and supporting airport catalogs. Hugging Face hosts the package; openAIP is the aeronautical data source. |
+| [Protomaps](https://protomaps.com/)                                                                                 | Vector tiles for the OpenStreetMap base map.                                                                                                        |
+| [openAIP](https://www.openaip.net/)                                                                                 | Aeronautical layers and information about airports, airspaces, navigation aids and radio frequencies, including airport images.                     |
+| [Mapterhorn](https://mapterhorn.com/)                                                                               | Terrain elevation tiles used for hillshading and height-above-ground calculations.                                                                  |
+| [STORK data distribution on Hugging Face](https://huggingface.co/datasets/jobes666/openaip-mptiles)                 | Hosting for STORK's packaged openAIP data and supporting airport catalogs. Hugging Face hosts the package; openAIP is the aeronautical data source. |
 
 Downloaded map tiles and locally cached information can be used offline. Their presence does not establish that the data is current. MapLibre is the rendering software and PMTiles is a tile archive format; neither name identifies the original data provider.
 
@@ -60,3 +60,27 @@ Source coverage, receiver equipment, service configuration and connectivity affe
 | Compatible onboard instruments               | Flight and engine telemetry supplied through DroneCAN/Cannelloni, depending on the installed equipment.     |
 
 Provider attribution does not guarantee completeness, freshness or service availability. Use appropriate official briefing sources and required instruments for flight decisions. See [Safety & limitations](/docs/safety/) and [Licensing & branding](/docs/licensing/).
+
+## Connectivity, coverage and freshness
+
+| Information                            | Offline use                                                                                                                      | Coverage and what to check                                                                                                                                      |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Base map, terrain and aviation details | Downloaded tiles and locally stored details.                                                                                     | Inspect the intended area and needed zoom levels without network access before departure. Check source dates; download completion is not proof of current data. |
+| Route forecasts                        | Previously fetched profiles may be usable within the current session and their time range. They are not saved across app starts. | Check forecast location, altitude, passage time, model validity and download time.                                                                              |
+| Precipitation radar                    | Requires network data; map downloads do not include it.                                                                          | Check frame timestamps and whether radar coverage exists for your area.                                                                                         |
+| Airspace activity                      | Do not depend on a live refresh offline.                                                                                         | Slovakia and Czechia only for the documented activity feeds. Check source validity against official information.                                                |
+| OGN and PureTrack traffic              | Require an internet connection.                                                                                                  | Reports depend on source coverage and configuration. Inspect source status and target report age.                                                               |
+| Local GDL90 traffic                    | Can use a local connection without internet; the sender may have its own online dependency.                                      | Check receiver status, incoming reports and target expiry.                                                                                                      |
+| Saved places / town search             | Saved places are local; Photon town search requires internet.                                                                    | A saved location is not a current aeronautical publication.                                                                                                     |
+
+## Licenses and provider terms
+
+Keep attribution for the actual data source, even when another service hosts or delivers it. Review these provider pages before redistributing data or operating your own integration:
+
+- [OpenStreetMap copyright and ODbL information](https://www.openstreetmap.org/copyright).
+- [Open-Meteo data license and source attribution](https://open-meteo.com/en/licence).
+- [Mapterhorn terrain-source attribution](https://mapterhorn.com/attribution); source datasets can have different terms.
+- [RainViewer API terms and attribution](https://www.rainviewer.com/api.html).
+- [openAIP](https://www.openaip.net/) for its current data and service conditions, and the notices supplied with the [distributed dataset](https://huggingface.co/datasets/jobes666/openaip-mptiles).
+
+These links identify the relevant providers; this page does not grant a new license to their data. Availability, account requirements and service usage limits can change independently of STORK.

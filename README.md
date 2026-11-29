@@ -127,6 +127,14 @@ custom Astro layouts. Keep Markdown files in `src/content/docs/`; the loader add
 the `docs/` URL prefix. Include `title`, `description`, and `order` in frontmatter. Add each new guide
 to the sidebar in `astro.config.mjs`. Starlight 0.37 is used for Astro 5 compatibility.
 
+The roadmap is generated from `src/data/roadmap.ts` at the `STORK_ROADMAP`
+marker in `src/content/docs/roadmap.md`. Hardware items inherit their status
+and description from `src/data/hardware.ts`. Keep the editorial update date
+in the roadmap data tied to actual changes, not builds. The
+`STORK_HARDWARE_STATUS` marker in the hardware architecture guide adds catalog
+statuses below module headings. Keep those headings aligned with catalog names.
+The remark plugins preserve Starlight's table of contents and search indexing.
+
 Starlight setup follows the [official configuration reference](https://starlight.astro.build/reference/configuration/).
 Run `npm run build` to generate the static site and its Pagefind search index.
 
@@ -146,8 +154,7 @@ are served from the canonical domain configured in `astro.config.mjs`.
 Documentation may set `reviewedAt: 'YYYY-MM-DD'` in frontmatter after an actual
 source review. This date appears below the guide and as Schema.org
 `lastReviewed`; it is not a build timestamp or a claim about release freshness.
-Leave it unset when no review date is recorded. The feature and data-source
-guides use the already documented review of 27 November 2026. Do not generate
+Leave it unset when no review date is recorded. Do not generate
 review dates or `dateModified` values from every build.
 
 ## Editorial status

@@ -35,6 +35,7 @@ If you want to find a particular airport, use the **magnifying-glass button** at
 | Your aircraft symbol          | Your reported position when a usable GPS fix is available.                                   |
 
 <figure>
+  <div class="guide-map-annotated">
   <img
     src="/assets/navigation-light.webp"
     alt="STORK aviation map around Deelen and Terlet with airport labels and overlapping airspace boundaries"
@@ -43,7 +44,12 @@ If you want to find a particular airport, use the **magnifying-glass button** at
     loading="lazy"
     class="guide-map-screenshot"
   />
-  <figcaption>Example map view around Deelen and Terlet. The image illustrates the interface, not current operational information.</figcaption>
+    <span class="guide-map-marker map-marker-menu" aria-hidden="true">1</span>
+    <span class="guide-map-marker map-marker-gps" aria-hidden="true">2</span>
+    <span class="guide-map-marker map-marker-airport" aria-hidden="true">3</span>
+    <span class="guide-map-marker map-marker-airspace" aria-hidden="true">4</span>
+  </div>
+  <figcaption>Example around Deelen and Terlet: 1 — menu at upper left; 2 — GPS/follow control at upper right; 3 — airport symbol and label; 4 — overlapping airspace areas. This illustration is not current operational information. Control layout can differ between development builds; the search button described above is not shown in this image.</figcaption>
 </figure>
 
 Several airspaces may overlap at the same location. A coloured area alone does not tell you whether you can enter it. Check the selected airspace's limits, activity information and current official briefing sources. Terrain shading is a visual aid, not a terrain-clearance assessment.
