@@ -95,10 +95,10 @@ export default defineConfig({
           label: 'Project',
           collapsed: true,
           items: [
-            { label: 'Community', link: 'https://forum.stork-nav.app/' },
             'docs/contributing',
             'docs/roadmap',
             'docs/licensing',
+            { label: 'Community', link: 'https://forum.stork-nav.app/' },
           ],
         },
       ],
