@@ -55,7 +55,7 @@ Evidence: [offline maps][offline], [search implementation][search], [search PR #
 
 Evidence: [navigation][navigation], [map position][position], [course line][course], [external GPS and heading PR #171](https://github.com/jobes/stork/pull/171).
 
-## Airports, airspaces, NOTAMs and saved points
+## Airports, airspaces and saved points
 
 | ID | Feature | User capability and conditions |
 | --- | --- | --- |
@@ -67,18 +67,11 @@ Evidence: [navigation][navigation], [map position][position], [course line][cour
 | A06 | Activity highlighting | See airspace activity represented by map fill and outline styling. |
 | A07 | Activity validity and source | View the activity source and validity window when supplied by the source. |
 | A08 | Airspace activity prefetch | Automatically fetch supported activity data when approaching the relevant FIR buffer. |
-| A09 | Position- and route-based NOTAM selection | Select relevant FIRs and airports using the current position and planned route. |
-| A10 | NOTAM map overlay | View represented notice areas and open notice details. The map area does not replace the notice text. |
-| A11 | NOTAM details | Read the notice text, original ICAO message, vertical limits, validity and available schedule. |
-| A12 | Hide individual NOTAMs | Hide a notice and retain the preference according to its validity. |
-| A13 | NOTAM refresh | Refresh automatically and manually request an update when data is unavailable or incomplete. |
 | A14 | Saved map points | Save a location with a name, icon and description. |
 | A15 | Saved-point categories | Choose categories such as home, thermal, airfield, outlanding, fuel and other available POI icons. |
 | A16 | Saved-point management | Edit, delete, focus and add saved points to a route; saved points remain available offline. |
 
-**NOTAM storage limit:** offline downloads include location-selection catalogs. Actual notice responses are cached in memory in the reviewed implementation. Do not describe this as a persistent offline NOTAM briefing.
-
-Evidence: [aeronautical metadata][metadata], [airspace activity][airspaces], [NOTAM PR #154](https://github.com/jobes/stork/pull/154), [NOTAM repository][notam-repository], [favourite points][favorites].
+Evidence: [aeronautical metadata][metadata], [airspace activity][airspaces], [favourite points][favorites].
 
 ## Weather, radar and daylight
 
@@ -266,7 +259,6 @@ No user-interest ranking has been assigned yet. A later pass can add priority, t
 [course]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/course-line.md
 [metadata]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/aeronautical-metadata.md
 [airspaces]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/active-airspaces.md
-[notam-repository]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/data/repositories/notam_repository.dart
 [favorites]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/favorites.md
 [weather]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/flight-weather.md
 [radar]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/providers/map_radar.dart

@@ -93,18 +93,9 @@ It runs fixture tests and builds `recording_main.dart` to the separate
 this kit's ignored runtime directory, without changing global Flutter settings
 or replacing the normal `stork/build/linux/` bundle.
 
-In the recording entrypoint only, and only with both recording environment
-flags set by `demo.py app`, the NOTAM repository uses `DemoNotamClient`.
-GET requests to the exact `https://notams.online/api/notams.php` endpoint return
-HTTP 200 JSON `{"success":true,"notams":[]}` locally, including requests with a
-location query. This is a recording fixture, not a statement about actual
-airspace conditions. All other requests pass through. Map, weather and catalog
-clients are unchanged. The ordinary entrypoint uses the original repository;
-the recording entrypoint also falls back to the original app without both flags.
-
-Use `demo.py app --real-notams` to launch the ordinary bundle in the isolated
-profile with real data again. Restarting clears the repository's in-memory
-NOTAM cache; the normal profile and normal app are not edited by this fixture.
+The recording entrypoint uses scoped, recording-only network fixtures in the
+isolated demo profile. Those fixtures do not establish actual external-service
+conditions. The ordinary app and its normal profile are not edited.
 
 In terminal 1:
 
@@ -379,5 +370,48 @@ from `overview-{dark,light}.webp`, preserving the captured engine layout and
 readings instead of assembling separate warning-state widgets. The cockpit
 customization section compares the existing route capture with the connected
 cockpit overview. Both switch with the website theme and retain their original
-proportions. No suitable captured logbook screen was available; its compact
-workflow remains explicitly labelled as a schematic.
+proportions. The app overview's compact logbook workflow remains explicitly
+labelled as a schematic. A separate documentation flight-record capture is
+available in the review below.
+
+## Documentation screenshot review — 30 November 2026
+
+The [review gallery](../docs-screenshots/index.html) and
+[capture inventory](../docs-screenshots/manifest.json) cover all 26 documentation
+`SCREENSHOT[...]` placeholders. There are 32 pairs (64 images) in
+`public/assets/docs/`, named `<scene>-light` and `<scene>-dark` with WebP
+or SVG extensions.
+Original captures are 540 × 864. WebP images were exported losslessly, with
+pixel equality checked against the original PNGs. The system-status warning
+SVGs expose only the relevant dialog viewport. No controls, labels or readings
+were redrawn. The gallery links each scene to its matching placeholder.
+
+The inventory records 19 complete, four partial and three blocked placeholders.
+Partial coverage concerns airspace activity/source/validity, QNH controls with
+only a GPS altitude source, the right-hand node-table columns, and a separately
+distinguishable projected traffic position. A completed offline download, a
+populated DroneCAN parameter editor and a firmware transfer were unavailable
+in this demo. These counts describe the original capture briefs; the final
+integration decisions are recorded below.
+
+Captures use isolated Linux recording profiles. The six user-arranged map
+widgets retain their approved positions. Additional engine and radio widgets
+occupy the unused lower area in the equipment scenes. GPS, engine and radio
+values are synthetic; the `DEMO01` GDL90 target is sent only to localhost.
+The flight-record screen renders a seeded synthetic record and public practice
+track, explicitly labelled on screen as a documentation fixture. OGN position
+sharing remains disabled. Map, forecast and radar captures are recorded
+examples, not current operational information.
+
+The two themes were captured at different instants. Forecasts, radio status,
+report age and incidental service errors can differ. The original PNGs,
+isolated profiles, temporary capture helpers and local action logs remain in
+`tools/video-demo/runtime/docs-20261130/`; the inventory identifies each source
+PNG and the recording binary's SHA-256. The documentation uses the 19 complete
+examples and the four partial examples, with captions limited to what each
+capture shows. Images follow the website theme and open in an in-page preview
+with an Enlarge control. The source URL remains as a no-JavaScript fallback. The three
+uncaptured screenshot requests were removed; the written procedures remain.
+The inventory preserves coverage of the original briefs and records each
+integration decision and current source location. No screenshot placeholders
+remain in the documentation.

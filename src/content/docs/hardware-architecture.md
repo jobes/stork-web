@@ -2,11 +2,12 @@
 title: 'Hardware architecture'
 description: 'Explore the proposed STORK hardware architecture: STM32 sensor modules, DroneCAN networking and a DroneCAN Gateway under development.'
 order: 4
+reviewedAt: '2026-11-30'
 ---
 
-The proposed ecosystem is intended to use STM32-based sensor modules on DroneCAN. The planned DroneCAN Bus would provide data connections and distribute module power. The DroneCAN Gateway under development is intended to connect this network to the STORK app over Wi-Fi or USB.
+The proposed ecosystem would use STM32-based sensor modules on DroneCAN, with a bus for data and module power and a gateway to the STORK app over Wi-Fi or USB.
 
-**Development status:** Airspeed, DroneCAN Gateway and DroneCAN Bridge are in development; all other modules are planned. The descriptions below explain their intended roles. This site does not provide build-ready hardware packages, verified hardware revisions or module test reports. An “In development” label does not establish that a working prototype has been validated.
+**Development status:** Airspeed, DroneCAN Gateway and DroneCAN Bridge are in development; all other modules are planned. All roles below are proposed. Build-ready packages, verified revisions and module test reports are not published here; development status does not establish prototype validation.
 
 ## Proposed data and power paths
 
@@ -19,7 +20,7 @@ The proposed ecosystem is intended to use STM32-based sensor modules on DroneCAN
   <div class="docs-hardware-node"><strong>DroneCAN Gateway</strong><span>Intended connection to the app</span></div>
   <p class="docs-diagram-link">Wi-Fi or USB data</p>
   <div class="docs-hardware-node"><strong>Phone or tablet running STORK</strong><span>Display and app-side processing</span></div>
-  <figcaption>Proposed topology, not a wiring diagram. The bus is intended to distribute module power; the gateway is intended to supply tablet power through USB. Power-source requirements, ratings, protection and simultaneous USB data and charging remain to be validated.</figcaption>
+  <figcaption>Proposed topology. The bus would distribute module power; the gateway would supply tablet power over USB. Ratings, protection and simultaneous USB data and charging need validation.</figcaption>
 </figure>
 
 ## Hardware modules
@@ -28,47 +29,59 @@ STORK_HARDWARE_STATUS
 
 ### DroneCAN Bus
 
-The intended role is to provide DroneCAN data connections and distribute power to connected modules. Power is distributed alongside the data connections; voltage levels, current limits, connectors and protection remain to be documented and validated.
+**Proposed role:** Provides data connections and distributes module power.
+
+**Needs validation:** Voltage, current limits, connectors and protection.
 
 ### DroneCAN Gateway
 
-The intended role is to connect a tablet or phone running the STORK app to the DroneCAN network over Wi-Fi or USB, using Cannelloni-compatible transport. The gateway is also intended to supply power to the tablet through USB. Power ratings, USB charging behavior, compatible tablets and simultaneous data-and-power operation remain to be documented and validated. Connection setup, electrical interfaces and transport behavior require gateway-specific documentation and testing.
+**Proposed role:** Connects the app to DroneCAN over Wi-Fi or USB using Cannelloni-compatible transport, and supplies tablet power over USB.
+
+**Needs validation:** Power ratings, charging, tablet compatibility, simultaneous data and power, electrical interfaces and connection behaviour.
 
 ### GPS
 
-A planned module for GPS positioning data. Receiver hardware, output data and communication interfaces remain to be defined.
+**Proposed role:** Supplies GPS position. **To define:** Receiver, output data and interfaces.
 
 ### Airspeed
 
-The intended role is differential-pressure sensing and indicated airspeed reporting over DroneCAN. Measurement range, low-speed accuracy and calibration are not specified here; they require published validation results.
+**Proposed role:** Reports indicated airspeed from differential pressure over DroneCAN.
+
+**Needs validation:** Measurement range, low-speed accuracy and calibration.
 
 ### Airpressure
 
-The intended role is barometric pressure measurement over DroneCAN, with altitude calculated in the app using QNH. Sensor accuracy and environmental limits require validation before publication as hardware specifications.
+**Proposed role:** Reports barometric pressure for app-side altitude calculation using QNH.
+
+**Needs validation:** Sensor accuracy and environmental limits.
 
 ### Compass
 
-A planned module for heading data. Sensing hardware, calibration and communication interfaces remain to be defined.
+**Proposed role:** Supplies heading data. **To define:** Sensor, calibration and interfaces.
 
 ### DroneCAN Analog
 
-The intended role is to acquire analog measurements and make them available over DroneCAN. Input ranges, channel counts, input protection and calibration remain to be documented and validated.
+**Proposed role:** Makes analog measurements available over DroneCAN.
+
+**Needs validation:** Input ranges, channel count, protection and calibration.
 
 ### DroneCAN Bridge
 
-The intended role is to connect other devices and networks to DroneCAN. This module provides the device and network integration side of the system; the DroneCAN Gateway provides the connection to the tablet or phone running STORK. Supported devices, networks and electrical interfaces will be documented as development progresses.
+**Proposed role:** Connects other devices and networks to DroneCAN; the Gateway connects that network to the app.
+
+**To define:** Supported devices, networks and electrical interfaces.
 
 ### ADS-L Radio
 
-A planned ADS-L radio module. Its technical scope, supported operation and interfaces remain to be defined.
+**Proposed role:** An ADS-L radio concept. **To define:** Technical scope, operation and interfaces.
 
 ### Black Box
 
-A planned hardware device for recording flight data. Recorded inputs, storage and export interfaces remain to be defined. This concept is separate from the STORK app's flight logging.
+**Proposed role:** A hardware flight recorder, separate from the app's flight logging. **To define:** Inputs, storage and export interfaces.
 
 ### Bluetooth Audio Mixer
 
-A planned device for mixing audio with Bluetooth connectivity. Audio routing, supported Bluetooth modes and connected equipment remain to be defined.
+**Proposed role:** Mixes audio with Bluetooth connectivity. **To define:** Routing, Bluetooth modes and supported equipment.
 
 ## App support and hardware validation
 
@@ -76,6 +89,12 @@ The [STORK application repository](https://github.com/jobes/stork) documents Dro
 
 ## Evidence for a hardware release
 
-Each module needs a documented revision, electrical specifications and pinout, test results and limitations, and links to the corresponding design files and firmware before it can be presented here as a build-ready release. These materials are not yet published on this site; no release date is committed here.
+Before a module can be listed as build-ready, it needs:
+
+- A documented revision, electrical specifications and pinout.
+- Published test results and operating limitations.
+- Corresponding design files and firmware.
+
+These materials are not yet published here. No release date is committed.
 
 See the [development roadmap](/docs/roadmap/) for the project overview and [contributing guide](/docs/contributing/) to help review the concepts and documentation.

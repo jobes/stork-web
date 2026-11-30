@@ -9,7 +9,7 @@ const docs = defineCollection({
   schema: docsSchema({
     extend: z.object({
       order: z.number(),
-      reviewedAt: z.string().date().optional(),
+      reviewedAt: z.string().date(),
     }),
   }),
 });

@@ -1,5 +1,6 @@
 ---
 import DefaultMarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import DocsImagePreview from './DocsImagePreview.astro';
 
 const { reviewedAt } = Astro.locals.starlightRoute.entry.data;
 const reviewDate = reviewedAt
@@ -15,11 +16,10 @@ const reviewDate = reviewedAt
 <DefaultMarkdownContent>
   <slot />
 </DefaultMarkdownContent>
+<DocsImagePreview />
 {reviewedAt && (
   <p class="source-review">
-    Sources last reviewed: <time datetime={reviewedAt}>{reviewDate}</time>.
-    Release and service availability can change; check the linked sources for
-    current status.
+    Documentation reviewed: <time datetime={reviewedAt}>{reviewDate}</time>.
   </p>
 )}
 

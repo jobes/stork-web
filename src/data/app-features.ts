@@ -37,7 +37,7 @@ export const appFeatures: AppFeature[] = [
     ],
     requirement:
       'Live services and online town search need an internet connection.',
-    href: '/docs/navigation/',
+    href: '/docs/route-planning/',
     link: 'Navigation guide',
     dataTopics: ['maps', 'aeronautical'],
   },
@@ -63,7 +63,7 @@ export const appFeatures: AppFeature[] = [
     ],
     requirement:
       'Internet required. Forecasts remain in memory for the current session.',
-    href: 'https://github.com/jobes/stork/blob/main/documentation/features/flight-weather.md',
+    href: '/docs/route-weather/',
     link: 'Route weather guide',
     dataTopics: ['weather', 'radar'],
   },
@@ -85,7 +85,7 @@ export const appFeatures: AppFeature[] = [
     ],
     requirement:
       'Live activity covers Slovakia and Czechia. Verify current official information.',
-    href: 'https://github.com/jobes/stork/blob/main/documentation/features/active-airspaces.md',
+    href: '/docs/airports-airspaces/',
     link: 'Airspace coverage',
     dataTopics: ['aeronautical', 'activity'],
   },
@@ -128,7 +128,7 @@ export const appFeatures: AppFeature[] = [
       },
     ],
     requirement: 'Requires compatible sensors and a DroneCAN gateway.',
-    href: 'https://github.com/jobes/stork/blob/main/documentation/features/engine-telemetry.md',
+    href: '/docs/engine-instruments/',
     link: 'Connection & instrument guide',
     dataTopics: [],
   },
@@ -150,7 +150,7 @@ export const appFeatures: AppFeature[] = [
     ],
     requirement:
       'Requires a radio or adapter supporting the STORK DroneCAN protocol and a compatible gateway.',
-    href: 'https://github.com/jobes/stork/blob/main/documentation/features/vhf-radio.md',
+    href: '/docs/vhf-radio/',
     link: 'Radio compatibility',
     dataTopics: ['aeronautical'],
   },
@@ -172,7 +172,7 @@ export const appFeatures: AppFeature[] = [
     ],
     requirement:
       'Readings depend on GPS, terrain data and connected sensors. Layouts are saved locally.',
-    href: 'https://github.com/jobes/stork/blob/main/documentation/features/customizable-widgets-layout.md',
+    href: '/docs/display-layout/',
     link: 'Customize your cockpit',
     dataTopics: [],
   },
@@ -194,7 +194,7 @@ export const appFeatures: AppFeature[] = [
     ],
     requirement:
       'Stored on your device. Background recording depends on system permissions.',
-    href: 'https://github.com/jobes/stork/blob/main/documentation/features/black-box-logging.md',
+    href: '/docs/flight-recording/',
     link: 'Flight records & GPX',
     dataTopics: [],
   },

@@ -2,13 +2,14 @@
 title: 'Licensing & branding'
 description: 'Current STORK app and authored documentation licenses, the intended hardware license and draft brand guidance.'
 order: 5
+reviewedAt: '2026-11-29'
 ---
 
 Software, hardware designs, authored documentation and project identity have separate terms. The table distinguishes a current license notice from a policy for future materials.
 
 | Component                              | Current terms and scope                                                                                                                                                             |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| STORK application                      | [GPL-3.0-only](https://github.com/jobes/stork/blob/main/LICENSE), as specified in the [app repository](https://github.com/jobes/stork#license).                                     |
+| STORK application                      | GPL-3.0-only, as specified in the [app repository](https://github.com/jobes/stork#license).                                                                                         |
 | STORK-authored firmware                | Project policy: GPL-3.0-only. Check the license notice in the specific firmware repository or source package before reuse; this page does not supply missing notices for a package. |
 | Hardware design files                  | Intended license for published STORK design packages: CERN-OHL-W-2.0. This does not imply that design files or a build-ready release are available.                                 |
 | Original documentation on this website | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The notice below applies now to STORK-authored documentation.                                                      |

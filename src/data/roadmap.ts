@@ -82,11 +82,11 @@ export const roadmap: RoadmapItem[] = [
   },
   {
     id: 'forum',
-    title: 'Community forum on Flarum',
+    title: 'Community forum',
     status: 'planned',
     description:
-      'A future discussion space. Use GitHub Issues for current project feedback.',
-    source: 'https://github.com/jobes/stork/issues',
+      'The planned home for community questions, feedback and discussions.',
+    source: 'https://forum.stork-nav.app/',
   },
   {
     id: 'interoperability',

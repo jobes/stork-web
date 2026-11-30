@@ -25,7 +25,7 @@ Open the map menu, choose **Settings**, then **Traffic and alerts**. The page co
 
 Receiving OGN traffic does not require a PureTrack login. Aircraft identification and registration details come from the [OGN Device Database](https://ddb.glidernet.org/), separately from position reports.
 
-**Position sharing is separate:** review the selected aircraft's OGN identity and sharing settings before use. STORK can transmit your position in flight when sharing is configured and usable GPS data is available. Do not enter another aircraft's identity.
+**Position sharing is separate:** follow [Configure OGN position sharing](/docs/profiles/#configure-ogn-position-sharing) to save the aircraft ID and enable sharing in the correct order. STORK can transmit your position in flight when sharing is configured and usable GPS data is available. Do not enter another aircraft's identity.
 
 ### PureTrack
 
@@ -58,6 +58,31 @@ GDL90 is a format, not a central traffic provider. Compatibility depends on the 
 
 Tap a traffic target to inspect available identification, altitude, speed, vertical speed, source and report age. Where a tap produces a selection list, select the intended aircraft. Some fields may be unavailable. Reports from multiple sources can be merged when the aircraft can be identified consistently.
 
+<div class="docs-screenshots">
+  <figure class="docs-screenshot" id="docs-traffic-advisory-map">
+    <a class="docs-shot-light" href="/assets/docs/traffic-advisory-map-light.webp" target="_blank" rel="noopener">
+      <img src="/assets/docs/traffic-advisory-map-light.webp" alt="Map showing synthetic DEMO01 traffic, its relative altitude and a visual proximity advisory" width="540" height="864" loading="lazy" decoding="async" />
+      <span class="docs-enlarge" aria-hidden="true">Enlarge</span>
+    </a>
+    <a class="docs-shot-dark" href="/assets/docs/traffic-advisory-map-dark.webp" target="_blank" rel="noopener">
+      <img src="/assets/docs/traffic-advisory-map-dark.webp" alt="Map showing synthetic DEMO01 traffic, its relative altitude and a visual proximity advisory" width="540" height="864" loading="lazy" decoding="async" />
+      <span class="docs-enlarge" aria-hidden="true">Enlarge</span>
+    </a>
+    <figcaption>Synthetic DEMO01 traffic with relative altitude and a computed visual advisory. Demonstration data, not live traffic.</figcaption>
+  </figure>
+  <figure class="docs-screenshot" id="docs-traffic-details">
+    <a class="docs-shot-light" href="/assets/docs/traffic-details-light.webp" target="_blank" rel="noopener">
+      <img src="/assets/docs/traffic-details-light.webp" alt="Synthetic DEMO01 target details showing altitude, speed, GDL90 data source and Last Seen report age" width="540" height="864" loading="lazy" decoding="async" />
+      <span class="docs-enlarge" aria-hidden="true">Enlarge</span>
+    </a>
+    <a class="docs-shot-dark" href="/assets/docs/traffic-details-dark.webp" target="_blank" rel="noopener">
+      <img src="/assets/docs/traffic-details-dark.webp" alt="Synthetic DEMO01 target details showing altitude, speed, GDL90 data source and Last Seen report age" width="540" height="864" loading="lazy" decoding="async" />
+      <span class="docs-enlarge" aria-hidden="true">Enlarge</span>
+    </a>
+    <figcaption>Details of the same synthetic target, including GDL90 source and report age. Demonstration data.</figcaption>
+  </figure>
+</div>
+
 ## Filters and visual advisories
 
 | Setting                                | What it changes                                                                           |
@@ -84,13 +109,6 @@ Review these settings on the ground. Filters and hidden IDs can suppress targets
 
 ## Limitations and related guidance
 
-Traffic may be incomplete, delayed or wrong. Not every aircraft broadcasts compatible data, and a receiver or internet feed may miss reports. Predictions depend on uncertain movement and altitude data. The absence of a warning does not establish safe separation.
+Not every aircraft broadcasts compatible data, and feeds can miss or delay reports. Predictions depend on the reported movement and altitude; visual advisories cannot guarantee separation.
 
 Read [Safety & limitations](/docs/safety/), [traffic data sources](/docs/data-sources/#traffic) and the [traffic capability reference](/docs/features/#traffic-and-visual-advisories).
-
-<details>
-  <summary>Implementation references</summary>
-
-Reviewed against [traffic settings](https://github.com/jobes/stork/blob/330c6e296a84e876f51f6668c9e9ac06c45b5f9e/lib/features/settings/presentation/pages/traffic_settings_page.dart), [GDL90 controls](https://github.com/jobes/stork/blob/330c6e296a84e876f51f6668c9e9ac06c45b5f9e/lib/features/settings/presentation/widgets/gdl90_settings_card.dart), [PureTrack controls](https://github.com/jobes/stork/blob/330c6e296a84e876f51f6668c9e9ac06c45b5f9e/lib/features/settings/presentation/widgets/puretrack_settings_card.dart), [English labels](https://github.com/jobes/stork/blob/330c6e296a84e876f51f6668c9e9ac06c45b5f9e/lib/l10n/app_en.arb), [traffic implementation notes](https://github.com/jobes/stork/blob/330c6e296a84e876f51f6668c9e9ac06c45b5f9e/documentation/features/traffic.md) and [prediction notes](https://github.com/jobes/stork/blob/330c6e296a84e876f51f6668c9e9ac06c45b5f9e/documentation/features/collision-avoidance-system.md).
-
-</details>

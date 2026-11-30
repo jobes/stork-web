@@ -1,0 +1,990 @@
+{
+  "date": "2026-11-30",
+  "capture": "Actual STORK Linux recording build; original captures are 540 x 864 at scale 1. WebP assets are lossless copies of the original pixels. The system-status warning SVGs are viewport excerpts of those captures; no controls, labels or readings were redrawn.",
+  "fixture_notes": "Isolated profiles, synthetic stationary GPS/engine/radio telemetry, localhost-only GDL90 DEMO01 target and seeded synthetic flight record. Recorded map/forecast/radar data are examples, not current operational information. Live OGN position sharing remains off.",
+  "layout": "The six user-positioned map widgets retain their approved coordinates. Additional engine/radio widgets occupy the previously unused lower area.",
+  "binary_sha256": "de943e74b467c8231d9d5e17a9e975204cfbcc0ab91ede0fbbd3b053390d4894",
+  "placeholder_counts": {
+    "complete": 19,
+    "blocked": 3,
+    "partial": 4
+  },
+  "image_count": 64,
+  "scenes": {
+    "airspace-details": {
+      "light": {
+        "file": "public/assets/docs/airspace-details-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/airspace-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "0ca6fb853e7a9ca09cd1db5f7e3464f9b6278e4a5c67016b5a04f382b763d496",
+        "bytes": 70690
+      },
+      "dark": {
+        "file": "public/assets/docs/airspace-details-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/airspace-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "47275cf39678c8b1eddc3a9b6bfed8236caddf4e895afaaf0160f2a00fc297f2",
+        "bytes": 69220
+      }
+    },
+    "altitude-details": {
+      "light": {
+        "file": "public/assets/docs/altitude-details-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/altitude-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "bf290c75c1bb693ac424a5d086eeedbc5dc364d77687451985d50efdd679abaf",
+        "bytes": 93356
+      },
+      "dark": {
+        "file": "public/assets/docs/altitude-details-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/altitude-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "9fe50ce587eaa0639c4b3bc99a5bcc8c387eee08430506758eaf24d3287c23a7",
+        "bytes": 171430
+      }
+    },
+    "aviation-map": {
+      "light": {
+        "file": "public/assets/docs/aviation-map-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/aviation-map.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "fcff2948142c5d424dbee8dea0109638b929e635d82f3cff2cc0c5ad03fd0204",
+        "bytes": 161272
+      },
+      "dark": {
+        "file": "public/assets/docs/aviation-map-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/aviation-map.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "a3bb49a3dcc5251a110073769972c569748ce1ffcdee1de0bd3ecf6b69daddb6",
+        "bytes": 160732
+      }
+    },
+    "clock-daylight": {
+      "light": {
+        "file": "public/assets/docs/clock-daylight-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/clock-daylight.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "b3bc194737f571c289d7dafd0d0010ca376a2421cd099d90315163bf718c7489",
+        "bytes": 142024
+      },
+      "dark": {
+        "file": "public/assets/docs/clock-daylight-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/clock-daylight.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "bd45f2c9f55274fcca58131e5edca2ba694d4eb93d02c1bb2f16896ac2953fed",
+        "bytes": 129580
+      }
+    },
+    "engine-instruments-no-data": {
+      "light": {
+        "file": "public/assets/docs/engine-instruments-no-data-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/engine-instruments-no-data.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "bd00136de7d68a4f8cfcbcf06fcccc23b8ad26e7dc2fb1b60fbc48384ea98c7b",
+        "bytes": 176740
+      },
+      "dark": {
+        "file": "public/assets/docs/engine-instruments-no-data-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/engine-instruments-no-data.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "cc7429faaf70aeab4c47e9a355366ffb79e3e04d583b5a35ab240b28b5bb313e",
+        "bytes": 300836
+      }
+    },
+    "engine-instruments-warning": {
+      "light": {
+        "file": "public/assets/docs/engine-instruments-warning-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/engine-instruments-warning.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "40299c6e0c31b0a2536a0de4c928f3a30d348f09e30d3380f17296172eb367c5",
+        "bytes": 163056
+      },
+      "dark": {
+        "file": "public/assets/docs/engine-instruments-warning-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/engine-instruments-warning.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "c0ce9da8095459c251d2a7fc314950779e4c04a393aef9f722acbeab1eb2e202",
+        "bytes": 284908
+      }
+    },
+    "flight-recording": {
+      "light": {
+        "file": "public/assets/docs/flight-recording-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/flight-recording.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "c42a86db66525afa1b6a1614d5a203906a33c329e617860557fe70fb448e773c",
+        "bytes": 15142
+      },
+      "dark": {
+        "file": "public/assets/docs/flight-recording-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/flight-recording.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "3127561105cdd0f08a6723b78ba3a70b9722be463c4d8df1b563a720aa45c919",
+        "bytes": 12120
+      }
+    },
+    "gateway-connection": {
+      "light": {
+        "file": "public/assets/docs/gateway-connection-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/gateway-connection.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "7a261af456c3a369e25bc34a777c68ba8c86cebda83eec8a48b03f50bbcae09a",
+        "bytes": 14088
+      },
+      "dark": {
+        "file": "public/assets/docs/gateway-connection-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/gateway-connection.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "b92e37d57950bd8eec6c863e8c5705f20d541c3f583efb73bd18955796bb37a8",
+        "bytes": 11868
+      }
+    },
+    "getting-started-route": {
+      "light": {
+        "file": "public/assets/docs/getting-started-route-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/getting-started-route.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "6803968c0b40eecdc70b5aa782c02f096165f9b72de162349e5b257c775e23cd",
+        "bytes": 23186
+      },
+      "dark": {
+        "file": "public/assets/docs/getting-started-route-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/getting-started-route.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "7bff157131fa239c48666dcc321d076164734e6e8e96607ca26e08b6fbb5d89f",
+        "bytes": 19478
+      }
+    },
+    "instrument-limits-page": {
+      "light": {
+        "file": "public/assets/docs/instrument-limits-page-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/instrument-limits-page.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "92f01fd3b25bb2fa0787b179fd389d63700764ac7dd568cd64e5ea02dd8d8059",
+        "bytes": 15978
+      },
+      "dark": {
+        "file": "public/assets/docs/instrument-limits-page-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/instrument-limits-page.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "be13052224957aa70556b1681c1acb5cd930bca015cbd2039441cbf73d7ee02e",
+        "bytes": 13722
+      }
+    },
+    "instrument-limits-precise": {
+      "light": {
+        "file": "public/assets/docs/instrument-limits-precise-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/instrument-limits-precise.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "f74c971480de5cbd7162bcf3212f8458660beadd7945e2713e7119ee2ffd7d47",
+        "bytes": 15850
+      },
+      "dark": {
+        "file": "public/assets/docs/instrument-limits-precise-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/instrument-limits-precise.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "756a1fcf504a77ffb5693ab1baaa5e14753c0800520e88664def1b8e9ef68b0c",
+        "bytes": 13820
+      }
+    },
+    "instrument-limits-validation": {
+      "light": {
+        "file": "public/assets/docs/instrument-limits-validation-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/instrument-limits-validation.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "851a2a5e7bf1c8395ee2d548b2e77edec8c736919c9b97bb7fca4f41afa0153b",
+        "bytes": 18274
+      },
+      "dark": {
+        "file": "public/assets/docs/instrument-limits-validation-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/instrument-limits-validation.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "98e8bf4b4f5c66d2905dbe7b5a817be7b2f089e157dd0a4434716b3aa6fc0f18",
+        "bytes": 15894
+      }
+    },
+    "instrument-node-details": {
+      "light": {
+        "file": "public/assets/docs/instrument-node-details-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/instrument-node-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "90f42d3114f987a0e2b945532bef487933913de1d8701398c0583b20fbb08c62",
+        "bytes": 18944
+      },
+      "dark": {
+        "file": "public/assets/docs/instrument-node-details-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/instrument-node-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "869036b9bd3b2717ca0a3b2d88b8cdd74b82c4f837a6d1d5e2f6d61be3cb3a7c",
+        "bytes": 16646
+      }
+    },
+    "map-search-actions": {
+      "light": {
+        "file": "public/assets/docs/map-search-actions-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/map-search-actions.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "ffeb9e59e5efd325a99f70b3e50ae02a9fb1fcef6e7e3fdc7cd38473fbbee0bf",
+        "bytes": 195252
+      },
+      "dark": {
+        "file": "public/assets/docs/map-search-actions-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/map-search-actions.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "676b20703b3eb1093be1353314739e56eb60b55150671ee9be34d171061036ff",
+        "bytes": 188084
+      }
+    },
+    "map-search-results": {
+      "light": {
+        "file": "public/assets/docs/map-search-results-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/map-search-results.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "493334983697142e3617258ac021aa7d6e95bba4c6695ac729567294b85d13be",
+        "bytes": 33002
+      },
+      "dark": {
+        "file": "public/assets/docs/map-search-results-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/map-search-results.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "862882fae88cdedabb25182e7a036d2bceef86ede622b8c1865ba938b2d77149",
+        "bytes": 36012
+      }
+    },
+    "move-widgets": {
+      "light": {
+        "file": "public/assets/docs/move-widgets-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/move-widgets.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "4d9dcbfbb113ee3170cd5210ad9e2ea69071031820a4391c53a547e8624b84b5",
+        "bytes": 291920
+      },
+      "dark": {
+        "file": "public/assets/docs/move-widgets-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/move-widgets.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "b73423656b76eecb2c0b158bedfd02bf82bd00262ab919551bfeb7398f4fee5c",
+        "bytes": 283764
+      }
+    },
+    "offline-area-selection": {
+      "light": {
+        "file": "public/assets/docs/offline-area-selection-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/offline-area-selection.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "e8ad761cdc3885d6d7be0156dba912be1e8772a353b0f61b637685ed8ab953ca",
+        "bytes": 372616
+      },
+      "dark": {
+        "file": "public/assets/docs/offline-area-selection-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/offline-area-selection.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "5bb8429873ea4c50ad6cc2ef31ac8dd28e2e46b14d9993d84ca82531c28ca00e",
+        "bytes": 360624
+      }
+    },
+    "profiles-ogn-configuration": {
+      "light": {
+        "file": "public/assets/docs/profiles-ogn-configuration-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/profiles-ogn-configuration.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "0d100a987839b59d0fda9f6c3e632221c61e45b1ad184f5c0e1b24915ba54dd0",
+        "bytes": 27708
+      },
+      "dark": {
+        "file": "public/assets/docs/profiles-ogn-configuration-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/profiles-ogn-configuration.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "ffc1805fdebe02744004c67f6009f21d972033aa6b06e915ccb27f66b2cc4670",
+        "bytes": 23980
+      }
+    },
+    "route-forecast-details": {
+      "light": {
+        "file": "public/assets/docs/route-forecast-details-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/route-forecast-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "4da9d418c437461a3af20fc5365584738256e8deb5758f1b959217adf5e5e8c2",
+        "bytes": 23962
+      },
+      "dark": {
+        "file": "public/assets/docs/route-forecast-details-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/route-forecast-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "edfb946643d84f8ef74427ca91a39e08e260e80e9734727fa9d8c35836bb6ff6",
+        "bytes": 21326
+      }
+    },
+    "route-forecast-download": {
+      "light": {
+        "file": "public/assets/docs/route-forecast-download-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/route-forecast-download.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "fb9404d855800e11d6f93d45d6ba80810bc57137ea108c5547c1db0a0a1f1e92",
+        "bytes": 22312
+      },
+      "dark": {
+        "file": "public/assets/docs/route-forecast-download-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/route-forecast-download.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "0200e1febba13b349e29c7ff2deb0778d60b1b73d067ea0972682dd20cfa3e41",
+        "bytes": 19712
+      }
+    },
+    "route-planned-departure": {
+      "light": {
+        "file": "public/assets/docs/route-planned-departure-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/route-planned-departure.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "0132b809d707798cfb8fe6002523cf656fcfb18d4221fc2eac251d77b110e3c5",
+        "bytes": 23098
+      },
+      "dark": {
+        "file": "public/assets/docs/route-planned-departure-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/route-planned-departure.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "34a8a7c6eddaf8f33fb9d3e77a54c64e07f1f7fd85ed057f35601b6de3afed7e",
+        "bytes": 20824
+      }
+    },
+    "route-waypoint-actions": {
+      "light": {
+        "file": "public/assets/docs/route-waypoint-actions-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/route-waypoint-actions.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "d43a21da86ea0ae99991ce475015e0448491b153dc4305db91e3b844f56dd8d7",
+        "bytes": 21226
+      },
+      "dark": {
+        "file": "public/assets/docs/route-waypoint-actions-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/route-waypoint-actions.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "605d98af2abcab3c815d099e779f9739039c9bec17ddc4817e8d4507f370d493",
+        "bytes": 19724
+      }
+    },
+    "route-waypoint-altitude": {
+      "light": {
+        "file": "public/assets/docs/route-waypoint-altitude-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/route-waypoint-altitude.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "d16536e19e490653cad3648c3807599baddef587e83a1184ac2a27e0cfc276f4",
+        "bytes": 22938
+      },
+      "dark": {
+        "file": "public/assets/docs/route-waypoint-altitude-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/route-waypoint-altitude.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "bb1f2b63a8a4e5667e1264eb6172d73c3813dd84f2c9926e8abaddf0ea9d2635",
+        "bytes": 20516
+      }
+    },
+    "saved-place-dialog": {
+      "light": {
+        "file": "public/assets/docs/saved-place-dialog-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/light/output/saved-place-dialog.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "848a574904751ac7ffcd63b4093550baabe1baf7ffbda0a4354c25d438446344",
+        "bytes": 69168
+      },
+      "dark": {
+        "file": "public/assets/docs/saved-place-dialog-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/saved-place-dialog.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "2a6646c90b514ef5806b71213ede98216f8a2d4b8ecea83b3b62451f71c145bf",
+        "bytes": 67374
+      }
+    },
+    "system-status-missing": {
+      "light": {
+        "file": "public/assets/docs/system-status-missing-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/system-status-missing.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "199eabda3d24d8dfcd360236ca1b306e62228a764bbfda3bbe85d895573954d0",
+        "bytes": 53786
+      },
+      "dark": {
+        "file": "public/assets/docs/system-status-missing-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/system-status-missing.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "4a907df3623b1744a304810ba3fb8cb54c0c3e470cf7a03fc3b99752a04f2729",
+        "bytes": 67834
+      }
+    },
+    "system-status-warning": {
+      "light": {
+        "file": "public/assets/docs/system-status-warning-light.svg",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/system-status-warning.png",
+        "width": 450,
+        "height": 414,
+        "sha256": "0879f31c27a95a52edc4bebe0e86ef9a377493d6e00a4700f311a826ebba5c9a",
+        "bytes": 114570,
+        "crop": {
+          "x": 45,
+          "y": 205,
+          "width": 450,
+          "height": 414
+        }
+      },
+      "dark": {
+        "file": "public/assets/docs/system-status-warning-dark.svg",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/system-status-warning.png",
+        "width": 450,
+        "height": 257,
+        "sha256": "ae4ae049db618a915a2eb3ced76c2ebc3742d7c673af7e2cf96a9a4be298c024",
+        "bytes": 228278,
+        "crop": {
+          "x": 45,
+          "y": 284,
+          "width": 450,
+          "height": 257
+        }
+      }
+    },
+    "traffic-advisory-map": {
+      "light": {
+        "file": "public/assets/docs/traffic-advisory-map-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/traffic-advisory-map.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "c62878103209f5846a7d4bb6d1f7cfc7dd51fa30080e35af75fbad200937a8ef",
+        "bytes": 119714
+      },
+      "dark": {
+        "file": "public/assets/docs/traffic-advisory-map-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/traffic-advisory-map.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "8bc017bf0d11effb18ca91daea087aa5332aa2cd5453f1d013ed18d6fc688fc7",
+        "bytes": 94360
+      }
+    },
+    "traffic-details": {
+      "light": {
+        "file": "public/assets/docs/traffic-details-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/traffic-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "ad0292d82c1f91ac5401b846163fe4d6225f1ea3e6916571498082243815b667",
+        "bytes": 80172
+      },
+      "dark": {
+        "file": "public/assets/docs/traffic-details-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/traffic-details.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "93a1861542bd37dbf4a892b0db9dd3a6285fdf00e8e09ae6d96a9865473782b4",
+        "bytes": 148140
+      }
+    },
+    "vhf-radio-advanced": {
+      "light": {
+        "file": "public/assets/docs/vhf-radio-advanced-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/vhf-radio-advanced.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "929557bb734bec5513b4e7911605bb71ee5a6fcd783a120a455db689de9fa773",
+        "bytes": 53504
+      },
+      "dark": {
+        "file": "public/assets/docs/vhf-radio-advanced-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/vhf-radio-advanced.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "53051e366009a27ad70981ac68bd19b744dee246dbc1b3af6c0016228af31c91",
+        "bytes": 66910
+      }
+    },
+    "vhf-radio-quick": {
+      "light": {
+        "file": "public/assets/docs/vhf-radio-quick-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/vhf-radio-quick.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "aee577d2bab688a0e0ab4f6b352aa8203bf8302fb70e172cf825319723e12fe4",
+        "bytes": 55112
+      },
+      "dark": {
+        "file": "public/assets/docs/vhf-radio-quick-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/vhf-radio-quick.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "54da69b8ae00579a9429761ebc409aa6eac6c282f2e334668d748b53ba22e876",
+        "bytes": 67908
+      }
+    },
+    "vhf-radio-standby-menu": {
+      "light": {
+        "file": "public/assets/docs/vhf-radio-standby-menu-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/vhf-radio-standby-menu.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "c0cb212d24857f7d15790c4f13d42faad450e6ae005246fe854d016ff05bd778",
+        "bytes": 57354
+      },
+      "dark": {
+        "file": "public/assets/docs/vhf-radio-standby-menu-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-dark/output/vhf-radio-standby-menu.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "e6ad5059d6d00053259f094e2885a3a4bac75d7dc42380018780d9fd20c2a54f",
+        "bytes": 69606
+      }
+    },
+    "weather-radar-playback": {
+      "light": {
+        "file": "public/assets/docs/weather-radar-playback-light.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/full-light/output/weather-radar-playback.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "4b0e38b4816d0a9c43890f0503728ef4e3d10ea12538fa9a795869b1a3045509",
+        "bytes": 162612
+      },
+      "dark": {
+        "file": "public/assets/docs/weather-radar-playback-dark.webp",
+        "original": "tools/video-demo/runtime/docs-20261130/dark/output/weather-radar-playback.png",
+        "width": 540,
+        "height": 864,
+        "sha256": "fd7881aeda8056831b53f80c54ab498e4e40281b4395dbb2558839356482a7a2",
+        "bytes": 281040
+      }
+    }
+  },
+  "placeholders": [
+    {
+      "page": "getting-started",
+      "placeholder": 1,
+      "source": "src/content/docs/getting-started.md",
+      "line": 39,
+      "request": "STORK Route page showing two clearly named practice waypoints, their drag handles, the Waypoint actions menu and the Start control; use synthetic profile names and no personal location data.",
+      "status": "complete",
+      "scenes": [
+        "getting-started-route"
+      ],
+      "notes": "Two inactive practice waypoints; handles, action buttons and Start are visible.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "aviation-map",
+      "placeholder": 1,
+      "source": "src/content/docs/aviation-map.md",
+      "line": 39,
+      "request": "Current STORK aviation map showing the search and menu buttons, GPS/follow control, an airport symbol and label, and overlapping airspace boundaries; use a public practice area with no personal track or aircraft identity, and label the example as non-operational.",
+      "status": "complete",
+      "scenes": [
+        "aviation-map"
+      ],
+      "notes": "Public LZPE practice area; simulated position. Non-operational example.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "route-planning",
+      "placeholder": 1,
+      "source": "src/content/docs/route-planning.md",
+      "line": 23,
+      "request": "Route page with two practice waypoints, reorder handles and an open Waypoint actions menu; show Point details and Remove point.",
+      "status": "complete",
+      "scenes": [
+        "route-waypoint-actions"
+      ],
+      "notes": "Point details and Remove point menu.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "route-planning",
+      "placeholder": 2,
+      "source": "src/content/docs/route-planning.md",
+      "line": 43,
+      "request": "Planned departure dialog and a waypoint altitude selector, showing the local-time input, UTC arrival preview and ft AMSL altitude reference.",
+      "status": "complete",
+      "scenes": [
+        "route-planned-departure",
+        "route-waypoint-altitude"
+      ],
+      "notes": "Separate captures preserve legible local/UTC departure and ft AMSL controls.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "route-weather",
+      "placeholder": 1,
+      "source": "src/content/docs/route-weather.md",
+      "line": 28,
+      "request": "Forecast point details showing synthetic waypoint name, UTC passage time, planned altitude, wind, surface gust interval and download time.",
+      "status": "complete",
+      "scenes": [
+        "route-forecast-details",
+        "route-forecast-download"
+      ],
+      "notes": "Separate captures show passage time, altitude, wind, gust interval and forecast download time. Recorded example forecast.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "saved-places",
+      "placeholder": 1,
+      "source": "src/content/docs/saved-places.md",
+      "line": 18,
+      "request": "Add to favourites dialog showing the category icon chooser, Name, Description and Save button for a synthetic practice point.",
+      "status": "complete",
+      "scenes": [
+        "saved-place-dialog"
+      ],
+      "notes": "Synthetic LZPE practice point; category chooser, name, description and Save.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "map-search",
+      "placeholder": 1,
+      "source": "src/content/docs/map-search.md",
+      "line": 19,
+      "request": "Search results grouped into airports, favourites and municipalities, followed by the selected result actions Show on map and Add point to navigation; use a public airport and synthetic favourite name.",
+      "status": "complete",
+      "scenes": [
+        "map-search-results",
+        "map-search-actions"
+      ],
+      "notes": "Public airport, synthetic favourite, municipality results and result actions.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "offline-maps",
+      "placeholder": 1,
+      "source": "src/content/docs/offline-maps.md",
+      "line": 25,
+      "request": "Offline maps page with a selected rectangular area, corner resize handles and Download maps control; show a public practice area.",
+      "status": "complete",
+      "scenes": [
+        "offline-area-selection"
+      ],
+      "notes": "Selected public practice area, corner handles and Download Maps.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "offline-maps",
+      "placeholder": 2,
+      "source": "src/content/docs/offline-maps.md",
+      "line": 38,
+      "request": "Offline maps download summary after tile and metadata completion, showing Ready to use offline, the date and download size.",
+      "status": "blocked",
+      "scenes": [],
+      "notes": "Test download remained at 0/66 tiles. No genuine Ready to use offline state was reached in this Linux session.",
+      "integrated": false,
+      "requirement_removed": true,
+      "disposition": "screenshot_request_removed",
+      "source_location_kind": "section"
+    },
+    {
+      "page": "airports-airspaces",
+      "placeholder": 1,
+      "source": "src/content/docs/airports-airspaces.md",
+      "line": 19,
+      "request": "Airspace details showing name, class, lower and upper limits with references, activity state, source and validity interval; label the example as non-operational.",
+      "status": "partial",
+      "scenes": [
+        "airspace-details"
+      ],
+      "notes": "Names, classes and vertical limits are visible. The selected catalogue airspaces do not expose the requested activity, source and validity interval together.",
+      "integrated": true,
+      "disposition": "integrated_with_reduced_scope",
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "flight-instruments",
+      "placeholder": 1,
+      "source": "src/content/docs/flight-instruments.md",
+      "line": 27,
+      "request": "Altitude details dialog showing active source, terrain elevation, Automatic QNH Calculation switch and manual QNH field in hPa; use synthetic readings.",
+      "status": "partial",
+      "scenes": [
+        "altitude-details"
+      ],
+      "notes": "GPS (DroneCAN) source and terrain are captured. The demo has no barometric pressure source, so this dialog offers no automatic/manual QNH controls.",
+      "integrated": true,
+      "disposition": "integrated_with_reduced_scope",
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "clock-daylight",
+      "placeholder": 1,
+      "source": "src/content/docs/clock-daylight.md",
+      "line": 24,
+      "request": "Time and sun dialog with UTC, local time and offset, sunrise, sunset, civil dawn and civil dusk clearly labelled; use a public practice location.",
+      "status": "complete",
+      "scenes": [
+        "clock-daylight"
+      ],
+      "notes": "UTC, local time/offset and all four solar/twilight events at the public stationary practice position.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "display-layout",
+      "placeholder": 1,
+      "source": "src/content/docs/display-layout.md",
+      "line": 31,
+      "request": "Map in Move widgets mode with visible drag outlines and Done button; use a synthetic pilot profile and no personal track.",
+      "status": "complete",
+      "scenes": [
+        "move-widgets"
+      ],
+      "notes": "Move widgets mode and Done; the six user-positioned widgets were not moved.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "instrument-limits",
+      "placeholder": 1,
+      "source": "src/content/docs/instrument-limits.md",
+      "line": 34,
+      "request": "Units and limits page at an engine threshold slider, with the matching Precise settings dialog beside it; show the selected aircraft context, units, labelled low-to-high fields, Save and Cancel, and an example validation error using synthetic values.",
+      "status": "complete",
+      "scenes": [
+        "instrument-limits-page",
+        "instrument-limits-precise",
+        "instrument-limits-validation"
+      ],
+      "notes": "Three original captures show aircraft context, oil-temperature slider, exact editor and invalid sample value 999. The invalid edit was cancelled.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "profiles",
+      "placeholder": 1,
+      "source": "src/content/docs/profiles.md",
+      "line": 36,
+      "request": "Aircraft editor at OGN Configuration, showing the OGN Device ID field, its adjacent Save button and the Send Live Position switch; use an empty or masked ID and no real aircraft identity.",
+      "status": "complete",
+      "scenes": [
+        "profiles-ogn-configuration"
+      ],
+      "notes": "Fictional aircraft; empty OGN ID and Send Live Position off.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "gateway-connection",
+      "placeholder": 1,
+      "source": "src/content/docs/gateway-connection.md",
+      "line": 24,
+      "request": "Instruments and connection page showing Auto-select device, Selected device, Search again and Gateway connected; mask network addresses and unique IDs.",
+      "status": "complete",
+      "scenes": [
+        "gateway-connection"
+      ],
+      "notes": "Mock hostname and zero synthetic unique ID; no personal network address is displayed.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "instrument-management",
+      "placeholder": 1,
+      "source": "src/content/docs/instrument-management.md",
+      "line": 23,
+      "request": "Instruments and connection page with synthetic DroneCAN node rows and the selected node details, showing health, last contact and Configuration.",
+      "status": "partial",
+      "scenes": [
+        "gateway-connection",
+        "instrument-node-details"
+      ],
+      "notes": "Synthetic node and details are captured. Health, Mode, Uptime and Last seen exist in horizontally scrollable columns to the right; the capture shows the left-hand columns. The guide now explains scrolling to them.",
+      "integrated": true,
+      "disposition": "integrated_with_reduced_scope",
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "instrument-management",
+      "placeholder": 2,
+      "source": "src/content/docs/instrument-management.md",
+      "line": 47,
+      "request": "DroneCAN Configuration dialog with a sample typed parameter, reported bounds, current value and Store all control; do not expose real equipment identifiers.",
+      "status": "blocked",
+      "scenes": [],
+      "notes": "The mock implements node info and radio services, but no parameter GetSet service. No populated configuration editor could be captured.",
+      "integrated": false,
+      "requirement_removed": true,
+      "disposition": "screenshot_request_removed",
+      "source_location_kind": "section"
+    },
+    {
+      "page": "firmware-updates",
+      "placeholder": 1,
+      "source": "src/content/docs/firmware-updates.md",
+      "line": 17,
+      "request": "Firmware update dialog during a test transfer, showing the selected image, progress, status and Cancel control; mask device identifiers.",
+      "status": "blocked",
+      "scenes": [],
+      "notes": "No compatible firmware-transfer service/test image is available in the mock. No firmware transfer was attempted.",
+      "integrated": false,
+      "requirement_removed": true,
+      "disposition": "screenshot_request_removed",
+      "source_location_kind": "section"
+    },
+    {
+      "page": "engine-instruments",
+      "placeholder": 1,
+      "source": "src/content/docs/engine-instruments.md",
+      "line": 27,
+      "request": "Map engine widgets with synthetic RPM, oil, CHT, EGT and fuel values, including a labelled example of a limit warning and a separate No data state.",
+      "status": "complete",
+      "scenes": [
+        "engine-instruments-warning",
+        "engine-instruments-no-data"
+      ],
+      "notes": "Synthetic RPM, oil, CHT, EGT and fuel; oil warning at 90 C against an illustrative 80 C threshold, followed by real no-data rendering after stopping only the mock.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "system-status",
+      "placeholder": 1,
+      "source": "src/content/docs/system-status.md",
+      "line": 20,
+      "request": "System status dialog with synthetic examples of a missing reading and a limit warning, showing their explanation, Active since time and Alert history control.",
+      "status": "complete",
+      "scenes": [
+        "system-status-warning",
+        "system-status-missing"
+      ],
+      "notes": "Separate limit-warning and missing-data captures show explanations, Active since and Alert history. Additional live service errors may differ between themes.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "vhf-radio",
+      "placeholder": 1,
+      "source": "src/content/docs/vhf-radio.md",
+      "line": 27,
+      "request": "VHF quick-control dialog with active and standby channels, swap control, nearby frequencies, favourites and a Set as Standby menu; use sample channel names.",
+      "status": "complete",
+      "scenes": [
+        "vhf-radio-quick",
+        "vhf-radio-standby-menu"
+      ],
+      "notes": "Synthetic COM1 telemetry with active/standby channels, swap, nearby channels, favourites and Set as Standby menu.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "vhf-radio",
+      "placeholder": 2,
+      "source": "src/content/docs/vhf-radio.md",
+      "line": 58,
+      "request": "VHF Advanced view with frequency apply checkmarks, Dual Watch and expanded audio controls; use a compatible test radio or synthetic telemetry.",
+      "status": "complete",
+      "scenes": [
+        "vhf-radio-advanced"
+      ],
+      "notes": "Expanded audio settings, frequency Apply controls and Dual Watch. No real radio was operated.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "flight-recording",
+      "placeholder": 1,
+      "source": "src/content/docs/flight-recording.md",
+      "line": 38,
+      "request": "Expanded practice flight record showing the Alert history, Edit Flight and Share GPX buttons; use synthetic pilot and aircraft names and a non-personal practice track.",
+      "status": "complete",
+      "scenes": [
+        "flight-recording"
+      ],
+      "notes": "Actual app rendering of a seeded synthetic flight/track, with synthetic pilot/aircraft names and all three requested actions. It is explicitly labelled on screen as a documentation fixture.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "weather-radar",
+      "placeholder": 1,
+      "source": "src/content/docs/weather-radar.md",
+      "line": 19,
+      "request": "Map during precipitation-history playback with the UTC frame timestamp visible and a public practice area; do not show a personal flight track.",
+      "status": "complete",
+      "scenes": [
+        "weather-radar-playback"
+      ],
+      "notes": "Actual playback with the UTC frame timestamp, over a public practice area; recorded example, not current weather.",
+      "integrated": true,
+      "source_location_kind": "figure"
+    },
+    {
+      "page": "traffic",
+      "placeholder": 1,
+      "source": "src/content/docs/traffic.md",
+      "line": 62,
+      "request": "Traffic target details and the matching map symbol, showing synthetic identification, relative altitude, source and report age; illustrate a projected position and visual advisory without real aircraft identities.",
+      "status": "partial",
+      "scenes": [
+        "traffic-advisory-map",
+        "traffic-details"
+      ],
+      "notes": "Localhost-only synthetic DEMO01 target, matching relative-altitude map symbol, GDL90 source/report age and computed visual advisory. A separate projected-position marker is not clearly distinguishable at the captured scale.",
+      "integrated": true,
+      "disposition": "integrated_with_reduced_scope",
+      "source_location_kind": "figure"
+    }
+  ],
+  "integration": {
+    "complete_placeholders": 19,
+    "remaining_placeholders": 0,
+    "theme_selection": "Follows the Starlight data-theme attribute. Enlarge opens the selected image in an accessible in-page dialog; the image URL remains available as a no-JavaScript fallback.",
+    "partial_examples_used": 4,
+    "screenshot_requests_removed": 3
+  }
+}

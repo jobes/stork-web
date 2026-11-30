@@ -2,6 +2,7 @@
 title: 'Aviation map'
 description: 'Learn to browse the STORK aviation map, inspect airports and airspaces, follow your position and adjust map readability.'
 order: 4
+reviewedAt: '2026-11-29'
 ---
 
 Use the aviation map to explore your flying area, locate airports and inspect airspace around your route. This guide covers the map itself; route planning and offline downloads are separate workflows.
@@ -22,7 +23,7 @@ You can browse the map without a GPS fix. An initial map centre is not proof tha
 
 The map supports panning and zooming. Rotation and tilt gestures are disabled; follow mode controls map orientation and its configured tilt.
 
-If you want to find a particular airport, use the **magnifying-glass button** at the upper left. See [search capabilities](/docs/features/#maps-and-search) for the available search types and connection requirements.
+If you want to find a particular airport, use the **magnifying-glass button** at the upper left. See [search guide](/docs/map-search/) for the available search types and connection requirements.
 
 ## 2. Read the map
 
@@ -34,23 +35,19 @@ If you want to find a particular airport, use the **magnifying-glass button** at
 | Terrain relief and hillshade  | Visual terrain context where the required data is available.                                 |
 | Your aircraft symbol          | Your reported position when a usable GPS fix is available.                                   |
 
-<figure>
-  <div class="guide-map-annotated">
-  <img
-    src="/assets/navigation-light.webp"
-    alt="STORK aviation map around Deelen and Terlet with airport labels and overlapping airspace boundaries"
-    width="991"
-    height="1536"
-    loading="lazy"
-    class="guide-map-screenshot"
-  />
-    <span class="guide-map-marker map-marker-menu" aria-hidden="true">1</span>
-    <span class="guide-map-marker map-marker-gps" aria-hidden="true">2</span>
-    <span class="guide-map-marker map-marker-airport" aria-hidden="true">3</span>
-    <span class="guide-map-marker map-marker-airspace" aria-hidden="true">4</span>
-  </div>
-  <figcaption>Example around Deelen and Terlet: 1 — menu at upper left; 2 — GPS/follow control at upper right; 3 — airport symbol and label; 4 — overlapping airspace areas. This illustration is not current operational information. Control layout can differ between development builds; the search button described above is not shown in this image.</figcaption>
-</figure>
+<div class="docs-screenshots">
+  <figure class="docs-screenshot" id="docs-aviation-map">
+    <a class="docs-shot-light" href="/assets/docs/aviation-map-light.webp" target="_blank" rel="noopener">
+      <img src="/assets/docs/aviation-map-light.webp" alt="STORK aviation map around Prievidza with an airport label, airspace boundaries, map controls and flight widgets" width="540" height="864" loading="lazy" decoding="async" />
+      <span class="docs-enlarge" aria-hidden="true">Enlarge</span>
+    </a>
+    <a class="docs-shot-dark" href="/assets/docs/aviation-map-dark.webp" target="_blank" rel="noopener">
+      <img src="/assets/docs/aviation-map-dark.webp" alt="STORK aviation map around Prievidza with an airport label, airspace boundaries, map controls and flight widgets" width="540" height="864" loading="lazy" decoding="async" />
+      <span class="docs-enlarge" aria-hidden="true">Enlarge</span>
+    </a>
+    <figcaption>Public practice area around LZPE with simulated position. Non-operational example; recorded map data.</figcaption>
+  </figure>
+</div>
 
 Several airspaces may overlap at the same location. A coloured area alone does not tell you whether you can enter it. Check the selected airspace's limits, activity information and current official briefing sources. Terrain shading is a visual aid, not a terrain-clearance assessment.
 
@@ -63,7 +60,7 @@ Several airspaces may overlap at the same location. A coloured area alone does n
    - **Airspace:** name, class, type and lower and upper limits, plus activity information where available.
 4. Close the details view to return to the map.
 
-Details depend on source completeness and available downloaded or online data. Live airspace activity sources cover Slovakia and Czechia; activity elsewhere may be unknown. See [airports and airspace coverage](/docs/features/#airports-airspaces-and-saved-places).
+Details depend on source completeness and available downloaded or online data. Live airspace activity sources cover Slovakia and Czechia; activity elsewhere may be unknown. See [airport and airspace guide](/docs/airports-airspaces/).
 
 ## 4. Return to your position
 
@@ -100,21 +97,7 @@ A steeper follow-mode tilt shows more of the area ahead but requires more proces
 
 ## Related guidance
 
-- [Navigation & maps](/docs/navigation/) — overview of routes and offline operation.
+- [Navigation concepts](/docs/navigation/) — position, camera following, route progress and timing sources.
 - [All map and search features](/docs/features/#maps-and-search).
 - [Data sources & attribution](/docs/data-sources/) — OpenStreetMap/Protomaps, openAIP and Mapterhorn.
 - [Safety & limitations](/docs/safety/).
-
-<details>
-  <summary>Implementation references</summary>
-
-The instructions follow the reviewed STORK implementation: [map controls][controls], [map gestures][gestures], [camera and feature selection][camera], [map settings][settings], [English labels][labels] and [airport and airspace details][metadata].
-
-</details>
-
-[controls]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/components/controls/map_controls.dart
-[gestures]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/components/controls/aircraft_map.dart
-[camera]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/map/presentation/providers/map_camera_provider.dart
-[settings]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/features/settings/presentation/pages/map_settings_page.dart
-[labels]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/lib/l10n/app_en.arb
-[metadata]: https://github.com/jobes/stork/blob/46f49e4bae571165edbda863c01316f5d545a55d/documentation/features/aeronautical-metadata.md

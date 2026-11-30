@@ -1,0 +1,170 @@
+<dialog
+  class="docs-image-dialog"
+  aria-label="Screenshot preview"
+  aria-describedby="docs-preview-caption"
+>
+  <button type="button" class="docs-preview-size" aria-pressed="false">
+    Fit to window
+  </button>
+  <button type="button" class="docs-preview-close" aria-label="Close preview">
+    <span aria-hidden="true">×</span>
+  </button>
+  <div
+    class="docs-preview-media"
+    role="region"
+    aria-label="Screenshot detail"
+    tabindex="0"
+  ></div>
+  <p id="docs-preview-caption"></p>
+</dialog>
+
+<script>
+  const preview =
+    document.querySelector<HTMLDialogElement>('.docs-image-dialog');
+
+  if (preview) {
+    const media = preview.querySelector('.docs-preview-media')!;
+    const caption = preview.querySelector('#docs-preview-caption')!;
+    const close = preview.querySelector<HTMLButtonElement>(
+      '.docs-preview-close',
+    )!;
+    const size =
+      preview.querySelector<HTMLButtonElement>('.docs-preview-size')!;
+    let opener: HTMLAnchorElement | null = null;
+
+    document
+      .querySelectorAll<HTMLAnchorElement>('.docs-screenshot a')
+      .forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.button !== 0
+          )
+            return;
+
+          const source = link.querySelector('img');
+          if (!source) return;
+
+          event.preventDefault();
+          opener = link;
+          const image = source.cloneNode(true) as HTMLImageElement;
+          image.loading = 'eager';
+          media.replaceChildren(image);
+          const fit = window.matchMedia('(max-width: 40rem)').matches;
+          media.classList.toggle('is-fit', fit);
+          media.scrollTop = 0;
+          media.scrollLeft = 0;
+          size.textContent = fit ? 'Actual size' : 'Fit to window';
+          size.setAttribute('aria-pressed', String(fit));
+          caption.textContent =
+            link.closest('figure')?.querySelector('figcaption')?.textContent ??
+            source.alt;
+          preview.showModal();
+          document.documentElement.classList.add('docs-preview-open');
+        });
+      });
+
+    close.addEventListener('click', () => preview.close());
+    size.addEventListener('click', () => {
+      const fit = media.classList.toggle('is-fit');
+      size.textContent = fit ? 'Actual size' : 'Fit to window';
+      size.setAttribute('aria-pressed', String(fit));
+      media.scrollTop = 0;
+      media.scrollLeft = 0;
+    });
+    preview.addEventListener('click', (event) => {
+      if (event.target !== preview) return;
+      const bounds = preview.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      )
+        preview.close();
+    });
+    preview.addEventListener('close', () => {
+      document.documentElement.classList.remove('docs-preview-open');
+      opener?.focus();
+    });
+  }
+</script>
+
+<style>
+  .docs-image-dialog {
+    box-sizing: border-box;
+    width: min(44rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 3.5rem 1.25rem 1.25rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 1rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+  }
+
+  .docs-image-dialog::backdrop {
+    background: #000b;
+    backdrop-filter: blur(6px);
+  }
+
+  .docs-preview-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 50%;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .docs-preview-size {
+    position: absolute;
+    top: 0.75rem;
+    left: 1.25rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .docs-preview-media {
+    max-height: calc(100dvh - 14rem);
+    overflow: auto;
+  }
+
+  .docs-preview-media :global(img) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: none;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+
+  .docs-preview-media.is-fit :global(img) {
+    max-width: 100%;
+    max-height: calc(100dvh - 14rem);
+  }
+
+  #docs-preview-caption {
+    margin: 1rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+</style>

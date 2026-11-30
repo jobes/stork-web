@@ -2,6 +2,7 @@
 title: 'Safety & limitations'
 description: 'Understand the limits of STORK navigation, weather, traffic and connected instruments, and the need for independent information and required aircraft equipment.'
 order: 6
+reviewedAt: '2026-11-29'
 ---
 
 **STORK is experimental navigation software for supplemental situational awareness, with an evolving hardware ecosystem. Do not use it as a substitute for required aircraft instruments, official briefing information or pilot judgement.**
@@ -12,9 +13,9 @@ The pilot in command remains responsible for safe operation and compliance with 
 
 Position fixes, map data, airport details and airspace information may be inaccurate, incomplete or out of date. GPS reception and external connections can fail. Downloaded maps do not guarantee current information or access to live services.
 
-Check current official aeronautical information, NOTAMs and applicable airspace restrictions independently. Do not interpret missing activity information or an inactive map indication as permission to enter an airspace. Route and arrival estimates do not establish terrain clearance or that a route is suitable to fly.
+Check current official aeronautical information and applicable airspace restrictions independently. Do not interpret missing activity information or an inactive map indication as permission to enter an airspace. Route and arrival estimates do not establish terrain clearance or that a route is suitable to fly.
 
-Read [Navigation & maps](/docs/navigation/) and [Data sources & attribution](/docs/data-sources/).
+Read [Navigation concepts](/docs/navigation/) and [Data sources & attribution](/docs/data-sources/).
 
 ## Weather
 
@@ -53,7 +54,7 @@ Read [Getting started](/docs/getting-started/#3-prepare-before-every-flight).
 - Check device charge, power supply, mounting and screen readability.
 - Confirm a usable position fix; an initial map centre alone is not a GPS fix.
 - With network access disabled, inspect your intended area at the zoom levels you need and open airport and airspace details. Restore connectivity if you need live services.
-- Check data dates and validity against your current official briefing, including weather, NOTAMs and airspace restrictions.
+- Check data dates and validity against your current official briefing, including weather and airspace restrictions.
 - Confirm units, pressure settings, selected aircraft and its configured thresholds.
 - Check connected sensors and traffic-source status; investigate stale or missing readings on the ground.
 - Keep independent navigation information and required aircraft instruments available if the device or app fails.
