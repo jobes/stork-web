@@ -12,7 +12,7 @@ npm run dev
 Visit http://localhost:4321. Production build: `npm run build`; upload the generated `dist/` directory to a static web host.
 
 Before publishing and after deployment, use the
-[production checklist](PRODUCTION-CHECKLIST.md) for the 15-page review, hosting,
+[production checklist](PRODUCTION-CHECKLIST.md) for the 36-page review, hosting,
 SEO, crawler access, performance, accessibility and search-indexing follow-up.
 
 ## Apache hosting

@@ -7,7 +7,7 @@ Unchecked items are pending production verification, even when local checks pass
 
 ## Before deployment
 
-- [ ] Finish the review of all 15 content pages listed below. Update the list if
+- [ ] Finish the review of all 36 content pages listed below. Update the list if
       pages are added, removed or intentionally excluded from indexing.
 - [ ] Confirm `site` in `astro.config.mjs`, canonical URLs, structured data and
       `public/robots.txt` all use `https://stork-nav.app`.
@@ -33,7 +33,7 @@ HTTP responses when deciding whether pages can be crawled and indexed.
       content or certificate errors.
 - [ ] HTTP redirects permanently to the intended HTTPS URL. If `www` is supported,
       its certificate and redirect to the non-www canonical host also work.
-- [ ] All 15 canonical content URLs return `200` with the intended new content,
+- [ ] All 36 canonical content URLs return `200` with the intended new content,
       including when opened directly or refreshed on a nested documentation URL.
 - [ ] Trailing slash variants such as `/app` resolve consistently to `/app/`.
       Avoid duplicate indexable `/index.html` URLs and redirect loops or chains.
@@ -79,7 +79,7 @@ Use consistent canonical URLs across page metadata, internal links and sitemaps.
       canonical destinations and do not need avoidable redirects.
 - [ ] `https://stork-nav.app/sitemap-index.xml` returns `200` and valid XML,
       referencing `https://stork-nav.app/sitemap-0.xml`.
-- [ ] `https://stork-nav.app/sitemap-0.xml` returns `200` and contains the 15
+- [ ] `https://stork-nav.app/sitemap-0.xml` returns `200` and contains the 36
       intended canonical content URLs exactly once. It excludes `/404/`, the
       `/roadmap/` redirect, preview URLs and any intentionally non-indexable page.
 - [ ] Every sitemap URL returns `200` and agrees with the page canonical.
@@ -138,7 +138,7 @@ a particular Google rich result are separate checks.
       or operating interactive controls. A good automated agent score alone
       does not demonstrate indexing or citation by AI services.
 
-## Review all 15 content pages
+## Review all 36 content pages
 
 For each page, review factual accuracy and availability claims; spelling and
 readability; all links and images; mobile and desktop layouts in both themes;
@@ -152,7 +152,7 @@ the public HTML. Check the box only after the page passes that complete review.
 - [ ] `/docs/` — guide descriptions and complete navigation.
 - [ ] `/docs/getting-started/` — usable setup instructions and distribution status.
 - [ ] `/docs/navigation/` — navigation behavior, offline scope and data freshness.
-- [ ] `/docs/app-features/` — source evidence, requirements and review date.
+- [ ] `/docs/features/` — capability guides, requirements and review date.
 - [ ] `/docs/data-sources/` — providers, attribution, scope and review date.
 - [ ] `/docs/traffic/` — inputs, coverage and collision-awareness limitations.
 - [ ] `/docs/hardware-architecture/` — proposed architecture and unpublished files.
@@ -161,6 +161,28 @@ the public HTML. Check the box only after the page passes that complete review.
 - [ ] `/docs/safety/` — clear limitations and pilot responsibilities.
 - [ ] `/docs/contributing/` — working contribution paths and community status.
 - [ ] `/docs/roadmap/` — implemented, in-development and planned items separated.
+
+- [ ] `/docs/airports-airspaces/` — Inspect airports and airspace activity.
+- [ ] `/docs/aviation-map/` — Aviation map.
+- [ ] `/docs/clock-daylight/` — Use the clock and daylight information.
+- [ ] `/docs/display-layout/` — Customize appearance, units and widget layout.
+- [ ] `/docs/engine-instruments/` — Monitor engine readings and limits.
+- [ ] `/docs/firmware-updates/` — Update firmware on a compatible instrument.
+- [ ] `/docs/flight-instruments/` — Read flight instruments and set QNH.
+- [ ] `/docs/flight-recording/` — Record, review and export flights.
+- [ ] `/docs/gateway-connection/` — Connect a DroneCAN gateway.
+- [ ] `/docs/glossary/` — Terms used in these guides.
+- [ ] `/docs/instrument-limits/` — Set instrument limits.
+- [ ] `/docs/instrument-management/` — Inspect and configure DroneCAN instruments.
+- [ ] `/docs/map-search/` — Search airports and places.
+- [ ] `/docs/offline-maps/` — Download and manage offline maps.
+- [ ] `/docs/profiles/` — Manage pilot and aircraft profiles.
+- [ ] `/docs/route-planning/` — Build and follow a route.
+- [ ] `/docs/route-weather/` — Plan with route forecasts.
+- [ ] `/docs/saved-places/` — Save and manage favourite places.
+- [ ] `/docs/system-status/` — Read system status and alert history.
+- [ ] `/docs/vhf-radio/` — Control a compatible VHF radio.
+- [ ] `/docs/weather-radar/` — View precipitation radar history.
 
 - [ ] Confirm Android feature claims against `jobes/stork`, and hardware release,
       certification and design-file claims against published project evidence.
@@ -234,7 +256,7 @@ Lighthouse SEO 100 as proof that pages have been indexed.
       canonical. Request indexing of key pages where appropriate.
 - [ ] Monitor indexing exclusions, soft 404s, duplicate/canonical conflicts,
       crawl failures, security issues and manual actions. Investigate important
-      missing pages; indexing all 15 immediately is not a launch requirement.
+      missing pages; indexing all 36 immediately is not a launch requirement.
 - [ ] Review uptime, certificate renewal, error logs and crawler access after
       launch. Check broken links and indexing reports again over the following
       days and weeks; watch search impressions, clicks and real-user performance.

@@ -1,278 +1,1444 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STORK documentation screenshots</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:1150px;margin:auto;padding:24px;color:#1c2b34;background:#f4f7f9}h1,h2,h3{line-height:1.2}section{background:white;border:1px solid #cbd6dc;border-radius:12px;padding:24px;margin:24px 0}.status{font-weight:700;text-transform:uppercase;font-size:13px}.partial{color:#805300}.blocked{color:#a52525}.complete{color:#12647b}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:0 auto 24px}figure{margin:0}img{display:block;width:100%;height:auto;border:1px solid #cbd6dc;border-radius:8px}figcaption{text-align:center;padding:6px}code{overflow-wrap:anywhere}a{color:#12647b}nav{display:flex;gap:12px;flex-wrap:wrap}small{color:#526976} @media(max-width:450px){body{padding:12px}section{padding:12px}.pair{gap:8px}}</style><body>
-<h1>Documentation screenshot review</h1><p>30 November 2026 · 64 screenshots · 26 placeholders reviewed.</p>
-<p>Actual STORK Linux recording build; original captures are 540 x 864 at scale 1. WebP assets are lossless copies of the original pixels. The system-status warning SVGs are viewport excerpts of those captures; no controls, labels or readings were redrawn.</p>
-<p>Isolated profiles, synthetic stationary GPS/engine/radio telemetry, localhost-only GDL90 DEMO01 target and seeded synthetic flight record. Recorded map/forecast/radar data are examples, not current operational information. Live OGN position sharing remains off.</p>
-<p>The six user-positioned map widgets retain their approved coordinates. Additional engine/radio widgets occupy the previously unused lower area.</p>
-<p>The documentation now includes 23 illustrated examples. Four use the available captures with narrower captions; three uncaptured screenshot requests were removed. Status labels below describe coverage of the original capture briefs.</p>
-<nav><a href="manifest.json">Machine-readable inventory</a>
-<a href="#getting-started-1">getting-started 1</a>
-<a href="#aviation-map-1">aviation-map 1</a>
-<a href="#route-planning-1">route-planning 1</a>
-<a href="#route-planning-2">route-planning 2</a>
-<a href="#route-weather-1">route-weather 1</a>
-<a href="#saved-places-1">saved-places 1</a>
-<a href="#map-search-1">map-search 1</a>
-<a href="#offline-maps-1">offline-maps 1</a>
-<a href="#offline-maps-2">offline-maps 2</a>
-<a href="#airports-airspaces-1">airports-airspaces 1</a>
-<a href="#flight-instruments-1">flight-instruments 1</a>
-<a href="#clock-daylight-1">clock-daylight 1</a>
-<a href="#display-layout-1">display-layout 1</a>
-<a href="#instrument-limits-1">instrument-limits 1</a>
-<a href="#profiles-1">profiles 1</a>
-<a href="#gateway-connection-1">gateway-connection 1</a>
-<a href="#instrument-management-1">instrument-management 1</a>
-<a href="#instrument-management-2">instrument-management 2</a>
-<a href="#firmware-updates-1">firmware-updates 1</a>
-<a href="#engine-instruments-1">engine-instruments 1</a>
-<a href="#system-status-1">system-status 1</a>
-<a href="#vhf-radio-1">vhf-radio 1</a>
-<a href="#vhf-radio-2">vhf-radio 2</a>
-<a href="#flight-recording-1">flight-recording 1</a>
-<a href="#weather-radar-1">weather-radar 1</a>
-<a href="#traffic-1">traffic 1</a>
-</nav>
-<section id="getting-started-1"><span class="status complete">complete</span><h2>getting-started · screenshot 1</h2>
-<p>Two inactive practice waypoints; handles, action buttons and Start are visible.</p>
-<details><summary>Original placeholder</summary><p>STORK Route page showing two clearly named practice waypoints, their drag handles, the Waypoint actions menu and the Start control; use synthetic profile names and no personal location data.</p><code>src/content/docs/getting-started.md:39</code></details>
-<h3>getting-started-route</h3><div class="pair">
-<figure><a href="../../public/assets/docs/getting-started-route-light.webp"><img src="../../public/assets/docs/getting-started-route-light.webp" width="540" height="864" loading="lazy" alt="STORK getting started route, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/getting-started-route-dark.webp"><img src="../../public/assets/docs/getting-started-route-dark.webp" width="540" height="864" loading="lazy" alt="STORK getting started route, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="aviation-map-1"><span class="status complete">complete</span><h2>aviation-map · screenshot 1</h2>
-<p>Public LZPE practice area; simulated position. Non-operational example.</p>
-<details><summary>Original placeholder</summary><p>Current STORK aviation map showing the search and menu buttons, GPS/follow control, an airport symbol and label, and overlapping airspace boundaries; use a public practice area with no personal track or aircraft identity, and label the example as non-operational.</p><code>src/content/docs/aviation-map.md:39</code></details>
-<h3>aviation-map</h3><div class="pair">
-<figure><a href="../../public/assets/docs/aviation-map-light.webp"><img src="../../public/assets/docs/aviation-map-light.webp" width="540" height="864" loading="lazy" alt="STORK aviation map, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/aviation-map-dark.webp"><img src="../../public/assets/docs/aviation-map-dark.webp" width="540" height="864" loading="lazy" alt="STORK aviation map, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="route-planning-1"><span class="status complete">complete</span><h2>route-planning · screenshot 1</h2>
-<p>Point details and Remove point menu.</p>
-<details><summary>Original placeholder</summary><p>Route page with two practice waypoints, reorder handles and an open Waypoint actions menu; show Point details and Remove point.</p><code>src/content/docs/route-planning.md:23</code></details>
-<h3>route-waypoint-actions</h3><div class="pair">
-<figure><a href="../../public/assets/docs/route-waypoint-actions-light.webp"><img src="../../public/assets/docs/route-waypoint-actions-light.webp" width="540" height="864" loading="lazy" alt="STORK route waypoint actions, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/route-waypoint-actions-dark.webp"><img src="../../public/assets/docs/route-waypoint-actions-dark.webp" width="540" height="864" loading="lazy" alt="STORK route waypoint actions, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="route-planning-2"><span class="status complete">complete</span><h2>route-planning · screenshot 2</h2>
-<p>Separate captures preserve legible local/UTC departure and ft AMSL controls.</p>
-<details><summary>Original placeholder</summary><p>Planned departure dialog and a waypoint altitude selector, showing the local-time input, UTC arrival preview and ft AMSL altitude reference.</p><code>src/content/docs/route-planning.md:43</code></details>
-<h3>route-planned-departure</h3><div class="pair">
-<figure><a href="../../public/assets/docs/route-planned-departure-light.webp"><img src="../../public/assets/docs/route-planned-departure-light.webp" width="540" height="864" loading="lazy" alt="STORK route planned departure, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/route-planned-departure-dark.webp"><img src="../../public/assets/docs/route-planned-departure-dark.webp" width="540" height="864" loading="lazy" alt="STORK route planned departure, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>route-waypoint-altitude</h3><div class="pair">
-<figure><a href="../../public/assets/docs/route-waypoint-altitude-light.webp"><img src="../../public/assets/docs/route-waypoint-altitude-light.webp" width="540" height="864" loading="lazy" alt="STORK route waypoint altitude, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/route-waypoint-altitude-dark.webp"><img src="../../public/assets/docs/route-waypoint-altitude-dark.webp" width="540" height="864" loading="lazy" alt="STORK route waypoint altitude, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="route-weather-1"><span class="status complete">complete</span><h2>route-weather · screenshot 1</h2>
-<p>Separate captures show passage time, altitude, wind, gust interval and forecast download time. Recorded example forecast.</p>
-<details><summary>Original placeholder</summary><p>Forecast point details showing synthetic waypoint name, UTC passage time, planned altitude, wind, surface gust interval and download time.</p><code>src/content/docs/route-weather.md:28</code></details>
-<h3>route-forecast-details</h3><div class="pair">
-<figure><a href="../../public/assets/docs/route-forecast-details-light.webp"><img src="../../public/assets/docs/route-forecast-details-light.webp" width="540" height="864" loading="lazy" alt="STORK route forecast details, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/route-forecast-details-dark.webp"><img src="../../public/assets/docs/route-forecast-details-dark.webp" width="540" height="864" loading="lazy" alt="STORK route forecast details, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>route-forecast-download</h3><div class="pair">
-<figure><a href="../../public/assets/docs/route-forecast-download-light.webp"><img src="../../public/assets/docs/route-forecast-download-light.webp" width="540" height="864" loading="lazy" alt="STORK route forecast download, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/route-forecast-download-dark.webp"><img src="../../public/assets/docs/route-forecast-download-dark.webp" width="540" height="864" loading="lazy" alt="STORK route forecast download, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="saved-places-1"><span class="status complete">complete</span><h2>saved-places · screenshot 1</h2>
-<p>Synthetic LZPE practice point; category chooser, name, description and Save.</p>
-<details><summary>Original placeholder</summary><p>Add to favourites dialog showing the category icon chooser, Name, Description and Save button for a synthetic practice point.</p><code>src/content/docs/saved-places.md:18</code></details>
-<h3>saved-place-dialog</h3><div class="pair">
-<figure><a href="../../public/assets/docs/saved-place-dialog-light.webp"><img src="../../public/assets/docs/saved-place-dialog-light.webp" width="540" height="864" loading="lazy" alt="STORK saved place dialog, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/saved-place-dialog-dark.webp"><img src="../../public/assets/docs/saved-place-dialog-dark.webp" width="540" height="864" loading="lazy" alt="STORK saved place dialog, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="map-search-1"><span class="status complete">complete</span><h2>map-search · screenshot 1</h2>
-<p>Public airport, synthetic favourite, municipality results and result actions.</p>
-<details><summary>Original placeholder</summary><p>Search results grouped into airports, favourites and municipalities, followed by the selected result actions Show on map and Add point to navigation; use a public airport and synthetic favourite name.</p><code>src/content/docs/map-search.md:19</code></details>
-<h3>map-search-results</h3><div class="pair">
-<figure><a href="../../public/assets/docs/map-search-results-light.webp"><img src="../../public/assets/docs/map-search-results-light.webp" width="540" height="864" loading="lazy" alt="STORK map search results, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/map-search-results-dark.webp"><img src="../../public/assets/docs/map-search-results-dark.webp" width="540" height="864" loading="lazy" alt="STORK map search results, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>map-search-actions</h3><div class="pair">
-<figure><a href="../../public/assets/docs/map-search-actions-light.webp"><img src="../../public/assets/docs/map-search-actions-light.webp" width="540" height="864" loading="lazy" alt="STORK map search actions, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/map-search-actions-dark.webp"><img src="../../public/assets/docs/map-search-actions-dark.webp" width="540" height="864" loading="lazy" alt="STORK map search actions, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="offline-maps-1"><span class="status complete">complete</span><h2>offline-maps · screenshot 1</h2>
-<p>Selected public practice area, corner handles and Download Maps.</p>
-<details><summary>Original placeholder</summary><p>Offline maps page with a selected rectangular area, corner resize handles and Download maps control; show a public practice area.</p><code>src/content/docs/offline-maps.md:25</code></details>
-<h3>offline-area-selection</h3><div class="pair">
-<figure><a href="../../public/assets/docs/offline-area-selection-light.webp"><img src="../../public/assets/docs/offline-area-selection-light.webp" width="540" height="864" loading="lazy" alt="STORK offline area selection, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/offline-area-selection-dark.webp"><img src="../../public/assets/docs/offline-area-selection-dark.webp" width="540" height="864" loading="lazy" alt="STORK offline area selection, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="offline-maps-2"><span class="status blocked">blocked</span><h2>offline-maps · screenshot 2</h2>
-<p>The screenshot request was removed from the documentation; the written procedure remains.</p>
-<p>Test download remained at 0/66 tiles. No genuine Ready to use offline state was reached in this Linux session.</p>
-<details><summary>Original placeholder</summary><p>Offline maps download summary after tile and metadata completion, showing Ready to use offline, the date and download size.</p><code>src/content/docs/offline-maps.md:38</code></details>
-</section>
-<section id="airports-airspaces-1"><span class="status partial">partial</span><h2>airports-airspaces · screenshot 1</h2>
-<p>Used in the documentation with captions limited to what the captures show.</p>
-<p>Names, classes and vertical limits are visible. The selected catalogue airspaces do not expose the requested activity, source and validity interval together.</p>
-<details><summary>Original placeholder</summary><p>Airspace details showing name, class, lower and upper limits with references, activity state, source and validity interval; label the example as non-operational.</p><code>src/content/docs/airports-airspaces.md:19</code></details>
-<h3>airspace-details</h3><div class="pair">
-<figure><a href="../../public/assets/docs/airspace-details-light.webp"><img src="../../public/assets/docs/airspace-details-light.webp" width="540" height="864" loading="lazy" alt="STORK airspace details, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/airspace-details-dark.webp"><img src="../../public/assets/docs/airspace-details-dark.webp" width="540" height="864" loading="lazy" alt="STORK airspace details, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="flight-instruments-1"><span class="status partial">partial</span><h2>flight-instruments · screenshot 1</h2>
-<p>Used in the documentation with captions limited to what the captures show.</p>
-<p>GPS (DroneCAN) source and terrain are captured. The demo has no barometric pressure source, so this dialog offers no automatic/manual QNH controls.</p>
-<details><summary>Original placeholder</summary><p>Altitude details dialog showing active source, terrain elevation, Automatic QNH Calculation switch and manual QNH field in hPa; use synthetic readings.</p><code>src/content/docs/flight-instruments.md:27</code></details>
-<h3>altitude-details</h3><div class="pair">
-<figure><a href="../../public/assets/docs/altitude-details-light.webp"><img src="../../public/assets/docs/altitude-details-light.webp" width="540" height="864" loading="lazy" alt="STORK altitude details, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/altitude-details-dark.webp"><img src="../../public/assets/docs/altitude-details-dark.webp" width="540" height="864" loading="lazy" alt="STORK altitude details, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="clock-daylight-1"><span class="status complete">complete</span><h2>clock-daylight · screenshot 1</h2>
-<p>UTC, local time/offset and all four solar/twilight events at the public stationary practice position.</p>
-<details><summary>Original placeholder</summary><p>Time and sun dialog with UTC, local time and offset, sunrise, sunset, civil dawn and civil dusk clearly labelled; use a public practice location.</p><code>src/content/docs/clock-daylight.md:24</code></details>
-<h3>clock-daylight</h3><div class="pair">
-<figure><a href="../../public/assets/docs/clock-daylight-light.webp"><img src="../../public/assets/docs/clock-daylight-light.webp" width="540" height="864" loading="lazy" alt="STORK clock daylight, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/clock-daylight-dark.webp"><img src="../../public/assets/docs/clock-daylight-dark.webp" width="540" height="864" loading="lazy" alt="STORK clock daylight, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="display-layout-1"><span class="status complete">complete</span><h2>display-layout · screenshot 1</h2>
-<p>Move widgets mode and Done; the six user-positioned widgets were not moved.</p>
-<details><summary>Original placeholder</summary><p>Map in Move widgets mode with visible drag outlines and Done button; use a synthetic pilot profile and no personal track.</p><code>src/content/docs/display-layout.md:31</code></details>
-<h3>move-widgets</h3><div class="pair">
-<figure><a href="../../public/assets/docs/move-widgets-light.webp"><img src="../../public/assets/docs/move-widgets-light.webp" width="540" height="864" loading="lazy" alt="STORK move widgets, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/move-widgets-dark.webp"><img src="../../public/assets/docs/move-widgets-dark.webp" width="540" height="864" loading="lazy" alt="STORK move widgets, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="instrument-limits-1"><span class="status complete">complete</span><h2>instrument-limits · screenshot 1</h2>
-<p>Three original captures show aircraft context, oil-temperature slider, exact editor and invalid sample value 999. The invalid edit was cancelled.</p>
-<details><summary>Original placeholder</summary><p>Units and limits page at an engine threshold slider, with the matching Precise settings dialog beside it; show the selected aircraft context, units, labelled low-to-high fields, Save and Cancel, and an example validation error using synthetic values.</p><code>src/content/docs/instrument-limits.md:34</code></details>
-<h3>instrument-limits-page</h3><div class="pair">
-<figure><a href="../../public/assets/docs/instrument-limits-page-light.webp"><img src="../../public/assets/docs/instrument-limits-page-light.webp" width="540" height="864" loading="lazy" alt="STORK instrument limits page, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/instrument-limits-page-dark.webp"><img src="../../public/assets/docs/instrument-limits-page-dark.webp" width="540" height="864" loading="lazy" alt="STORK instrument limits page, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>instrument-limits-precise</h3><div class="pair">
-<figure><a href="../../public/assets/docs/instrument-limits-precise-light.webp"><img src="../../public/assets/docs/instrument-limits-precise-light.webp" width="540" height="864" loading="lazy" alt="STORK instrument limits precise, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/instrument-limits-precise-dark.webp"><img src="../../public/assets/docs/instrument-limits-precise-dark.webp" width="540" height="864" loading="lazy" alt="STORK instrument limits precise, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>instrument-limits-validation</h3><div class="pair">
-<figure><a href="../../public/assets/docs/instrument-limits-validation-light.webp"><img src="../../public/assets/docs/instrument-limits-validation-light.webp" width="540" height="864" loading="lazy" alt="STORK instrument limits validation, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/instrument-limits-validation-dark.webp"><img src="../../public/assets/docs/instrument-limits-validation-dark.webp" width="540" height="864" loading="lazy" alt="STORK instrument limits validation, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="profiles-1"><span class="status complete">complete</span><h2>profiles · screenshot 1</h2>
-<p>Fictional aircraft; empty OGN ID and Send Live Position off.</p>
-<details><summary>Original placeholder</summary><p>Aircraft editor at OGN Configuration, showing the OGN Device ID field, its adjacent Save button and the Send Live Position switch; use an empty or masked ID and no real aircraft identity.</p><code>src/content/docs/profiles.md:36</code></details>
-<h3>profiles-ogn-configuration</h3><div class="pair">
-<figure><a href="../../public/assets/docs/profiles-ogn-configuration-light.webp"><img src="../../public/assets/docs/profiles-ogn-configuration-light.webp" width="540" height="864" loading="lazy" alt="STORK profiles ogn configuration, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/profiles-ogn-configuration-dark.webp"><img src="../../public/assets/docs/profiles-ogn-configuration-dark.webp" width="540" height="864" loading="lazy" alt="STORK profiles ogn configuration, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="gateway-connection-1"><span class="status complete">complete</span><h2>gateway-connection · screenshot 1</h2>
-<p>Mock hostname and zero synthetic unique ID; no personal network address is displayed.</p>
-<details><summary>Original placeholder</summary><p>Instruments and connection page showing Auto-select device, Selected device, Search again and Gateway connected; mask network addresses and unique IDs.</p><code>src/content/docs/gateway-connection.md:24</code></details>
-<h3>gateway-connection</h3><div class="pair">
-<figure><a href="../../public/assets/docs/gateway-connection-light.webp"><img src="../../public/assets/docs/gateway-connection-light.webp" width="540" height="864" loading="lazy" alt="STORK gateway connection, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/gateway-connection-dark.webp"><img src="../../public/assets/docs/gateway-connection-dark.webp" width="540" height="864" loading="lazy" alt="STORK gateway connection, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="instrument-management-1"><span class="status partial">partial</span><h2>instrument-management · screenshot 1</h2>
-<p>Used in the documentation with captions limited to what the captures show.</p>
-<p>Synthetic node, versions and Configuration control are visible. Health and last-contact columns are to the right in the horizontally scrollable table; the guide explains how to reach them.</p>
-<details><summary>Original placeholder</summary><p>Instruments and connection page with synthetic DroneCAN node rows and the selected node details, showing health, last contact and Configuration.</p><code>src/content/docs/instrument-management.md:23</code></details>
-<h3>gateway-connection</h3><div class="pair">
-<figure><a href="../../public/assets/docs/gateway-connection-light.webp"><img src="../../public/assets/docs/gateway-connection-light.webp" width="540" height="864" loading="lazy" alt="STORK gateway connection, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/gateway-connection-dark.webp"><img src="../../public/assets/docs/gateway-connection-dark.webp" width="540" height="864" loading="lazy" alt="STORK gateway connection, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>instrument-node-details</h3><div class="pair">
-<figure><a href="../../public/assets/docs/instrument-node-details-light.webp"><img src="../../public/assets/docs/instrument-node-details-light.webp" width="540" height="864" loading="lazy" alt="STORK instrument node details, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/instrument-node-details-dark.webp"><img src="../../public/assets/docs/instrument-node-details-dark.webp" width="540" height="864" loading="lazy" alt="STORK instrument node details, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="instrument-management-2"><span class="status blocked">blocked</span><h2>instrument-management · screenshot 2</h2>
-<p>The screenshot request was removed from the documentation; the written procedure remains.</p>
-<p>The mock implements node info and radio services, but no parameter GetSet service. No populated configuration editor could be captured.</p>
-<details><summary>Original placeholder</summary><p>DroneCAN Configuration dialog with a sample typed parameter, reported bounds, current value and Store all control; do not expose real equipment identifiers.</p><code>src/content/docs/instrument-management.md:47</code></details>
-</section>
-<section id="firmware-updates-1"><span class="status blocked">blocked</span><h2>firmware-updates · screenshot 1</h2>
-<p>The screenshot request was removed from the documentation; the written procedure remains.</p>
-<p>No compatible firmware-transfer service/test image is available in the mock. No firmware transfer was attempted.</p>
-<details><summary>Original placeholder</summary><p>Firmware update dialog during a test transfer, showing the selected image, progress, status and Cancel control; mask device identifiers.</p><code>src/content/docs/firmware-updates.md:17</code></details>
-</section>
-<section id="engine-instruments-1"><span class="status complete">complete</span><h2>engine-instruments · screenshot 1</h2>
-<p>Synthetic RPM, oil, CHT, EGT and fuel; oil warning at 90 C against an illustrative 80 C threshold, followed by real no-data rendering after stopping only the mock.</p>
-<details><summary>Original placeholder</summary><p>Map engine widgets with synthetic RPM, oil, CHT, EGT and fuel values, including a labelled example of a limit warning and a separate No data state.</p><code>src/content/docs/engine-instruments.md:27</code></details>
-<h3>engine-instruments-warning</h3><div class="pair">
-<figure><a href="../../public/assets/docs/engine-instruments-warning-light.webp"><img src="../../public/assets/docs/engine-instruments-warning-light.webp" width="540" height="864" loading="lazy" alt="STORK engine instruments warning, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/engine-instruments-warning-dark.webp"><img src="../../public/assets/docs/engine-instruments-warning-dark.webp" width="540" height="864" loading="lazy" alt="STORK engine instruments warning, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>engine-instruments-no-data</h3><div class="pair">
-<figure><a href="../../public/assets/docs/engine-instruments-no-data-light.webp"><img src="../../public/assets/docs/engine-instruments-no-data-light.webp" width="540" height="864" loading="lazy" alt="STORK engine instruments no data, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/engine-instruments-no-data-dark.webp"><img src="../../public/assets/docs/engine-instruments-no-data-dark.webp" width="540" height="864" loading="lazy" alt="STORK engine instruments no data, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="system-status-1"><span class="status complete">complete</span><h2>system-status · screenshot 1</h2>
-<p>Separate limit-warning and missing-data captures show explanations, Active since and Alert history. Additional live service errors may differ between themes.</p>
-<details><summary>Original placeholder</summary><p>System status dialog with synthetic examples of a missing reading and a limit warning, showing their explanation, Active since time and Alert history control.</p><code>src/content/docs/system-status.md:20</code></details>
-<h3>system-status-warning</h3><div class="pair">
-<figure><a href="../../public/assets/docs/system-status-warning-light.svg"><img src="../../public/assets/docs/system-status-warning-light.svg" width="450" height="414" loading="lazy" alt="STORK system status warning, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/system-status-warning-dark.svg"><img src="../../public/assets/docs/system-status-warning-dark.svg" width="450" height="257" loading="lazy" alt="STORK system status warning, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>system-status-missing</h3><div class="pair">
-<figure><a href="../../public/assets/docs/system-status-missing-light.webp"><img src="../../public/assets/docs/system-status-missing-light.webp" width="540" height="864" loading="lazy" alt="STORK system status missing, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/system-status-missing-dark.webp"><img src="../../public/assets/docs/system-status-missing-dark.webp" width="540" height="864" loading="lazy" alt="STORK system status missing, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="vhf-radio-1"><span class="status complete">complete</span><h2>vhf-radio · screenshot 1</h2>
-<p>Synthetic COM1 telemetry with active/standby channels, swap, nearby channels, favourites and Set as Standby menu.</p>
-<details><summary>Original placeholder</summary><p>VHF quick-control dialog with active and standby channels, swap control, nearby frequencies, favourites and a Set as Standby menu; use sample channel names.</p><code>src/content/docs/vhf-radio.md:27</code></details>
-<h3>vhf-radio-quick</h3><div class="pair">
-<figure><a href="../../public/assets/docs/vhf-radio-quick-light.webp"><img src="../../public/assets/docs/vhf-radio-quick-light.webp" width="540" height="864" loading="lazy" alt="STORK vhf radio quick, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/vhf-radio-quick-dark.webp"><img src="../../public/assets/docs/vhf-radio-quick-dark.webp" width="540" height="864" loading="lazy" alt="STORK vhf radio quick, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>vhf-radio-standby-menu</h3><div class="pair">
-<figure><a href="../../public/assets/docs/vhf-radio-standby-menu-light.webp"><img src="../../public/assets/docs/vhf-radio-standby-menu-light.webp" width="540" height="864" loading="lazy" alt="STORK vhf radio standby menu, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/vhf-radio-standby-menu-dark.webp"><img src="../../public/assets/docs/vhf-radio-standby-menu-dark.webp" width="540" height="864" loading="lazy" alt="STORK vhf radio standby menu, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="vhf-radio-2"><span class="status complete">complete</span><h2>vhf-radio · screenshot 2</h2>
-<p>Expanded audio settings, frequency Apply controls and Dual Watch. No real radio was operated.</p>
-<details><summary>Original placeholder</summary><p>VHF Advanced view with frequency apply checkmarks, Dual Watch and expanded audio controls; use a compatible test radio or synthetic telemetry.</p><code>src/content/docs/vhf-radio.md:58</code></details>
-<h3>vhf-radio-advanced</h3><div class="pair">
-<figure><a href="../../public/assets/docs/vhf-radio-advanced-light.webp"><img src="../../public/assets/docs/vhf-radio-advanced-light.webp" width="540" height="864" loading="lazy" alt="STORK vhf radio advanced, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/vhf-radio-advanced-dark.webp"><img src="../../public/assets/docs/vhf-radio-advanced-dark.webp" width="540" height="864" loading="lazy" alt="STORK vhf radio advanced, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="flight-recording-1"><span class="status complete">complete</span><h2>flight-recording · screenshot 1</h2>
-<p>Actual app rendering of a seeded synthetic flight/track, with synthetic pilot/aircraft names and all three requested actions. It is explicitly labelled on screen as a documentation fixture.</p>
-<details><summary>Original placeholder</summary><p>Expanded practice flight record showing the Alert history, Edit Flight and Share GPX buttons; use synthetic pilot and aircraft names and a non-personal practice track.</p><code>src/content/docs/flight-recording.md:38</code></details>
-<h3>flight-recording</h3><div class="pair">
-<figure><a href="../../public/assets/docs/flight-recording-light.webp"><img src="../../public/assets/docs/flight-recording-light.webp" width="540" height="864" loading="lazy" alt="STORK flight recording, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/flight-recording-dark.webp"><img src="../../public/assets/docs/flight-recording-dark.webp" width="540" height="864" loading="lazy" alt="STORK flight recording, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="weather-radar-1"><span class="status complete">complete</span><h2>weather-radar · screenshot 1</h2>
-<p>Actual playback with the UTC frame timestamp, over a public practice area; recorded example, not current weather.</p>
-<details><summary>Original placeholder</summary><p>Map during precipitation-history playback with the UTC frame timestamp visible and a public practice area; do not show a personal flight track.</p><code>src/content/docs/weather-radar.md:19</code></details>
-<h3>weather-radar-playback</h3><div class="pair">
-<figure><a href="../../public/assets/docs/weather-radar-playback-light.webp"><img src="../../public/assets/docs/weather-radar-playback-light.webp" width="540" height="864" loading="lazy" alt="STORK weather radar playback, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/weather-radar-playback-dark.webp"><img src="../../public/assets/docs/weather-radar-playback-dark.webp" width="540" height="864" loading="lazy" alt="STORK weather radar playback, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-<section id="traffic-1"><span class="status partial">partial</span><h2>traffic · screenshot 1</h2>
-<p>Used in the documentation with captions limited to what the captures show.</p>
-<p>Localhost-only synthetic DEMO01 target, matching relative-altitude map symbol, GDL90 source/report age and computed visual advisory. A separate projected-position marker is not clearly distinguishable at the captured scale.</p>
-<details><summary>Original placeholder</summary><p>Traffic target details and the matching map symbol, showing synthetic identification, relative altitude, source and report age; illustrate a projected position and visual advisory without real aircraft identities.</p><code>src/content/docs/traffic.md:62</code></details>
-<h3>traffic-advisory-map</h3><div class="pair">
-<figure><a href="../../public/assets/docs/traffic-advisory-map-light.webp"><img src="../../public/assets/docs/traffic-advisory-map-light.webp" width="540" height="864" loading="lazy" alt="STORK traffic advisory map, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/traffic-advisory-map-dark.webp"><img src="../../public/assets/docs/traffic-advisory-map-dark.webp" width="540" height="864" loading="lazy" alt="STORK traffic advisory map, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-<h3>traffic-details</h3><div class="pair">
-<figure><a href="../../public/assets/docs/traffic-details-light.webp"><img src="../../public/assets/docs/traffic-details-light.webp" width="540" height="864" loading="lazy" alt="STORK traffic details, light theme"></a><figcaption>Light</figcaption></figure>
-<figure><a href="../../public/assets/docs/traffic-details-dark.webp"><img src="../../public/assets/docs/traffic-details-dark.webp" width="540" height="864" loading="lazy" alt="STORK traffic details, dark theme"></a><figcaption>Dark</figcaption></figure>
-</div>
-</section>
-</body></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>STORK documentation screenshots</title
+  ><style>
+    body {
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      max-width: 1150px;
+      margin: auto;
+      padding: 24px;
+      color: #1c2b34;
+      background: #f4f7f9;
+    }
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+    }
+    section {
+      background: white;
+      border: 1px solid #cbd6dc;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    .status {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .partial {
+      color: #805300;
+    }
+    .blocked {
+      color: #a52525;
+    }
+    .complete {
+      color: #12647b;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 760px;
+      margin: 0 auto 24px;
+    }
+    figure {
+      margin: 0;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #cbd6dc;
+      border-radius: 8px;
+    }
+    figcaption {
+      text-align: center;
+      padding: 6px;
+    }
+    code {
+      overflow-wrap: anywhere;
+    }
+    a {
+      color: #12647b;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    small {
+      color: #526976;
+    }
+    @media (max-width: 450px) {
+      body {
+        padding: 12px;
+      }
+      section {
+        padding: 12px;
+      }
+      .pair {
+        gap: 8px;
+      }
+    }
+  </style>
+  <body>
+    <h1>Documentation screenshot review</h1>
+    <p>30 November 2026 · 64 screenshots · 26 placeholders reviewed.</p>
+    <p>
+      Actual STORK Linux recording build; original captures are 540 x 864 at
+      scale 1. WebP assets are lossless copies of the original pixels. The
+      system-status warning SVGs are viewport excerpts of those captures; no
+      controls, labels or readings were redrawn.
+    </p>
+    <p>
+      Isolated profiles, synthetic stationary GPS/engine/radio telemetry,
+      localhost-only GDL90 DEMO01 target and seeded synthetic flight record.
+      Recorded map/forecast/radar data are examples, not current operational
+      information. Live OGN position sharing remains off.
+    </p>
+    <p>
+      The six user-positioned map widgets retain their approved coordinates.
+      Additional engine/radio widgets occupy the previously unused lower area.
+    </p>
+    <p>
+      The documentation now includes 23 illustrated examples. Four use the
+      available captures with narrower captions; three uncaptured screenshot
+      requests were removed. Status labels below describe coverage of the
+      original capture briefs.
+    </p>
+    <nav>
+      <a href="manifest.json">Machine-readable inventory</a>
+      <a href="#getting-started-1">getting-started 1</a>
+      <a href="#aviation-map-1">aviation-map 1</a>
+      <a href="#route-planning-1">route-planning 1</a>
+      <a href="#route-planning-2">route-planning 2</a>
+      <a href="#route-weather-1">route-weather 1</a>
+      <a href="#saved-places-1">saved-places 1</a>
+      <a href="#map-search-1">map-search 1</a>
+      <a href="#offline-maps-1">offline-maps 1</a>
+      <a href="#offline-maps-2">offline-maps 2</a>
+      <a href="#airports-airspaces-1">airports-airspaces 1</a>
+      <a href="#flight-instruments-1">flight-instruments 1</a>
+      <a href="#clock-daylight-1">clock-daylight 1</a>
+      <a href="#display-layout-1">display-layout 1</a>
+      <a href="#instrument-limits-1">instrument-limits 1</a>
+      <a href="#profiles-1">profiles 1</a>
+      <a href="#gateway-connection-1">gateway-connection 1</a>
+      <a href="#instrument-management-1">instrument-management 1</a>
+      <a href="#instrument-management-2">instrument-management 2</a>
+      <a href="#firmware-updates-1">firmware-updates 1</a>
+      <a href="#engine-instruments-1">engine-instruments 1</a>
+      <a href="#system-status-1">system-status 1</a>
+      <a href="#vhf-radio-1">vhf-radio 1</a>
+      <a href="#vhf-radio-2">vhf-radio 2</a>
+      <a href="#flight-recording-1">flight-recording 1</a>
+      <a href="#weather-radar-1">weather-radar 1</a>
+      <a href="#traffic-1">traffic 1</a>
+    </nav>
+    <section id="getting-started-1">
+      <span class="status complete">complete</span>
+      <h2>getting-started · screenshot 1</h2>
+      <p>
+        Two inactive practice waypoints; handles, action buttons and Start are
+        visible.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          STORK Route page showing two clearly named practice waypoints, their
+          drag handles, the Waypoint actions menu and the Start control; use
+          synthetic profile names and no personal location data.
+        </p>
+        <code>src/content/docs/getting-started.md:39</code>
+      </details>
+      <h3>getting-started-route</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/getting-started-route-light.webp"
+            ><img
+              src="../../public/assets/docs/getting-started-route-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK getting started route, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/getting-started-route-dark.webp"
+            ><img
+              src="../../public/assets/docs/getting-started-route-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK getting started route, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="aviation-map-1">
+      <span class="status complete">complete</span>
+      <h2>aviation-map · screenshot 1</h2>
+      <p>
+        Public LZPE practice area; simulated position. Non-operational example.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Current STORK aviation map showing the search and menu buttons,
+          GPS/follow control, an airport symbol and label, and overlapping
+          airspace boundaries; use a public practice area with no personal track
+          or aircraft identity, and label the example as non-operational.
+        </p>
+        <code>src/content/docs/aviation-map.md:39</code>
+      </details>
+      <h3>aviation-map</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/aviation-map-light.webp"
+            ><img
+              src="../../public/assets/docs/aviation-map-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK aviation map, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/aviation-map-dark.webp"
+            ><img
+              src="../../public/assets/docs/aviation-map-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK aviation map, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="route-planning-1">
+      <span class="status complete">complete</span>
+      <h2>route-planning · screenshot 1</h2>
+      <p>Point details and Remove point menu.</p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Route page with two practice waypoints, reorder handles and an open
+          Waypoint actions menu; show Point details and Remove point.
+        </p>
+        <code>src/content/docs/route-planning.md:23</code>
+      </details>
+      <h3>route-waypoint-actions</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/route-waypoint-actions-light.webp"
+            ><img
+              src="../../public/assets/docs/route-waypoint-actions-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route waypoint actions, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/route-waypoint-actions-dark.webp"
+            ><img
+              src="../../public/assets/docs/route-waypoint-actions-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route waypoint actions, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="route-planning-2">
+      <span class="status complete">complete</span>
+      <h2>route-planning · screenshot 2</h2>
+      <p>
+        Separate captures preserve legible local/UTC departure and ft AMSL
+        controls.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Planned departure dialog and a waypoint altitude selector, showing the
+          local-time input, UTC arrival preview and ft AMSL altitude reference.
+        </p>
+        <code>src/content/docs/route-planning.md:43</code>
+      </details>
+      <h3>route-planned-departure</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/route-planned-departure-light.webp"
+            ><img
+              src="../../public/assets/docs/route-planned-departure-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route planned departure, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/route-planned-departure-dark.webp"
+            ><img
+              src="../../public/assets/docs/route-planned-departure-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route planned departure, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>route-waypoint-altitude</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/route-waypoint-altitude-light.webp"
+            ><img
+              src="../../public/assets/docs/route-waypoint-altitude-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route waypoint altitude, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/route-waypoint-altitude-dark.webp"
+            ><img
+              src="../../public/assets/docs/route-waypoint-altitude-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route waypoint altitude, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="route-weather-1">
+      <span class="status complete">complete</span>
+      <h2>route-weather · screenshot 1</h2>
+      <p>
+        Separate captures show passage time, altitude, wind, gust interval and
+        forecast download time. Recorded example forecast.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Forecast point details showing synthetic waypoint name, UTC passage
+          time, planned altitude, wind, surface gust interval and download time.
+        </p>
+        <code>src/content/docs/route-weather.md:28</code>
+      </details>
+      <h3>route-forecast-details</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/route-forecast-details-light.webp"
+            ><img
+              src="../../public/assets/docs/route-forecast-details-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route forecast details, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/route-forecast-details-dark.webp"
+            ><img
+              src="../../public/assets/docs/route-forecast-details-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route forecast details, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>route-forecast-download</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/route-forecast-download-light.webp"
+            ><img
+              src="../../public/assets/docs/route-forecast-download-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route forecast download, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/route-forecast-download-dark.webp"
+            ><img
+              src="../../public/assets/docs/route-forecast-download-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK route forecast download, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="saved-places-1">
+      <span class="status complete">complete</span>
+      <h2>saved-places · screenshot 1</h2>
+      <p>
+        Synthetic LZPE practice point; category chooser, name, description and
+        Save.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Add to favourites dialog showing the category icon chooser, Name,
+          Description and Save button for a synthetic practice point.
+        </p>
+        <code>src/content/docs/saved-places.md:18</code>
+      </details>
+      <h3>saved-place-dialog</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/saved-place-dialog-light.webp"
+            ><img
+              src="../../public/assets/docs/saved-place-dialog-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK saved place dialog, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/saved-place-dialog-dark.webp"
+            ><img
+              src="../../public/assets/docs/saved-place-dialog-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK saved place dialog, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="map-search-1">
+      <span class="status complete">complete</span>
+      <h2>map-search · screenshot 1</h2>
+      <p>
+        Public airport, synthetic favourite, municipality results and result
+        actions.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Search results grouped into airports, favourites and municipalities,
+          followed by the selected result actions Show on map and Add point to
+          navigation; use a public airport and synthetic favourite name.
+        </p>
+        <code>src/content/docs/map-search.md:19</code>
+      </details>
+      <h3>map-search-results</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/map-search-results-light.webp"
+            ><img
+              src="../../public/assets/docs/map-search-results-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK map search results, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/map-search-results-dark.webp"
+            ><img
+              src="../../public/assets/docs/map-search-results-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK map search results, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>map-search-actions</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/map-search-actions-light.webp"
+            ><img
+              src="../../public/assets/docs/map-search-actions-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK map search actions, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/map-search-actions-dark.webp"
+            ><img
+              src="../../public/assets/docs/map-search-actions-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK map search actions, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="offline-maps-1">
+      <span class="status complete">complete</span>
+      <h2>offline-maps · screenshot 1</h2>
+      <p>Selected public practice area, corner handles and Download Maps.</p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Offline maps page with a selected rectangular area, corner resize
+          handles and Download maps control; show a public practice area.
+        </p>
+        <code>src/content/docs/offline-maps.md:25</code>
+      </details>
+      <h3>offline-area-selection</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/offline-area-selection-light.webp"
+            ><img
+              src="../../public/assets/docs/offline-area-selection-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK offline area selection, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/offline-area-selection-dark.webp"
+            ><img
+              src="../../public/assets/docs/offline-area-selection-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK offline area selection, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="offline-maps-2">
+      <span class="status blocked">blocked</span>
+      <h2>offline-maps · screenshot 2</h2>
+      <p>
+        The screenshot request was removed from the documentation; the written
+        procedure remains.
+      </p>
+      <p>
+        Test download remained at 0/66 tiles. No genuine Ready to use offline
+        state was reached in this Linux session.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Offline maps download summary after tile and metadata completion,
+          showing Ready to use offline, the date and download size.
+        </p>
+        <code>src/content/docs/offline-maps.md:38</code>
+      </details>
+    </section>
+    <section id="airports-airspaces-1">
+      <span class="status partial">partial</span>
+      <h2>airports-airspaces · screenshot 1</h2>
+      <p>
+        Used in the documentation with captions limited to what the captures
+        show.
+      </p>
+      <p>
+        Names, classes and vertical limits are visible. The selected catalogue
+        airspaces do not expose the requested activity, source and validity
+        interval together.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Airspace details showing name, class, lower and upper limits with
+          references, activity state, source and validity interval; label the
+          example as non-operational.
+        </p>
+        <code>src/content/docs/airports-airspaces.md:19</code>
+      </details>
+      <h3>airspace-details</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/airspace-details-light.webp"
+            ><img
+              src="../../public/assets/docs/airspace-details-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK airspace details, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/airspace-details-dark.webp"
+            ><img
+              src="../../public/assets/docs/airspace-details-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK airspace details, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="flight-instruments-1">
+      <span class="status partial">partial</span>
+      <h2>flight-instruments · screenshot 1</h2>
+      <p>
+        Used in the documentation with captions limited to what the captures
+        show.
+      </p>
+      <p>
+        GPS (DroneCAN) source and terrain are captured. The demo has no
+        barometric pressure source, so this dialog offers no automatic/manual
+        QNH controls.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Altitude details dialog showing active source, terrain elevation,
+          Automatic QNH Calculation switch and manual QNH field in hPa; use
+          synthetic readings.
+        </p>
+        <code>src/content/docs/flight-instruments.md:27</code>
+      </details>
+      <h3>altitude-details</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/altitude-details-light.webp"
+            ><img
+              src="../../public/assets/docs/altitude-details-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK altitude details, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/altitude-details-dark.webp"
+            ><img
+              src="../../public/assets/docs/altitude-details-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK altitude details, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="clock-daylight-1">
+      <span class="status complete">complete</span>
+      <h2>clock-daylight · screenshot 1</h2>
+      <p>
+        UTC, local time/offset and all four solar/twilight events at the public
+        stationary practice position.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Time and sun dialog with UTC, local time and offset, sunrise, sunset,
+          civil dawn and civil dusk clearly labelled; use a public practice
+          location.
+        </p>
+        <code>src/content/docs/clock-daylight.md:24</code>
+      </details>
+      <h3>clock-daylight</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/clock-daylight-light.webp"
+            ><img
+              src="../../public/assets/docs/clock-daylight-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK clock daylight, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/clock-daylight-dark.webp"
+            ><img
+              src="../../public/assets/docs/clock-daylight-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK clock daylight, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="display-layout-1">
+      <span class="status complete">complete</span>
+      <h2>display-layout · screenshot 1</h2>
+      <p>
+        Move widgets mode and Done; the six user-positioned widgets were not
+        moved.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Map in Move widgets mode with visible drag outlines and Done button;
+          use a synthetic pilot profile and no personal track.
+        </p>
+        <code>src/content/docs/display-layout.md:31</code>
+      </details>
+      <h3>move-widgets</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/move-widgets-light.webp"
+            ><img
+              src="../../public/assets/docs/move-widgets-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK move widgets, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/move-widgets-dark.webp"
+            ><img
+              src="../../public/assets/docs/move-widgets-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK move widgets, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="instrument-limits-1">
+      <span class="status complete">complete</span>
+      <h2>instrument-limits · screenshot 1</h2>
+      <p>
+        Three original captures show aircraft context, oil-temperature slider,
+        exact editor and invalid sample value 999. The invalid edit was
+        cancelled.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Units and limits page at an engine threshold slider, with the matching
+          Precise settings dialog beside it; show the selected aircraft context,
+          units, labelled low-to-high fields, Save and Cancel, and an example
+          validation error using synthetic values.
+        </p>
+        <code>src/content/docs/instrument-limits.md:34</code>
+      </details>
+      <h3>instrument-limits-page</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/instrument-limits-page-light.webp"
+            ><img
+              src="../../public/assets/docs/instrument-limits-page-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument limits page, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/instrument-limits-page-dark.webp"
+            ><img
+              src="../../public/assets/docs/instrument-limits-page-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument limits page, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>instrument-limits-precise</h3>
+      <div class="pair">
+        <figure>
+          <a
+            href="../../public/assets/docs/instrument-limits-precise-light.webp"
+            ><img
+              src="../../public/assets/docs/instrument-limits-precise-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument limits precise, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/instrument-limits-precise-dark.webp"
+            ><img
+              src="../../public/assets/docs/instrument-limits-precise-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument limits precise, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>instrument-limits-validation</h3>
+      <div class="pair">
+        <figure>
+          <a
+            href="../../public/assets/docs/instrument-limits-validation-light.webp"
+            ><img
+              src="../../public/assets/docs/instrument-limits-validation-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument limits validation, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a
+            href="../../public/assets/docs/instrument-limits-validation-dark.webp"
+            ><img
+              src="../../public/assets/docs/instrument-limits-validation-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument limits validation, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="profiles-1">
+      <span class="status complete">complete</span>
+      <h2>profiles · screenshot 1</h2>
+      <p>Fictional aircraft; empty OGN ID and Send Live Position off.</p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Aircraft editor at OGN Configuration, showing the OGN Device ID field,
+          its adjacent Save button and the Send Live Position switch; use an
+          empty or masked ID and no real aircraft identity.
+        </p>
+        <code>src/content/docs/profiles.md:36</code>
+      </details>
+      <h3>profiles-ogn-configuration</h3>
+      <div class="pair">
+        <figure>
+          <a
+            href="../../public/assets/docs/profiles-ogn-configuration-light.webp"
+            ><img
+              src="../../public/assets/docs/profiles-ogn-configuration-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK profiles ogn configuration, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a
+            href="../../public/assets/docs/profiles-ogn-configuration-dark.webp"
+            ><img
+              src="../../public/assets/docs/profiles-ogn-configuration-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK profiles ogn configuration, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="gateway-connection-1">
+      <span class="status complete">complete</span>
+      <h2>gateway-connection · screenshot 1</h2>
+      <p>
+        Mock hostname and zero synthetic unique ID; no personal network address
+        is displayed.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Instruments and connection page showing Auto-select device, Selected
+          device, Search again and Gateway connected; mask network addresses and
+          unique IDs.
+        </p>
+        <code>src/content/docs/gateway-connection.md:24</code>
+      </details>
+      <h3>gateway-connection</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/gateway-connection-light.webp"
+            ><img
+              src="../../public/assets/docs/gateway-connection-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK gateway connection, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/gateway-connection-dark.webp"
+            ><img
+              src="../../public/assets/docs/gateway-connection-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK gateway connection, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="instrument-management-1">
+      <span class="status partial">partial</span>
+      <h2>instrument-management · screenshot 1</h2>
+      <p>
+        Used in the documentation with captions limited to what the captures
+        show.
+      </p>
+      <p>
+        Synthetic node, versions and Configuration control are visible. Health
+        and last-contact columns are to the right in the horizontally scrollable
+        table; the guide explains how to reach them.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Instruments and connection page with synthetic DroneCAN node rows and
+          the selected node details, showing health, last contact and
+          Configuration.
+        </p>
+        <code>src/content/docs/instrument-management.md:23</code>
+      </details>
+      <h3>gateway-connection</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/gateway-connection-light.webp"
+            ><img
+              src="../../public/assets/docs/gateway-connection-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK gateway connection, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/gateway-connection-dark.webp"
+            ><img
+              src="../../public/assets/docs/gateway-connection-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK gateway connection, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>instrument-node-details</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/instrument-node-details-light.webp"
+            ><img
+              src="../../public/assets/docs/instrument-node-details-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument node details, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/instrument-node-details-dark.webp"
+            ><img
+              src="../../public/assets/docs/instrument-node-details-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK instrument node details, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="instrument-management-2">
+      <span class="status blocked">blocked</span>
+      <h2>instrument-management · screenshot 2</h2>
+      <p>
+        The screenshot request was removed from the documentation; the written
+        procedure remains.
+      </p>
+      <p>
+        The mock implements node info and radio services, but no parameter
+        GetSet service. No populated configuration editor could be captured.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          DroneCAN Configuration dialog with a sample typed parameter, reported
+          bounds, current value and Store all control; do not expose real
+          equipment identifiers.
+        </p>
+        <code>src/content/docs/instrument-management.md:47</code>
+      </details>
+    </section>
+    <section id="firmware-updates-1">
+      <span class="status blocked">blocked</span>
+      <h2>firmware-updates · screenshot 1</h2>
+      <p>
+        The screenshot request was removed from the documentation; the written
+        procedure remains.
+      </p>
+      <p>
+        No compatible firmware-transfer service/test image is available in the
+        mock. No firmware transfer was attempted.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Firmware update dialog during a test transfer, showing the selected
+          image, progress, status and Cancel control; mask device identifiers.
+        </p>
+        <code>src/content/docs/firmware-updates.md:17</code>
+      </details>
+    </section>
+    <section id="engine-instruments-1">
+      <span class="status complete">complete</span>
+      <h2>engine-instruments · screenshot 1</h2>
+      <p>
+        Synthetic RPM, oil, CHT, EGT and fuel; oil warning at 90 C against an
+        illustrative 80 C threshold, followed by real no-data rendering after
+        stopping only the mock.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Map engine widgets with synthetic RPM, oil, CHT, EGT and fuel values,
+          including a labelled example of a limit warning and a separate No data
+          state.
+        </p>
+        <code>src/content/docs/engine-instruments.md:27</code>
+      </details>
+      <h3>engine-instruments-warning</h3>
+      <div class="pair">
+        <figure>
+          <a
+            href="../../public/assets/docs/engine-instruments-warning-light.webp"
+            ><img
+              src="../../public/assets/docs/engine-instruments-warning-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK engine instruments warning, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a
+            href="../../public/assets/docs/engine-instruments-warning-dark.webp"
+            ><img
+              src="../../public/assets/docs/engine-instruments-warning-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK engine instruments warning, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>engine-instruments-no-data</h3>
+      <div class="pair">
+        <figure>
+          <a
+            href="../../public/assets/docs/engine-instruments-no-data-light.webp"
+            ><img
+              src="../../public/assets/docs/engine-instruments-no-data-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK engine instruments no data, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a
+            href="../../public/assets/docs/engine-instruments-no-data-dark.webp"
+            ><img
+              src="../../public/assets/docs/engine-instruments-no-data-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK engine instruments no data, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="system-status-1">
+      <span class="status complete">complete</span>
+      <h2>system-status · screenshot 1</h2>
+      <p>
+        Separate limit-warning and missing-data captures show explanations,
+        Active since and Alert history. Additional live service errors may
+        differ between themes.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          System status dialog with synthetic examples of a missing reading and
+          a limit warning, showing their explanation, Active since time and
+          Alert history control.
+        </p>
+        <code>src/content/docs/system-status.md:20</code>
+      </details>
+      <h3>system-status-warning</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/system-status-warning-light.svg"
+            ><img
+              src="../../public/assets/docs/system-status-warning-light.svg"
+              width="450"
+              height="414"
+              loading="lazy"
+              alt="STORK system status warning, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/system-status-warning-dark.svg"
+            ><img
+              src="../../public/assets/docs/system-status-warning-dark.svg"
+              width="450"
+              height="257"
+              loading="lazy"
+              alt="STORK system status warning, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>system-status-missing</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/system-status-missing-light.webp"
+            ><img
+              src="../../public/assets/docs/system-status-missing-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK system status missing, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/system-status-missing-dark.webp"
+            ><img
+              src="../../public/assets/docs/system-status-missing-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK system status missing, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="vhf-radio-1">
+      <span class="status complete">complete</span>
+      <h2>vhf-radio · screenshot 1</h2>
+      <p>
+        Synthetic COM1 telemetry with active/standby channels, swap, nearby
+        channels, favourites and Set as Standby menu.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          VHF quick-control dialog with active and standby channels, swap
+          control, nearby frequencies, favourites and a Set as Standby menu; use
+          sample channel names.
+        </p>
+        <code>src/content/docs/vhf-radio.md:27</code>
+      </details>
+      <h3>vhf-radio-quick</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/vhf-radio-quick-light.webp"
+            ><img
+              src="../../public/assets/docs/vhf-radio-quick-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK vhf radio quick, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/vhf-radio-quick-dark.webp"
+            ><img
+              src="../../public/assets/docs/vhf-radio-quick-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK vhf radio quick, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>vhf-radio-standby-menu</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/vhf-radio-standby-menu-light.webp"
+            ><img
+              src="../../public/assets/docs/vhf-radio-standby-menu-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK vhf radio standby menu, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/vhf-radio-standby-menu-dark.webp"
+            ><img
+              src="../../public/assets/docs/vhf-radio-standby-menu-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK vhf radio standby menu, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="vhf-radio-2">
+      <span class="status complete">complete</span>
+      <h2>vhf-radio · screenshot 2</h2>
+      <p>
+        Expanded audio settings, frequency Apply controls and Dual Watch. No
+        real radio was operated.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          VHF Advanced view with frequency apply checkmarks, Dual Watch and
+          expanded audio controls; use a compatible test radio or synthetic
+          telemetry.
+        </p>
+        <code>src/content/docs/vhf-radio.md:58</code>
+      </details>
+      <h3>vhf-radio-advanced</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/vhf-radio-advanced-light.webp"
+            ><img
+              src="../../public/assets/docs/vhf-radio-advanced-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK vhf radio advanced, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/vhf-radio-advanced-dark.webp"
+            ><img
+              src="../../public/assets/docs/vhf-radio-advanced-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK vhf radio advanced, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="flight-recording-1">
+      <span class="status complete">complete</span>
+      <h2>flight-recording · screenshot 1</h2>
+      <p>
+        Actual app rendering of a seeded synthetic flight/track, with synthetic
+        pilot/aircraft names and all three requested actions. It is explicitly
+        labelled on screen as a documentation fixture.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Expanded practice flight record showing the Alert history, Edit Flight
+          and Share GPX buttons; use synthetic pilot and aircraft names and a
+          non-personal practice track.
+        </p>
+        <code>src/content/docs/flight-recording.md:38</code>
+      </details>
+      <h3>flight-recording</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/flight-recording-light.webp"
+            ><img
+              src="../../public/assets/docs/flight-recording-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK flight recording, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/flight-recording-dark.webp"
+            ><img
+              src="../../public/assets/docs/flight-recording-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK flight recording, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="weather-radar-1">
+      <span class="status complete">complete</span>
+      <h2>weather-radar · screenshot 1</h2>
+      <p>
+        Actual playback with the UTC frame timestamp, over a public practice
+        area; recorded example, not current weather.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Map during precipitation-history playback with the UTC frame timestamp
+          visible and a public practice area; do not show a personal flight
+          track.
+        </p>
+        <code>src/content/docs/weather-radar.md:19</code>
+      </details>
+      <h3>weather-radar-playback</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/weather-radar-playback-light.webp"
+            ><img
+              src="../../public/assets/docs/weather-radar-playback-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK weather radar playback, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/weather-radar-playback-dark.webp"
+            ><img
+              src="../../public/assets/docs/weather-radar-playback-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK weather radar playback, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="traffic-1">
+      <span class="status partial">partial</span>
+      <h2>traffic · screenshot 1</h2>
+      <p>
+        Used in the documentation with captions limited to what the captures
+        show.
+      </p>
+      <p>
+        Localhost-only synthetic DEMO01 target, matching relative-altitude map
+        symbol, GDL90 source/report age and computed visual advisory. A separate
+        projected-position marker is not clearly distinguishable at the captured
+        scale.
+      </p>
+      <details>
+        <summary>Original placeholder</summary>
+        <p>
+          Traffic target details and the matching map symbol, showing synthetic
+          identification, relative altitude, source and report age; illustrate a
+          projected position and visual advisory without real aircraft
+          identities.
+        </p>
+        <code>src/content/docs/traffic.md:62</code>
+      </details>
+      <h3>traffic-advisory-map</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/traffic-advisory-map-light.webp"
+            ><img
+              src="../../public/assets/docs/traffic-advisory-map-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK traffic advisory map, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/traffic-advisory-map-dark.webp"
+            ><img
+              src="../../public/assets/docs/traffic-advisory-map-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK traffic advisory map, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+      <h3>traffic-details</h3>
+      <div class="pair">
+        <figure>
+          <a href="../../public/assets/docs/traffic-details-light.webp"
+            ><img
+              src="../../public/assets/docs/traffic-details-light.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK traffic details, light theme"
+          /></a>
+          <figcaption>Light</figcaption>
+        </figure>
+        <figure>
+          <a href="../../public/assets/docs/traffic-details-dark.webp"
+            ><img
+              src="../../public/assets/docs/traffic-details-dark.webp"
+              width="540"
+              height="864"
+              loading="lazy"
+              alt="STORK traffic details, dark theme"
+          /></a>
+          <figcaption>Dark</figcaption>
+        </figure>
+      </div>
+    </section>
+  </body>
+</html>

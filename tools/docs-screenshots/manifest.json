@@ -608,9 +608,7 @@
       "line": 39,
       "request": "STORK Route page showing two clearly named practice waypoints, their drag handles, the Waypoint actions menu and the Start control; use synthetic profile names and no personal location data.",
       "status": "complete",
-      "scenes": [
-        "getting-started-route"
-      ],
+      "scenes": ["getting-started-route"],
       "notes": "Two inactive practice waypoints; handles, action buttons and Start are visible.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -622,9 +620,7 @@
       "line": 39,
       "request": "Current STORK aviation map showing the search and menu buttons, GPS/follow control, an airport symbol and label, and overlapping airspace boundaries; use a public practice area with no personal track or aircraft identity, and label the example as non-operational.",
       "status": "complete",
-      "scenes": [
-        "aviation-map"
-      ],
+      "scenes": ["aviation-map"],
       "notes": "Public LZPE practice area; simulated position. Non-operational example.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -636,9 +632,7 @@
       "line": 23,
       "request": "Route page with two practice waypoints, reorder handles and an open Waypoint actions menu; show Point details and Remove point.",
       "status": "complete",
-      "scenes": [
-        "route-waypoint-actions"
-      ],
+      "scenes": ["route-waypoint-actions"],
       "notes": "Point details and Remove point menu.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -650,10 +644,7 @@
       "line": 43,
       "request": "Planned departure dialog and a waypoint altitude selector, showing the local-time input, UTC arrival preview and ft AMSL altitude reference.",
       "status": "complete",
-      "scenes": [
-        "route-planned-departure",
-        "route-waypoint-altitude"
-      ],
+      "scenes": ["route-planned-departure", "route-waypoint-altitude"],
       "notes": "Separate captures preserve legible local/UTC departure and ft AMSL controls.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -665,10 +656,7 @@
       "line": 28,
       "request": "Forecast point details showing synthetic waypoint name, UTC passage time, planned altitude, wind, surface gust interval and download time.",
       "status": "complete",
-      "scenes": [
-        "route-forecast-details",
-        "route-forecast-download"
-      ],
+      "scenes": ["route-forecast-details", "route-forecast-download"],
       "notes": "Separate captures show passage time, altitude, wind, gust interval and forecast download time. Recorded example forecast.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -680,9 +668,7 @@
       "line": 18,
       "request": "Add to favourites dialog showing the category icon chooser, Name, Description and Save button for a synthetic practice point.",
       "status": "complete",
-      "scenes": [
-        "saved-place-dialog"
-      ],
+      "scenes": ["saved-place-dialog"],
       "notes": "Synthetic LZPE practice point; category chooser, name, description and Save.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -694,10 +680,7 @@
       "line": 19,
       "request": "Search results grouped into airports, favourites and municipalities, followed by the selected result actions Show on map and Add point to navigation; use a public airport and synthetic favourite name.",
       "status": "complete",
-      "scenes": [
-        "map-search-results",
-        "map-search-actions"
-      ],
+      "scenes": ["map-search-results", "map-search-actions"],
       "notes": "Public airport, synthetic favourite, municipality results and result actions.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -709,9 +692,7 @@
       "line": 25,
       "request": "Offline maps page with a selected rectangular area, corner resize handles and Download maps control; show a public practice area.",
       "status": "complete",
-      "scenes": [
-        "offline-area-selection"
-      ],
+      "scenes": ["offline-area-selection"],
       "notes": "Selected public practice area, corner handles and Download Maps.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -737,9 +718,7 @@
       "line": 19,
       "request": "Airspace details showing name, class, lower and upper limits with references, activity state, source and validity interval; label the example as non-operational.",
       "status": "partial",
-      "scenes": [
-        "airspace-details"
-      ],
+      "scenes": ["airspace-details"],
       "notes": "Names, classes and vertical limits are visible. The selected catalogue airspaces do not expose the requested activity, source and validity interval together.",
       "integrated": true,
       "disposition": "integrated_with_reduced_scope",
@@ -752,9 +731,7 @@
       "line": 27,
       "request": "Altitude details dialog showing active source, terrain elevation, Automatic QNH Calculation switch and manual QNH field in hPa; use synthetic readings.",
       "status": "partial",
-      "scenes": [
-        "altitude-details"
-      ],
+      "scenes": ["altitude-details"],
       "notes": "GPS (DroneCAN) source and terrain are captured. The demo has no barometric pressure source, so this dialog offers no automatic/manual QNH controls.",
       "integrated": true,
       "disposition": "integrated_with_reduced_scope",
@@ -767,9 +744,7 @@
       "line": 24,
       "request": "Time and sun dialog with UTC, local time and offset, sunrise, sunset, civil dawn and civil dusk clearly labelled; use a public practice location.",
       "status": "complete",
-      "scenes": [
-        "clock-daylight"
-      ],
+      "scenes": ["clock-daylight"],
       "notes": "UTC, local time/offset and all four solar/twilight events at the public stationary practice position.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -781,9 +756,7 @@
       "line": 31,
       "request": "Map in Move widgets mode with visible drag outlines and Done button; use a synthetic pilot profile and no personal track.",
       "status": "complete",
-      "scenes": [
-        "move-widgets"
-      ],
+      "scenes": ["move-widgets"],
       "notes": "Move widgets mode and Done; the six user-positioned widgets were not moved.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -811,9 +784,7 @@
       "line": 36,
       "request": "Aircraft editor at OGN Configuration, showing the OGN Device ID field, its adjacent Save button and the Send Live Position switch; use an empty or masked ID and no real aircraft identity.",
       "status": "complete",
-      "scenes": [
-        "profiles-ogn-configuration"
-      ],
+      "scenes": ["profiles-ogn-configuration"],
       "notes": "Fictional aircraft; empty OGN ID and Send Live Position off.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -825,9 +796,7 @@
       "line": 24,
       "request": "Instruments and connection page showing Auto-select device, Selected device, Search again and Gateway connected; mask network addresses and unique IDs.",
       "status": "complete",
-      "scenes": [
-        "gateway-connection"
-      ],
+      "scenes": ["gateway-connection"],
       "notes": "Mock hostname and zero synthetic unique ID; no personal network address is displayed.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -839,10 +808,7 @@
       "line": 23,
       "request": "Instruments and connection page with synthetic DroneCAN node rows and the selected node details, showing health, last contact and Configuration.",
       "status": "partial",
-      "scenes": [
-        "gateway-connection",
-        "instrument-node-details"
-      ],
+      "scenes": ["gateway-connection", "instrument-node-details"],
       "notes": "Synthetic node and details are captured. Health, Mode, Uptime and Last seen exist in horizontally scrollable columns to the right; the capture shows the left-hand columns. The guide now explains scrolling to them.",
       "integrated": true,
       "disposition": "integrated_with_reduced_scope",
@@ -883,10 +849,7 @@
       "line": 27,
       "request": "Map engine widgets with synthetic RPM, oil, CHT, EGT and fuel values, including a labelled example of a limit warning and a separate No data state.",
       "status": "complete",
-      "scenes": [
-        "engine-instruments-warning",
-        "engine-instruments-no-data"
-      ],
+      "scenes": ["engine-instruments-warning", "engine-instruments-no-data"],
       "notes": "Synthetic RPM, oil, CHT, EGT and fuel; oil warning at 90 C against an illustrative 80 C threshold, followed by real no-data rendering after stopping only the mock.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -898,10 +861,7 @@
       "line": 20,
       "request": "System status dialog with synthetic examples of a missing reading and a limit warning, showing their explanation, Active since time and Alert history control.",
       "status": "complete",
-      "scenes": [
-        "system-status-warning",
-        "system-status-missing"
-      ],
+      "scenes": ["system-status-warning", "system-status-missing"],
       "notes": "Separate limit-warning and missing-data captures show explanations, Active since and Alert history. Additional live service errors may differ between themes.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -913,10 +873,7 @@
       "line": 27,
       "request": "VHF quick-control dialog with active and standby channels, swap control, nearby frequencies, favourites and a Set as Standby menu; use sample channel names.",
       "status": "complete",
-      "scenes": [
-        "vhf-radio-quick",
-        "vhf-radio-standby-menu"
-      ],
+      "scenes": ["vhf-radio-quick", "vhf-radio-standby-menu"],
       "notes": "Synthetic COM1 telemetry with active/standby channels, swap, nearby channels, favourites and Set as Standby menu.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -928,9 +885,7 @@
       "line": 58,
       "request": "VHF Advanced view with frequency apply checkmarks, Dual Watch and expanded audio controls; use a compatible test radio or synthetic telemetry.",
       "status": "complete",
-      "scenes": [
-        "vhf-radio-advanced"
-      ],
+      "scenes": ["vhf-radio-advanced"],
       "notes": "Expanded audio settings, frequency Apply controls and Dual Watch. No real radio was operated.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -942,9 +897,7 @@
       "line": 38,
       "request": "Expanded practice flight record showing the Alert history, Edit Flight and Share GPX buttons; use synthetic pilot and aircraft names and a non-personal practice track.",
       "status": "complete",
-      "scenes": [
-        "flight-recording"
-      ],
+      "scenes": ["flight-recording"],
       "notes": "Actual app rendering of a seeded synthetic flight/track, with synthetic pilot/aircraft names and all three requested actions. It is explicitly labelled on screen as a documentation fixture.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -956,9 +909,7 @@
       "line": 19,
       "request": "Map during precipitation-history playback with the UTC frame timestamp visible and a public practice area; do not show a personal flight track.",
       "status": "complete",
-      "scenes": [
-        "weather-radar-playback"
-      ],
+      "scenes": ["weather-radar-playback"],
       "notes": "Actual playback with the UTC frame timestamp, over a public practice area; recorded example, not current weather.",
       "integrated": true,
       "source_location_kind": "figure"
@@ -970,10 +921,7 @@
       "line": 62,
       "request": "Traffic target details and the matching map symbol, showing synthetic identification, relative altitude, source and report age; illustrate a projected position and visual advisory without real aircraft identities.",
       "status": "partial",
-      "scenes": [
-        "traffic-advisory-map",
-        "traffic-details"
-      ],
+      "scenes": ["traffic-advisory-map", "traffic-details"],
       "notes": "Localhost-only synthetic DEMO01 target, matching relative-altitude map symbol, GDL90 source/report age and computed visual advisory. A separate projected-position marker is not clearly distinguishable at the captured scale.",
       "integrated": true,
       "disposition": "integrated_with_reduced_scope",
