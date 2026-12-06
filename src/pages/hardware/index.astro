@@ -2,7 +2,26 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import HardwareDiagram from '../../components/HardwareDiagram.astro';
-import { modules, moduleStatusLabels } from '../../data/hardware';
+import HardwarePlaceholder from '../../components/HardwarePlaceholder.astro';
+import {
+  modules,
+  moduleStatusLabels,
+  type ModuleStatus,
+} from '../../data/hardware';
+
+const statusOrder: Record<ModuleStatus, number> = {
+  released: 0,
+  testing: 1,
+  'in-development': 2,
+  planned: 3,
+  proposed: 4,
+};
+// Keep catalog order within each state, with photographed devices first.
+const sortedModules = [...modules].sort(
+  (a, b) =>
+    statusOrder[a.status] - statusOrder[b.status] ||
+    Number(Boolean(b.image)) - Number(Boolean(a.image)),
+);
 ---
 
 <BaseLayout
@@ -30,11 +49,6 @@ import { modules, moduleStatusLabels } from '../../data/hardware';
         Sources &amp; downloads
       </a>
     </Fragment>
-    <div class="notice">
-      Airspeed, DroneCAN Gateway and DroneCAN Bridge are in development; all
-      other modules are planned. Products and build-ready design packages are
-      not available through this site.
-    </div>
     <HardwareDiagram slot="visual" />
   </PageHero>
   <section class="section" aria-labelledby="modules-heading">
@@ -48,21 +62,36 @@ import { modules, moduleStatusLabels } from '../../data/hardware';
         </p>
       </div>
       <div class="module-grid">
-        {modules.map((module) => (
+        {sortedModules.map((module) => (
           <article class="module-card" aria-labelledby={`${module.id}-title`}>
+            <div class="module-visual">
+              {module.image ? (
+                <img
+                  src={module.image.src}
+                  alt={module.image.alt}
+                  width={module.image.width}
+                  height={module.image.height}
+                  loading="lazy"
+                />
+              ) : (
+                <HardwarePlaceholder name={module.name} />
+              )}
+            </div>
             <div class="module-top">
               <h3 id={`${module.id}-title`}>{module.name}</h3>
               <span class="status">{moduleStatusLabels[module.status]}</span>
             </div>
             <p>{module.summary}</p>
             <div class="module-footer">
-              {module.documentation && (
+              {(module.page ?? module.documentation) && (
                 <a
                   class="text-link"
-                  href={module.documentation}
-                  aria-label={`${module.name}: design notes`}
+                  href={module.page ?? module.documentation}
+                  aria-label={`${module.name}: ${module.page ? 'module details and downloads' : 'design notes'}`}
                 >
-                  Design notes →
+                  {module.page
+                    ? 'Module details & downloads'
+                    : 'Design notes →'}
                 </a>
               )}
             </div>
@@ -78,9 +107,9 @@ import { modules, moduleStatusLabels } from '../../data/hardware';
           <span class="eyebrow">OPEN BY DESIGN</span>
           <h2>A license for shared progress.</h2>
           <p>
-            The planned hardware design files will use CERN-OHL-W-2.0 when
-            published. Firmware is planned under GPL-3.0-only, with
-            documentation under CC BY-SA 4.0.
+            STORK-authored hardware designs use CERN-OHL-W-2.0, firmware uses
+            GPL-3.0-only, and documentation uses CC BY-SA 4.0. Third-party
+            components retain their own licenses.
           </p>
         </div>
         <a class="text-link" href="/docs/licensing/">
@@ -99,3 +128,46 @@ import { modules, moduleStatusLabels } from '../../data/hardware';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .module-visual {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 22px;
+  }
+
+  .module-visual img,
+  .module-visual :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .module-visual img {
+    object-fit: cover;
+    transform: scale(1.15);
+  }
+
+  .module-top {
+    flex-wrap: wrap;
+  }
+
+  .module-top .status {
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .module-footer {
+    font-size: 0.875rem;
+  }
+
+  .module-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+</style>

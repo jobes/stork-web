@@ -18,6 +18,8 @@ export type HardwareModule = {
   repository?: string;
   discussion?: string;
   revision?: string;
+  page?: string;
+  image?: { src: string; alt: string; width: number; height: number };
 };
 // Single source of truth for the hardware catalog. Do not mark unreleased hardware as released.
 export const modules: HardwareModule[] = [
@@ -48,10 +50,17 @@ export const modules: HardwareModule[] = [
   },
   {
     id: 'airspeed',
-    documentation: '/docs/hardware-architecture/#airspeed',
+    documentation: '/docs/dronecan-airspeed/',
+    page: '/hardware/dronecan-airspeed/',
+    image: {
+      src: '/assets/hardware/dronecan-airspeed/board-front.jpg',
+      alt: 'Assembled DroneCAN Airspeed PCB1 with CAN connector and STM32 microcontroller',
+      width: 1280,
+      height: 960,
+    },
     name: 'Airspeed',
     summary:
-      'Differential-pressure sensing to send indicated airspeed to the app over DroneCAN.',
+      'Differential-pressure sensor module reporting indicated airspeed over DroneCAN. Firmware and the EasyEDA Pro design project are available.',
     status: 'in-development',
     protocol: 'DroneCAN',
   },

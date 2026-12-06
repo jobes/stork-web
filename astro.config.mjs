@@ -89,6 +89,7 @@ export default defineConfig({
             'docs/instrument-management',
             'docs/firmware-updates',
             'docs/hardware-architecture',
+            'docs/dronecan-airspeed',
           ],
         },
         {

@@ -1,0 +1,69 @@
+---
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<svg
+  role="img"
+  aria-label={`Concept illustration for future ${name} hardware`}
+  style="color: var(--muted)"
+  xmlns="http://www.w3.org/2000/svg"
+  width="640"
+  height="480"
+  viewBox="0 0 640 480"
+>
+  <title>STORK future hardware concept</title>
+  <g
+    transform="translate(320 200) scale(1.2) translate(-320 -200)"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <rect
+      x="208"
+      y="100"
+      width="224"
+      height="200"
+      rx="16"
+      stroke-dasharray="7 9"
+      opacity="0.8"
+    />
+    <circle cx="228" cy="120" r="4" opacity="0.8" />
+    <circle cx="412" cy="280" r="4" opacity="0.8" />
+    <rect x="280" y="160" width="80" height="80" rx="6" />
+    <path d="M296 146v14m16-14v14m16-14v14m16-14v14M296 240v14m16-14v14m16-14v14m16-14v14M266 176h14m-14 16h14m-14 16h14m-14 16h14M360 176h14m-14 16h14m-14 16h14m-14 16h14" />
+    <path
+      d="M312 146v-20h64v30h32M266 192h-28v64h42M344 254v24h36v-28h28"
+      opacity="0.85"
+    />
+    <circle cx="408" cy="156" r="4" />
+    <circle cx="280" cy="256" r="4" />
+    <circle cx="408" cy="250" r="4" />
+  </g>
+  <text
+    x="320"
+    y="370"
+    text-anchor="middle"
+    fill="currentColor"
+    font-family="Roboto, Arial, sans-serif"
+    font-size="36"
+    font-weight="500"
+  >
+    Future hardware
+  </text>
+  <text
+    x="320"
+    y="408"
+    text-anchor="middle"
+    fill="currentColor"
+    font-family="Roboto, Arial, sans-serif"
+    font-size="20"
+    letter-spacing="3"
+  >
+    STORK
+  </text>
+</svg>

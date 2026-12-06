@@ -1,19 +1,19 @@
 ---
 title: 'Licensing & branding'
-description: 'Current STORK app and authored documentation licenses, the intended hardware license and draft brand guidance.'
+description: 'Licenses for the STORK app, firmware, hardware designs, authored documentation and draft brand guidance.'
 order: 5
-reviewedAt: '2026-11-29'
+reviewedAt: '2026-12-06'
 ---
 
-Software, hardware designs, authored documentation and project identity have separate terms. The table distinguishes a current license notice from a policy for future materials.
+Software, hardware designs, authored documentation and project identity have separate terms. The table summarizes the licenses for STORK-authored materials.
 
-| Component                              | Current terms and scope                                                                                                                                                             |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| STORK application                      | GPL-3.0-only, as specified in the [app repository](https://github.com/jobes/stork#license).                                                                                         |
-| STORK-authored firmware                | Project policy: GPL-3.0-only. Check the license notice in the specific firmware repository or source package before reuse; this page does not supply missing notices for a package. |
-| Hardware design files                  | Intended license for published STORK design packages: CERN-OHL-W-2.0. This does not imply that design files or a build-ready release are available.                                 |
-| Original documentation on this website | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The notice below applies now to STORK-authored documentation.                                                      |
-| STORK name and logos                   | Governed separately. The brand guidance below is a draft, not a finalized brand-use license.                                                                                        |
+| Component                              | License and scope                                                                            |
+| -------------------------------------- | -------------------------------------------------------------------------------------------- |
+| STORK application                      | GPL-3.0-only, as specified in the [app repository](https://github.com/jobes/stork#license).  |
+| STORK-authored firmware                | GPL-3.0-only.                                                                                |
+| STORK-authored hardware designs        | CERN-OHL-W-2.0.                                                                              |
+| Original documentation on this website | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).                             |
+| STORK name and logos                   | Governed separately. The brand guidance below is a draft, not a finalized brand-use license. |
 
 ## Documentation license and attribution
 
@@ -27,9 +27,9 @@ The documentation license does not relicense third-party map data, imagery, scre
 
 ## Software and hardware reuse
 
-For the application, follow the license and notices supplied in its repository, including the requirements that apply when distributing modified software. Third-party components retain their own terms.
+The STORK application and STORK-authored firmware use [GPL-3.0-only](https://www.gnu.org/licenses/gpl-3.0.html). STORK-authored schematics and PCB designs use the [CERN Open Hardware Licence Version 2 — Weakly Reciprocal](https://spdx.org/licenses/CERN-OHL-W-2.0.html).
 
-For hardware, the planned license is the [CERN Open Hardware Licence Version 2 — Weakly Reciprocal](https://spdx.org/licenses/CERN-OHL-W-2.0.html). Use the actual design package's notices and license text when published; a license policy is not a substitute for the corresponding source files. See [hardware release evidence](/docs/hardware-architecture/#evidence-for-a-hardware-release) and [source availability](/downloads/).
+Follow the license texts and notices supplied in the relevant repository or release package, including the requirements for distributing modified materials. Project-specific exceptions and third-party terms belong with the affected files. Find published files and source repositories on the [Downloads page](/downloads/).
 
 Commercial use depends on the license covering each material. Publishing or selling a derivative does not make it an official STORK product or grant rights to project branding.
 
@@ -38,5 +38,7 @@ Commercial use depends on the license covering each material. Publishing or sell
 The proposed policy would allow truthful references such as “compatible with STORK” without implying endorsement, and would require separate authorization for STORK logos or “official STORK” labeling on third-party products. This draft does not grant a final logo-use license or claim trademark registration. Seek explicit authorization before presenting a third-party product as official or endorsed.
 
 ## Third-party material
+
+Third-party software, component models, libraries and other materials retain their own licenses. Consult the dependency notices in the relevant repository or release package and preserve the applicable copyright and license notices when redistributing them. STORK licenses do not replace these terms.
 
 Check the [data-source and attribution guide](/docs/data-sources/#licenses-and-provider-terms) for provider links. A software or documentation license does not grant unrestricted access to an external service or override its data license and usage conditions.

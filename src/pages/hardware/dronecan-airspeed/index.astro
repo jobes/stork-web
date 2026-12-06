@@ -1,0 +1,482 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { modules, moduleStatusLabels } from '../../../data/hardware';
+
+const module = modules.find((item) => item.id === 'airspeed')!;
+const images = '/assets/hardware/dronecan-airspeed';
+---
+
+<BaseLayout
+  title="DroneCAN Airspeed — STORK"
+  description="STORK DroneCAN Airspeed: a differential-pressure sensor module for indicated airspeed over DroneCAN. Explore the board, key specifications and development status."
+>
+  <div class="airspeed-page">
+    <PageHero id="airspeed-title" label="DroneCAN sensor module">
+      <Fragment slot="title">
+        DroneCAN
+        <br />
+        <span>Airspeed.</span>
+      </Fragment>
+      <Fragment slot="description">
+        Measures indicated airspeed from pitot and static pressure and shares
+        the readings over DroneCAN. Connect it to STORK through a compatible
+        gateway. Firmware and an editable hardware design are available.
+      </Fragment>
+      <Fragment slot="actions">
+        <a class="flight-button" href="/downloads/#dronecan-airspeed">
+          Firmware &amp; design files
+        </a>
+        <a class="quiet-link" href="/docs/dronecan-airspeed/">
+          Setup &amp; calibration
+        </a>
+      </Fragment>
+      <p class="development-status">
+        <span class="status">{moduleStatusLabels[module.status]}</span>
+        <span>Hardware 0.1</span>
+      </p>
+      <figure slot="visual" class="board-photo">
+        <img
+          src={`${images}/board-front.jpg`}
+          alt="Assembled DroneCAN Airspeed board with the CAN connector, microcontroller and power circuitry"
+          width="1280"
+          height="960"
+          fetchpriority="high"
+        />
+        <figcaption>Assembled board, component side.</figcaption>
+      </figure>
+    </PageHero>
+
+    <section class="section" aria-labelledby="measurement-title">
+      <div class="container split measurement">
+        <div class="section-heading">
+          <p class="technical-label">What it measures</p>
+          <h2 id="measurement-title">Airspeed from pressure.</h2>
+          <p>
+            A pitot tube collects total pressure, while the static connection
+            provides the surrounding air pressure. The sensor measures the
+            difference between the two. The firmware converts that difference
+            into indicated airspeed and sends the reading over DroneCAN.
+          </p>
+        </div>
+        <div class="callout speed-comparison">
+          <h3>Airspeed and GPS speed</h3>
+          <dl>
+            <div>
+              <dt>Indicated airspeed</dt>
+              <dd>
+                Derived from the pitot–static pressure difference. It describes
+                the aircraft’s motion through the air using a standard density
+                reference; it is not true airspeed corrected for air density.
+              </dd>
+            </div>
+            <div>
+              <dt>GPS ground speed</dt>
+              <dd>
+                Describes motion over the ground. Wind can change ground speed
+                even when airspeed stays the same, so the two readings can
+                differ.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="specifications-title">
+      <div class="container split specifications">
+        <div>
+          <div class="section-heading">
+            <p class="technical-label">Hardware</p>
+            <h2 id="specifications-title">
+              Choose the range for your aircraft.
+            </h2>
+            <p>
+              The board can accept compatible pressure-range variants from the
+              same sensor family. This lets a build use a sensor selected for
+              the aircraft’s maximum airspeed while keeping the same board
+              design. A larger pressure range corresponds to a higher full-scale
+              airspeed.
+            </p>
+            <p>
+              Choose a range with an appropriate margin and confirm the same
+              footprint, pinout, power requirements and pressure-port
+              arrangement. Use firmware matched to the installed sensor; the
+              setup guide identifies the combination supported by firmware 0.1.
+            </p>
+          </div>
+        </div>
+        <dl class="spec-list">
+          <div>
+            <dt>Board</dt>
+            <dd>Hardware 0.1 · 31.4 × 19.7 mm · two copper layers</dd>
+          </div>
+          <div>
+            <dt>Nominal input</dt>
+            <dd>5 V</dd>
+          </div>
+          <div>
+            <dt>Microcontroller</dt>
+            <dd>STM32G0B1CCU7</dd>
+          </div>
+          <div>
+            <dt>Fitted sensor</dt>
+            <dd>XGZP6897D (non-C) · ±2.5 kPa</dd>
+          </div>
+          <div>
+            <dt>Connector</dt>
+            <dd>4-pin JST-GH · 1.25 mm pitch</dd>
+          </div>
+          <div>
+            <dt>Telemetry</dt>
+            <dd>DroneCAN · 20 Hz default publication rate</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="connection-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="technical-label">Your instrument network</p>
+          <h2 id="connection-title">From the pressure ports to your screen.</h2>
+          <p>
+            Airspeed is a sensor node on the DroneCAN network. A compatible
+            gateway carries the network data to the phone or tablet running
+            STORK. The module needs this connection path to reach the app.
+          </p>
+        </div>
+        <figure class="connection-diagram">
+          <ol class="connection-path" aria-label="Airspeed connection path">
+            <li>
+              <strong>Pitot + static</strong>
+              <span>Two pressure connections</span>
+            </li>
+            <li>
+              <strong>Airspeed module</strong>
+              <span>Pressure to indicated airspeed</span>
+            </li>
+            <li>
+              <strong>DroneCAN</strong>
+              <span>Shared instrument network</span>
+            </li>
+            <li>
+              <strong>Compatible gateway</strong>
+              <span>Network connection to the app</span>
+            </li>
+            <li>
+              <strong>STORK</strong>
+              <span>Phone or tablet</span>
+            </li>
+          </ol>
+          <figcaption>
+            Connection architecture. A compatible gateway is required; the STORK
+            DroneCAN Gateway remains in development.
+          </figcaption>
+        </figure>
+        <p class="muted">
+          See the{' '}
+          <a href="/docs/hardware-architecture/">hardware architecture</a>
+          for the wider network and module status, or the
+          <a href="/docs/dronecan-airspeed/">setup guide</a> for wiring,
+          configuration and calibration.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="board-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="technical-label">Board photos</p>
+          <h2 id="board-title">Both sides of the board.</h2>
+          <p>
+            The compact board carries the CAN and power connector on one side
+            and the two-port pressure sensor on the other. The setup guide
+            includes annotated PCB layouts and the schematic.
+          </p>
+        </div>
+        <div class="board-gallery">
+          <figure class="board-photo">
+            <a
+              href={`${images}/board-front.jpg`}
+              aria-label="View the component-side photograph at full size"
+            >
+              <img
+                src={`${images}/board-front.jpg`}
+                alt="Component side of the assembled DroneCAN Airspeed board with CAN and power connector"
+                width="1280"
+                height="960"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>Component side.</figcaption>
+          </figure>
+          <figure class="board-photo">
+            <a
+              href={`${images}/board-back.jpg`}
+              aria-label="View the sensor-side photograph at full size"
+            >
+              <img
+                src={`${images}/board-back.jpg`}
+                alt="Back of the assembled PCB with a two-port pressure sensor and labelled SWD pads"
+                width="1280"
+                height="960"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>Pressure sensor side.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="resources-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="technical-label">Available project files</p>
+          <h2 id="resources-title">Explore, build and configure.</h2>
+          <p>
+            Firmware, an editable hardware project and setup documentation are
+            available. Choose versions on Downloads and follow the guide for the
+            sensor fitted to your module.
+          </p>
+        </div>
+        <div class="resource-grid">
+          <article class="callout resource-card">
+            <h3>Firmware</h3>
+            <p>
+              An application image that reads the supported pressure sensor and
+              publishes indicated airspeed over DroneCAN. Downloads identifies
+              the compatible hardware and sensor for each image.
+            </p>
+            <a class="text-link" href="/downloads/#dronecan-airspeed">
+              Choose firmware →
+            </a>
+          </article>
+          <article class="callout resource-card">
+            <h3>Hardware project</h3>
+            <p>
+              The schematic and PCB layout are editable in EasyEDA Pro. Use the
+              project to inspect the design or adapt it for a compatible sensor
+              and matching firmware.
+            </p>
+            <a class="text-link" href="/downloads/#dronecan-airspeed">
+              Get the design project →
+            </a>
+          </article>
+          <article class="callout resource-card">
+            <h3>Setup guide</h3>
+            <p>
+              Wiring, firmware installation, configuration and zero calibration,
+              with bench checks and troubleshooting. Advanced instructions cover
+              first programming of an unprogrammed board.
+            </p>
+            <a class="text-link" href="/docs/dronecan-airspeed/">
+              Read the setup guide →
+            </a>
+          </article>
+        </div>
+        <div class="development-note">
+          <h3>Development status</h3>
+          <p>
+            The module remains in development. Validated measurement accuracy,
+            environmental limits and flight-test results are not published here.
+            No certification or flight approval is claimed.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .development-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .development-status .status {
+    font-size: 0.875rem;
+  }
+
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  figure img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .measurement,
+  .specifications {
+    align-items: start;
+  }
+
+  .muted,
+  dd {
+    color: var(--muted);
+  }
+
+  .muted a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .spec-list {
+    margin: 0;
+  }
+
+  .spec-list > div {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .board-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 28px;
+  }
+
+  .speed-comparison h3,
+  .resource-card h3,
+  .development-note h3 {
+    margin-top: 0;
+  }
+
+  .speed-comparison dl {
+    margin: 0;
+  }
+
+  .speed-comparison dl > div + div {
+    margin-top: 24px;
+  }
+
+  .speed-comparison dt {
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .connection-path {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .connection-path li {
+    position: relative;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .connection-path li + li::before {
+    content: '→';
+    position: absolute;
+    right: calc(100% + 6px);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--blue);
+  }
+
+  .connection-path strong,
+  .connection-path span {
+    display: block;
+  }
+
+  .connection-path strong {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .connection-path span {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .resource-card p {
+    color: var(--muted);
+  }
+
+  .resource-card a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+  }
+
+  .development-note {
+    margin-top: 40px;
+    max-width: 670px;
+  }
+
+  .development-note p {
+    color: var(--muted);
+  }
+
+  @media (max-width: 1050px) {
+    .connection-path {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .connection-path li + li::before {
+      content: '↓';
+      right: auto;
+      left: 50%;
+      top: -25px;
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .board-gallery,
+    .resource-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .spec-list > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>

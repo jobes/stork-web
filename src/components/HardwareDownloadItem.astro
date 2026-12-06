@@ -1,0 +1,212 @@
+---
+import {
+  getDownloadSelections,
+  type HardwareDownloadItem,
+} from '../data/hardware-downloads';
+
+interface Props {
+  item: HardwareDownloadItem;
+  moduleName: string;
+  showHardwareRevisions?: boolean;
+}
+
+const { item, moduleName, showHardwareRevisions = false } = Astro.props;
+const selections = getDownloadSelections(item);
+const sharedDescription =
+  selections.length > 0 &&
+  selections.every(
+    ({ selected }) =>
+      selected.description === selections[0].selected.description,
+  )
+    ? selections[0].selected.description
+    : undefined;
+---
+
+{selections.length > 0 && (
+  <div class="download-item">
+    <div class="item-copy">
+      <h4>{item.name}</h4>
+      {(sharedDescription || item.targetDevice) && (
+        <p>
+          {sharedDescription}
+          {item.targetDevice && <> For {item.targetDevice}.</>}
+        </p>
+      )}
+    </div>
+    <div class="version-options">
+      {selections.map(
+        ({ hardwareRevision, selected, alternatives, recommended }) => (
+          <div class="revision-options">
+            <div class="version-row">
+              <div class="version-label">
+                <span class="version-line">
+                  <span class="muted">
+                    {item.kind === 'firmware' ? 'FW' : 'HW'}
+                  </span>
+                  <span>{selected.version}</span>
+                </span>
+                {item.kind === 'firmware' && (
+                  <span class="version-line">
+                    <span class="muted">HW</span>
+                    <span>{hardwareRevision}</span>
+                  </span>
+                )}
+                {item.kind === 'design' &&
+                  showHardwareRevisions &&
+                  hardwareRevision !== selected.version && (
+                    <span class="version-line">
+                      <span class="muted">For HW</span>
+                      <span>{hardwareRevision}</span>
+                    </span>
+                  )}
+                {recommended && <span class="recommended">Recommended</span>}
+              </div>
+              <a
+                class="download-link"
+                href={selected.url}
+                aria-label={`${moduleName}: download ${item.name}, ${item.kind === 'firmware' ? 'FW' : 'HW'} ${selected.version} for HW ${hardwareRevision}`}
+              >
+                Download
+              </a>
+            </div>
+            {!sharedDescription && (
+              <p class="release-description">{selected.description}</p>
+            )}
+            {alternatives.length > 0 && (
+              <details class="other-versions">
+                <summary>
+                  Older versions for HW {hardwareRevision} (
+                  {alternatives.length})
+                </summary>
+                <ul>
+                  {alternatives.map((version) => (
+                    <li>
+                      <div class="release-copy">
+                        <span class="version-line">
+                          <span class="muted">
+                            {item.kind === 'firmware' ? 'FW' : 'HW'}
+                          </span>
+                          <span>{version.version}</span>
+                        </span>
+                        <p class="release-description">{version.description}</p>
+                      </div>
+                      <a
+                        class="download-link"
+                        href={version.url}
+                        aria-label={`${moduleName}: download ${item.name}, ${item.kind === 'firmware' ? 'FW' : 'HW'} ${version.version} for HW ${hardwareRevision}`}
+                      >
+                        Download
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        ),
+      )}
+    </div>
+  </div>
+)}
+
+<style>
+  .download-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+    gap: 12px 24px;
+    align-items: start;
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .item-copy {
+    min-width: 0;
+    padding-top: 7px;
+  }
+  h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .item-copy p,
+  .release-description {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .release-copy {
+    min-width: 0;
+  }
+  .version-options {
+    min-width: 0;
+  }
+  .revision-options + .revision-options {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .version-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .version-label {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+    font-size: 0.9375rem;
+  }
+  .version-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .recommended {
+    color: var(--blue);
+    font-size: 0.875rem;
+  }
+  .download-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: end;
+    min-height: 44px;
+    color: var(--blue);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding-block: 10px;
+    color: var(--blue);
+    font-size: 0.875rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 760px) {
+    .download-item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+    .item-copy {
+      padding-top: 0;
+    }
+  }
+</style>

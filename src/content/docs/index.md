@@ -71,6 +71,7 @@ Find the instructions for the task you want to complete. Use **Search** at the t
 - [Inspect and configure DroneCAN instruments](/docs/instrument-management/) — read node health and edit supported parameters.
 - [Update firmware on a compatible instrument](/docs/firmware-updates/) — transfer an image and verify the node afterwards.
 - [Hardware architecture](/docs/hardware-architecture/) — understand the proposed ecosystem and its development status.
+- [DroneCAN Airspeed setup](/docs/dronecan-airspeed/) — connect the module, install firmware and calibrate the airspeed sensor.
 
 ## Project
 

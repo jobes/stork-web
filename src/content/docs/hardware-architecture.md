@@ -2,12 +2,12 @@
 title: 'Hardware architecture'
 description: 'Explore the proposed STORK hardware architecture: STM32 sensor modules, DroneCAN networking and a DroneCAN Gateway under development.'
 order: 4
-reviewedAt: '2026-11-30'
+reviewedAt: '2026-12-06'
 ---
 
 The proposed ecosystem would use STM32-based sensor modules on DroneCAN, with a bus for data and module power and a gateway to the STORK app over Wi-Fi or USB.
 
-**Development status:** Airspeed, DroneCAN Gateway and DroneCAN Bridge are in development; all other modules are planned. All roles below are proposed. Build-ready packages, verified revisions and module test reports are not published here; development status does not establish prototype validation.
+The hardware ecosystem is under development. See the module statuses below and the [hardware catalog](/hardware/) for individual devices. Published firmware and editable hardware projects are listed on the [Downloads page](/downloads/). Available development files do not mean that a module is ready for installation.
 
 ## Proposed data and power paths
 
@@ -45,7 +45,9 @@ STORK_HARDWARE_STATUS
 
 ### Airspeed
 
-**Proposed role:** Reports indicated airspeed from differential pressure over DroneCAN.
+Measures the pressure difference between the pitot and static ports and reports indicated airspeed over DroneCAN.
+
+See the [module overview](/hardware/dronecan-airspeed/) for the board and main specifications, or the [setup and calibration guide](/docs/dronecan-airspeed/) for sensor compatibility, wiring and configuration.
 
 **Needs validation:** Measurement range, low-speed accuracy and calibration.
 
@@ -95,6 +97,6 @@ Before a module can be listed as build-ready, it needs:
 - Published test results and operating limitations.
 - Corresponding design files and firmware.
 
-These materials are not yet published here. No release date is committed.
+Development files and setup instructions alone do not establish a validated release. No release date is committed.
 
 See the [development roadmap](/docs/roadmap/) for the project overview and [contributing guide](/docs/contributing/) to help review the concepts and documentation.

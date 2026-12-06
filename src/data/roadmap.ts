@@ -14,7 +14,7 @@ export type RoadmapItem = {
   description: string;
   source: string;
 };
-export const roadmapUpdatedAt = '2026-11-29';
+export const roadmapUpdatedAt = '2026-12-04';
 
 // Hardware status and descriptions come from the catalog, not a second list.
 export const roadmap: RoadmapItem[] = [

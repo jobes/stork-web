@@ -1,6 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import HardwareDownload from '../../components/HardwareDownload.astro';
+import { modules } from '../../data/hardware';
+import { hardwareDownloads } from '../../data/hardware-downloads';
+
+const availableDownloads = modules
+  .flatMap((module) => {
+    const entry = hardwareDownloads.find((item) => item.moduleId === module.id);
+    return entry?.items.some((item) => item.versions.length > 0)
+      ? [{ module, entry }]
+      : [];
+  })
+  .sort((a, b) =>
+    (a.entry.title ?? a.module.name).localeCompare(
+      b.entry.title ?? b.module.name,
+      'en',
+      { numeric: true },
+    ),
+  );
 ---
 
 <BaseLayout
@@ -15,20 +33,88 @@ import PageHero from '../../components/PageHero.astro';
         <span>source code.</span>
       </Fragment>
       <Fragment slot="description">
-        The STORK app is not yet available for public download. Until official
-        downloads are available, explore the app and firmware source on GitHub.
+        Download published firmware and editable hardware design projects, or
+        explore the STORK source code. Choose files for your hardware revision
+        and follow the setup guide for each device.
       </Fragment>
       <Fragment slot="actions">
-        <a class="quiet-link" href="/docs/getting-started/">
-          Getting started
+        <a class="flight-button" href="#hardware-downloads">
+          Hardware downloads
         </a>
-        <a class="quiet-link" href="/docs/roadmap/">
-          View roadmap
+        <a class="quiet-link" href="#source-code">
+          Source code
         </a>
       </Fragment>
     </PageHero>
 
-    <section class="container sources" aria-labelledby="sources-title">
+    <section
+      id="app-downloads"
+      class="container app-downloads"
+      aria-labelledby="app-downloads-title"
+    >
+      <div>
+        <h2 id="app-downloads-title">STORK app</h2>
+        <p class="section-intro">
+          The app is not yet available for public download. Explore the
+          <a
+            class="text-link"
+            href="https://github.com/jobes/stork"
+            target="_blank"
+            rel="noopener"
+          >
+            app source on GitHub
+          </a>
+          for the current implementation and build instructions.
+        </p>
+      </div>
+      <a class="quiet-link" href="/docs/getting-started/">
+        Getting started
+      </a>
+    </section>
+
+    <section
+      id="hardware-downloads"
+      class="container hardware-downloads"
+      aria-labelledby="hardware-downloads-title"
+    >
+      <h2 id="hardware-downloads-title">Hardware downloads</h2>
+      <p class="section-intro">
+        Download firmware and hardware design projects. Hardware projects can
+        be edited in EasyEDA Pro. See the{' '}
+        <a class="text-link" href="/hardware/">
+          hardware catalog
+        </a>{' '}
+        for all modules and development plans.
+      </p>
+      {availableDownloads.length > 1 && (
+        <nav class="device-navigation" aria-label="Choose a hardware device">
+          {availableDownloads.map(({ module, entry }) => (
+            <a href={`#${entry.anchor}`}>{entry.title ?? module.name}</a>
+          ))}
+        </nav>
+      )}
+      <div class="hardware-download-list">
+        {availableDownloads.map(({ module, entry }) => (
+          <HardwareDownload module={module} entry={entry} />
+        ))}
+        {availableDownloads.length === 0 && (
+          <p>No hardware downloads are currently published.</p>
+        )}
+      </div>
+      <p class="download-licenses">
+        See{' '}
+        <a class="text-link" href="/docs/licensing/">
+          licensing &amp; third-party notices
+        </a>
+        for the terms covering firmware and design files.
+      </p>
+    </section>
+
+    <section
+      id="source-code"
+      class="container sources"
+      aria-labelledby="sources-title"
+    >
       <h2 id="sources-title">Source code</h2>
       <p class="section-intro">
         Explore the two main repositories. See each repository for setup and
@@ -70,21 +156,6 @@ import PageHero from '../../components/PageHero.astro';
       </div>
     </section>
 
-    <section class="container hardware-files" aria-labelledby="hardware-title">
-      <div>
-        <p class="technical-label">Design packages not yet released</p>
-        <h2 id="hardware-title">Hardware design files</h2>
-        <p class="section-intro">
-          Schematics, PCB designs and manufacturing packages are separate from
-          firmware source. Published design packages will be linked here when
-          available.
-        </p>
-      </div>
-      <a class="quiet-link" href="/docs/hardware-architecture/">
-        Hardware documentation
-      </a>
-    </section>
-
     <section class="container development-tools" aria-labelledby="tools-title">
       <h2 id="tools-title">Development tools &amp; data generation</h2>
       <p class="section-intro">
@@ -117,23 +188,6 @@ import PageHero from '../../components/PageHero.astro';
 </BaseLayout>
 
 <style>
-  .downloads-page :global(.heading-hero) {
-    padding-block: 48px 36px;
-  }
-
-  .downloads-page :global(.heading-copy) {
-    padding-top: 0;
-  }
-
-  .downloads-page :global(.heading-description) {
-    max-width: 560px;
-  }
-
-  .downloads-page :global(.heading-actions) {
-    flex-direction: row;
-    align-items: center;
-  }
-
   .downloads-page h2 {
     margin: 0 0 12px;
     font-size: clamp(1.5rem, 3vw, 2rem);
@@ -188,21 +242,58 @@ import PageHero from '../../components/PageHero.astro';
     margin-top: auto;
   }
 
-  .hardware-files {
+  .app-downloads {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    padding-block: 20px 32px;
+  }
+
+  .app-downloads .quiet-link {
+    flex-shrink: 0;
+  }
+
+  .hardware-downloads {
     padding-block: 32px;
     border-block: 1px solid var(--line);
+    scroll-margin-top: 110px;
   }
 
-  .hardware-files .technical-label {
-    margin: 0 0 12px;
+  .hardware-download-list {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
   }
 
-  .hardware-files .quiet-link {
-    flex-shrink: 0;
+  .device-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 16px;
+  }
+
+  .device-navigation a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: 1px solid var(--line);
+    color: var(--blue);
+    font-size: 0.9375rem;
+  }
+
+  .device-navigation a:hover {
+    border-color: var(--blue);
+  }
+
+  .download-licenses {
+    color: var(--muted);
+    margin: 20px 0 0;
+    font-size: 0.875rem;
+  }
+
+  .sources {
+    scroll-margin-top: 110px;
   }
 
   .development-tools {
@@ -237,10 +328,6 @@ import PageHero from '../../components/PageHero.astro';
   }
 
   @media (max-width: 760px) {
-    .downloads-page :global(.heading-hero) {
-      padding-block: 30px 24px;
-    }
-
     .source-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
@@ -254,7 +341,7 @@ import PageHero from '../../components/PageHero.astro';
       width: 100%;
     }
 
-    .hardware-files {
+    .app-downloads {
       flex-direction: column;
       align-items: start;
       gap: 16px;
