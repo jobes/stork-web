@@ -2,7 +2,7 @@
 title: 'Documentation'
 description: 'Find STORK usage guides by task: first setup, maps, routes, weather, instruments, flight records and connected equipment.'
 order: 0
-reviewedAt: '2026-11-29'
+reviewedAt: '2026-12-10'
 prev: false
 ---
 
@@ -70,6 +70,12 @@ Find the instructions for the task you want to complete. Use **Search** at the t
 - [Control a compatible VHF radio](/docs/vhf-radio/) — tune channels, manage favourites and adjust supported audio controls.
 - [Inspect and configure DroneCAN instruments](/docs/instrument-management/) — read node health and edit supported parameters.
 - [Update firmware on a compatible instrument](/docs/firmware-updates/) — transfer an image and verify the node afterwards.
+- [Inspect the DroneCAN connection](/docs/dronecan-tools/) — open the tools and interpret local UDP counters.
+- [Send DroneCAN test messages](/docs/dronecan-generator/) — manage one-shot and repeating broadcasts for ground testing.
+- [Plot received DroneCAN telemetry](/docs/dronecan-graphs/) — compare numeric values with independent ranges.
+- [Inspect received DroneCAN messages](/docs/dronecan-messages/) — filter transfers and inspect decoded fields or raw bytes.
+- [Manage files on a DroneCAN node](/docs/dronecan-files/) — edit, export, upload and verify supported device files.
+
 - [Hardware architecture](/docs/hardware-architecture/) — understand the proposed ecosystem and its development status.
 - [DroneCAN Airspeed setup](/docs/dronecan-airspeed/) — connect the module, install firmware and calibrate the airspeed sensor.
 

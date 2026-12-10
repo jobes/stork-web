@@ -53,7 +53,7 @@ export default function remarkRoadmap() {
     );
     if (marker === -1) return;
     const sections: [RoadmapStatus, string][] = [
-      ['implemented', 'Implemented in the app source'],
+      ['implemented', 'Implemented app features'],
       ['released', 'Released hardware'],
       ['in-development', 'In development'],
       ['planned', 'Planned'],

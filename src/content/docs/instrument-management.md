@@ -2,7 +2,7 @@
 title: 'Inspect and configure DroneCAN instruments'
 description: 'Check node health and transport counters, edit supported parameters and store node configuration.'
 order: 26
-reviewedAt: '2026-11-29'
+reviewedAt: '2026-12-10'
 ---
 
 First establish a [gateway connection](/docs/gateway-connection/). Available actions depend on each node's implemented DroneCAN services. Perform configuration and restart operations on the ground.
@@ -43,6 +43,12 @@ The registry is live session data and clears on a link reset. A protocol certifi
     <figcaption>Available versions and actions for the synthetic DroneCAN node. The Configuration control is visible below Transport stats.</figcaption>
   </figure>
 </div>
+
+## Open device files or network tools
+
+Choose **Files** in node details to browse and edit supported device files; see [Manage files on a DroneCAN node](/docs/dronecan-files/). Text, hex and NPY edits remain local until explicitly uploaded.
+
+For connection counters, received-message graphs, a passive log or test broadcasts, return to **Instruments and connection → Open DroneCAN tools**. The [tools workspace](/docs/dronecan-tools/) does not duplicate the instrument table or node configuration.
 
 ## Read and change parameters
 

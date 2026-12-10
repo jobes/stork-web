@@ -71,6 +71,7 @@ Generated output, dependencies, and the npm lockfile are excluded.
 
 - Public pages: `src/pages/`
 - Documentation: `src/content/docs/*.md` (Starlight content collection)
+- DroneCAN reference images: `tools/docs-screenshots/dronecan-manifest.json` records the source commit, original golden paths, dimensions and hashes of the lossless WebP assets in `public/assets/dronecan/`. These are rendered Flutter interfaces with simulated data.
 - App feature catalog: `src/data/app-features.ts` (implementation summaries and source documentation links)
 - Hardware registry: `src/data/hardware.ts`
 - Roadmap registry: `src/data/roadmap.ts`

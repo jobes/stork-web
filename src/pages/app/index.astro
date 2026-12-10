@@ -14,6 +14,7 @@ const [
   radio,
   instruments,
   logging,
+  dronecan,
 ] = appFeatures;
 ---
 
@@ -344,6 +345,34 @@ const [
           <p class="app-media-caption">
             Flight-recording workflow · Schematic illustration
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="app-story app-story-compact"
+      id="dronecan"
+      aria-labelledby="dronecan-heading"
+    >
+      <div class="container">
+        <FeatureCopy feature={dronecan} headingId="dronecan-heading" />
+        <div class="app-dronecan-gallery">
+          <AppScreenshot
+            light="/assets/dronecan/graphs-light.webp"
+            dark="/assets/dronecan/graphs-dark.webp"
+            alt="STORK DroneCAN graph with simulated RPM and cylinder temperature curves"
+            width={1280}
+            height={800}
+            caption="Rendered app interface · Simulated received telemetry"
+          />
+          <AppScreenshot
+            light="/assets/dronecan/files-npy-light.webp"
+            dark="/assets/dronecan/files-npy-dark.webp"
+            alt="STORK DroneCAN file browser and NPY editor with a sample lookup table"
+            width={1280}
+            height={800}
+            caption="Rendered app interface · Synthetic node and sample file"
+          />
         </div>
       </div>
     </section>

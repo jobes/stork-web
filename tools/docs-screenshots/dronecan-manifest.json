@@ -1,0 +1,120 @@
+{
+  "sourceCommit": "cbbcdf6ff1eae63585da5b543705317424ff25df",
+  "reviewedAt": "2026-12-10",
+  "capture": "Rendered Flutter app interface with deterministic simulated data; not device screenshots. English reference images, visually reviewed for personal data.",
+  "conversion": "Lossless WebP; original dimensions and pixels retained.",
+  "images": [
+    {
+      "file": "public/assets/dronecan/overview-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_overview_phone_portrait_en_light.png",
+      "width": 412,
+      "height": 892,
+      "sha256": "61be0da21f1fdf5e4244b308ad38bf23b6e8f8ee0f69bcdc63b9c0a352a53ccf"
+    },
+    {
+      "file": "public/assets/dronecan/overview-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_overview_phone_portrait_en_dark.png",
+      "width": 412,
+      "height": 892,
+      "sha256": "0dc57dd17f3a619d0c5bbc4bc32857605b638804fa1f612c8e93a746131dddc8"
+    },
+    {
+      "file": "public/assets/dronecan/generator-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_generator_multiple_phone_portrait_en_light.png",
+      "width": 412,
+      "height": 892,
+      "sha256": "ddd82ed38c965867f96b1e179b919990a883c573c71fb4f94582892b6c8b23f0"
+    },
+    {
+      "file": "public/assets/dronecan/generator-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_generator_multiple_phone_portrait_en_dark.png",
+      "width": 412,
+      "height": 892,
+      "sha256": "91744b60651f5811faab60ee5d8a32a0928bcc1fd2eca9d0cb485ff85c79ba3d"
+    },
+    {
+      "file": "public/assets/dronecan/graphs-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_graphs_tablet_landscape_en_light.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "3622e7d467457d788b8f379c1540f147236f2c4b15231fff04847c6ea21c485f"
+    },
+    {
+      "file": "public/assets/dronecan/graphs-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_graphs_tablet_landscape_en_dark.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "27a2d01653a27c8e7dcbc5c132ebd4efcaa6312504251ba0c78c309eb4b17a3d"
+    },
+    {
+      "file": "public/assets/dronecan/messages-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_messages_tablet_landscape_en_light.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "88b84ba90142c1fe14fbde0fd69edcf833137ffe00ed7ffc5d3cbc7d5dfd5c8e"
+    },
+    {
+      "file": "public/assets/dronecan/messages-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_messages_tablet_landscape_en_dark.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "0bbd331c9c9acfb2beebe7f9b6e22f3c7cc49f99fd5328e0c82c207f3cd04d61"
+    },
+    {
+      "file": "public/assets/dronecan/message-detail-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_messages_detail_phone_portrait_en_light.png",
+      "width": 412,
+      "height": 892,
+      "sha256": "9c5f288ab1f14069ac1f081d93f3cd898414c60875738cc2242868dfebffd75b"
+    },
+    {
+      "file": "public/assets/dronecan/message-detail-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_messages_detail_phone_portrait_en_dark.png",
+      "width": 412,
+      "height": 892,
+      "sha256": "3b7cf18bec0ac4d37169316aeeba2a881588e4e2655aab7996b08f60e1a80b1b"
+    },
+    {
+      "file": "public/assets/dronecan/files-text-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_file_text_tablet_landscape_en_light.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "c52b178c8a5e2233a2d987cfcf4578dfaecaf3b1f852cd8083e65332a0b6328d"
+    },
+    {
+      "file": "public/assets/dronecan/files-text-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_file_text_tablet_landscape_en_dark.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "69d3c83c28c2a9f8babc29626170d590adabef61f61acf1a69c472839a23d682"
+    },
+    {
+      "file": "public/assets/dronecan/files-hex-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_file_hex_tablet_landscape_en_light.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "d51e65ad78183661c2215c7884d971cac897d109529c33e94211670db5e68e85"
+    },
+    {
+      "file": "public/assets/dronecan/files-hex-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_file_hex_tablet_landscape_en_dark.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "49b0430b5cd1dee44cc2f8749fb9d3783b91774ede4faeae3a4215680b871b0b"
+    },
+    {
+      "file": "public/assets/dronecan/files-npy-light.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_file_npy_tablet_landscape_en_light.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "f5a8beb59e4e6dfca792efdd4780e0c864e69662011384cf09f4ba3f28e031e6"
+    },
+    {
+      "file": "public/assets/dronecan/files-npy-dark.webp",
+      "source": "https://github.com/jobes/stork/blob/cbbcdf6ff1eae63585da5b543705317424ff25df/test/visual/goldens/dronecan_file_npy_tablet_landscape_en_dark.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "550f4eeeca9d3ad178de18508ec21c7788c94cdc87a5c825b26a7d7a6d3f5c8e"
+    }
+  ]
+}

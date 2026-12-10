@@ -1,4 +1,5 @@
 // Source capabilities verified against jobes/stork at 46f49e4 on 2026-11-29.
+// DroneCAN tools verified at cbbcdf6 on 2026-12-10.
 // Keep requirements alongside benefits; do not imply a published binary release.
 type DataTopic =
   'maps' | 'aeronautical' | 'activity' | 'weather' | 'radar' | 'traffic';
@@ -196,6 +197,28 @@ export const appFeatures: AppFeature[] = [
       'Stored on your device. Background recording depends on system permissions.',
     href: '/docs/flight-recording/',
     link: 'Flight records & GPX',
+    dataTopics: [],
+  },
+  {
+    id: 'dronecan',
+    label: 'DroneCAN tools',
+    title: 'Inspect, configure and test your DroneCAN network.',
+    description:
+      'Check connection diagnostics, plot received telemetry, inspect message traffic, send test broadcasts and manage files on compatible nodes.',
+    details: [
+      {
+        title: 'Understand the connection',
+        text: 'Inspect local UDP counters, received messages and numeric telemetry graphs.',
+      },
+      {
+        title: 'Work with compatible nodes',
+        text: 'Use test broadcasts for ground testing and edit device files in text, hex or NPY views.',
+      },
+    ],
+    requirement:
+      'Requires a connected compatible gateway. Available device actions depend on supported node services. Test broadcasts use the real CAN bus.',
+    href: '/docs/dronecan-tools/',
+    link: 'DroneCAN tools guide',
     dataTopics: [],
   },
 ];

@@ -14,7 +14,7 @@ export type RoadmapItem = {
   description: string;
   source: string;
 };
-export const roadmapUpdatedAt = '2026-12-04';
+export const roadmapUpdatedAt = '2026-12-10';
 
 // Hardware status and descriptions come from the catalog, not a second list.
 export const roadmap: RoadmapItem[] = [
@@ -48,6 +48,14 @@ export const roadmap: RoadmapItem[] = [
     description:
       'App-side support; compatible equipment and a gateway are required.',
     source: '/docs/features/#connected-instrument-management',
+  },
+  {
+    id: 'dronecan-tools',
+    title: 'DroneCAN diagnostics and device tools',
+    status: 'implemented',
+    description:
+      'Connection diagnostics, received-message graphs and logs, test broadcasts and files on compatible nodes.',
+    source: '/docs/dronecan-tools/',
   },
   {
     id: 'weather',

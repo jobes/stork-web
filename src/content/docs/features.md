@@ -2,7 +2,7 @@
 title: 'All app features'
 description: 'Find a step-by-step guide for each STORK workflow, from offline maps and routes to instruments, flight records and connected equipment.'
 order: 3
-reviewedAt: '2026-11-30'
+reviewedAt: '2026-12-10'
 ---
 
 Find a capability below and open its usage guide. New to STORK? Start with [Getting started](/docs/getting-started/) or the [visual app introduction](/app/).
@@ -72,6 +72,12 @@ Find a capability below and open its usage guide. New to STORK? Start with [Gett
 - **[Connect a DroneCAN gateway](/docs/gateway-connection/):** discover and select a Cannelloni UDP gateway and verify incoming data.
 - **[Inspect and configure DroneCAN instruments](/docs/instrument-management/):** check node health and versions, investigate communication and manage supported parameters.
 - **[Update firmware on a compatible instrument](/docs/firmware-updates/):** transfer a matching image and verify the restarted node.
+
+- [Inspect the DroneCAN connection](/docs/dronecan-tools/) — open the tools and interpret local UDP counters.
+- [Send DroneCAN test messages](/docs/dronecan-generator/) — manage one-shot and repeating broadcasts for ground testing.
+- [Plot received DroneCAN telemetry](/docs/dronecan-graphs/) — compare numeric values with independent ranges.
+- [Inspect received DroneCAN messages](/docs/dronecan-messages/) — filter transfers and inspect decoded fields or raw bytes.
+- [Manage files on a DroneCAN node](/docs/dronecan-files/) — edit, export, upload and verify supported device files.
 
 **Node services depend on the equipment.** See [Hardware architecture](/docs/hardware-architecture/) for development status and validation requirements.
 

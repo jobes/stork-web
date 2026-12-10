@@ -2,7 +2,7 @@
 title: 'Connect a DroneCAN gateway'
 description: 'Discover a Cannelloni UDP gateway, select it and check incoming instrument data.'
 order: 25
-reviewedAt: '2026-11-29'
+reviewedAt: '2026-12-10'
 ---
 
 The app connects to compatible DroneCAN instruments through a Cannelloni UDP gateway. Follow the specific hardware's wiring, power and network instructions; app protocol support alone does not establish a module's availability or compatibility.
@@ -33,6 +33,10 @@ The gateway selection is retained, and the app attempts to reconnect after inter
     <figcaption>Local mock gateway and synthetic node identity. This is a simulated equipment connection.</figcaption>
   </figure>
 </div>
+
+## Open connection diagnostics
+
+While the gateway is connected, choose **Open DroneCAN tools** on this settings page. **Overview** shows connection identity, local UDP packet/byte counters and socket errors; these are distinct from a node's transport statistics. See [Inspect the DroneCAN connection](/docs/dronecan-tools/). The other tabs provide a test-message generator, received telemetry graphs and a passive message log.
 
 ## If no gateway or readings appear
 

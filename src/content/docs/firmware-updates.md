@@ -2,7 +2,7 @@
 title: 'Update firmware on a compatible instrument'
 description: 'Select a matching firmware image, monitor its transfer and verify the node after restart.'
 order: 27
-reviewedAt: '2026-12-06'
+reviewedAt: '2026-12-10'
 ---
 
 Update only on the ground, using an image intended for the exact node hardware and bootloader. Obtain the image and recovery instructions from the relevant project or vendor. The app's update support does not establish that a particular firmware image or hardware product is available.
@@ -10,6 +10,8 @@ Update only on the ground, using an image intended for the exact node hardware a
 ## Prepare the update
 
 For STORK modules, find published firmware on the [Downloads page](/downloads/). Match the image to your hardware revision and connected equipment. Check the module's documentation for compatibility, bootloader requirements and recovery instructions. Initial installation on an unprogrammed board may require a separate procedure; follow the module's setup guide before using the update workflow below.
+
+**Back up device files before updating.** Firmware updates may erase files on the node. If the node supports file access, use [Manage files on a DroneCAN node](/docs/dronecan-files/) to export copies before starting, and follow its recovery guidance for restoring them.
 
 1. Read the node's update and recovery documentation and identify the correct `.bin` image.
 2. Save the image on the Android device. Maintain stable node and gateway power and a working CAN and network connection.
