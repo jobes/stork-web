@@ -121,8 +121,12 @@ img {
   color: var(--muted);
 }
 .desktop-nav a:hover,
-.desktop-nav a.active {
+.desktop-nav a[aria-current] {
   color: var(--blue);
+}
+:is(.desktop-nav, .mobile-nav) a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 .nav-actions {
   display: flex;
@@ -239,7 +243,7 @@ html.navigation-open {
   border-radius: 10px;
 }
 .mobile-nav a:hover,
-.mobile-nav a.active {
+.mobile-nav a[aria-current] {
   color: var(--blue);
   background: var(--primary-soft);
 }
@@ -306,6 +310,11 @@ html.navigation-open {
   }
   .desktop-nav {
     display: none;
+  }
+  .menu-toggle,
+  .mobile-nav-close {
+    width: 44px;
+    height: 44px;
   }
   .menu-toggle {
     display: block;

@@ -7,11 +7,12 @@ const links = [
   { href: '/hardware/', label: 'Hardware' },
   { href: '/docs/', label: 'Documentation' },
   { href: 'https://forum.stork-nav.app/', label: 'Community' },
-].map((link) => ({
-  ...link,
-  active: pathname.startsWith(link.href),
-  current: pathname === link.href ? ('page' as const) : undefined,
-}));
+].map((link) => {
+  let current: 'page' | 'location' | undefined;
+  if (pathname === link.href) current = 'page';
+  else if (pathname.startsWith(link.href)) current = 'location';
+  return { ...link, current };
+});
 ---
 
 <header class="site-header">
@@ -27,8 +28,8 @@ const links = [
     </button>
     <Brand />
     <nav aria-label="Main navigation" class="desktop-nav">
-      {links.map(({ href, label, active, current }) => (
-        <a href={href} class:list={{ active }} aria-current={current}>
+      {links.map(({ href, label, current }) => (
+        <a href={href} aria-current={current}>
           {label}
         </a>
       ))}
@@ -40,7 +41,9 @@ const links = [
         title="Toggle color theme"
         type="button"
       >
-        <span class="theme-icon">◐</span>
+        <span class="theme-icon" aria-hidden="true">
+          ◐
+        </span>
       </button>
     </div>
   </div>
@@ -71,8 +74,8 @@ const links = [
     </button>
   </div>
   <nav aria-label="Mobile navigation" class="mobile-nav">
-    {links.map(({ href, label, active, current }) => (
-      <a href={href} class:list={{ active }} aria-current={current}>
+    {links.map(({ href, label, current }) => (
+      <a href={href} aria-current={current}>
         {label}
       </a>
     ))}
@@ -82,7 +85,7 @@ const links = [
       <span class="theme-icon" aria-hidden="true">
         ◐
       </span>
-      <span>Switch color theme</span>
+      <span data-theme-label>Switch color theme</span>
     </button>
   </div>
 </dialog>

@@ -44,6 +44,19 @@ import DefaultSearch from '@astrojs/starlight/components/Search.astro';
 </script>
 
 <style>
+  @media (width < 50rem), (any-pointer: coarse) {
+    .stork-search :global(button[data-open-modal]) {
+      min-block-size: var(--sl-menu-button-size);
+    }
+  }
+
+  @media (width < 50rem) {
+    .stork-search :global(button[data-open-modal]) {
+      inline-size: var(--sl-menu-button-size);
+      justify-content: center;
+    }
+  }
+
   @media (min-width: 50rem) {
     .stork-search {
       position: relative;

@@ -41,9 +41,15 @@ h6,
   font-family: 'Roboto', var(--sl-font);
 }
 
-/* Fit the full brand artwork within the documentation header. */
 :root {
+  /* Fit the full brand artwork within the documentation header. */
   --sl-nav-height: 5rem;
+  --sl-menu-button-size: 44px;
+}
+
+starlight-menu-button button {
+  align-items: center;
+  justify-content: center;
 }
 
 .sl-markdown-content .docs-hardware-diagram {

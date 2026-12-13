@@ -1,8 +1,28 @@
 (() => {
   const root = document.documentElement;
-  document.querySelectorAll('.theme-toggle').forEach((b) =>
-    b.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const themeButtons = document.querySelectorAll('.theme-toggle');
+  const nextTheme = () => (root.dataset.theme === 'dark' ? 'light' : 'dark');
+  const syncThemeLabels = () => {
+    const label = `Switch to ${nextTheme()} theme`;
+    themeButtons.forEach((button) => {
+      const visibleLabel = button.querySelector('[data-theme-label]');
+      if (visibleLabel) {
+        visibleLabel.textContent = label;
+      } else {
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      }
+    });
+  };
+  syncThemeLabels();
+  new MutationObserver(syncThemeLabels).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
+  themeButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const next = nextTheme();
       root.dataset.theme = next;
       try {
         localStorage.setItem('starlight-theme', next);

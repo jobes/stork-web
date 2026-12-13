@@ -602,6 +602,17 @@
   font-size: 0.9375rem;
   text-underline-offset: 5px;
 }
+@media (max-width: 760px), (any-pointer: coarse) {
+  .app-section-nav {
+    row-gap: 8px;
+  }
+  .app-section-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 .app-map-context {
   padding-block: 60px;
   border-bottom: 1px solid var(--line);
