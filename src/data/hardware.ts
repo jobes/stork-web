@@ -54,7 +54,7 @@ export const modules: HardwareModule[] = [
     page: '/hardware/dronecan-airspeed/',
     image: {
       src: '/assets/hardware/dronecan-airspeed/board-front.jpg',
-      alt: 'Assembled DroneCAN Airspeed PCB1 with CAN connector and STM32 microcontroller',
+      alt: 'Assembled DroneCAN Airspeed board with CAN connector and STM32 microcontroller',
       width: 1280,
       height: 960,
     },
@@ -91,9 +91,17 @@ export const modules: HardwareModule[] = [
   },
   {
     id: 'dronecan-bridge',
-    documentation: '/docs/hardware-architecture/#dronecan-bridge',
+    documentation: '/docs/dronecan-bridge/',
+    page: '/hardware/dronecan-bridge/',
+    image: {
+      src: '/assets/hardware/dronecan-bridge/board-bottom.jpg',
+      alt: 'DroneCAN Bridge bottom side with terminal blocks and DIP switches',
+      width: 1280,
+      height: 960,
+    },
     name: 'DroneCAN Bridge',
-    summary: 'Connects other devices and networks to DroneCAN.',
+    summary:
+      'A hardware platform for device-specific DroneCAN interfaces. RDAC VD Emulator firmware and configuration tables are available; RDAC VD Receiver and KRT2 Radio firmware are in preparation.',
     status: 'in-development',
     protocol: 'DroneCAN',
   },

@@ -1,4 +1,5 @@
 import { modules } from './hardware';
+import { firmwareVariants } from './firmware';
 
 export type RoadmapStatus =
   | 'implemented'
@@ -14,7 +15,7 @@ export type RoadmapItem = {
   description: string;
   source: string;
 };
-export const roadmapUpdatedAt = '2026-12-10';
+export const roadmapUpdatedAt = '2026-12-11';
 
 // Hardware status and descriptions come from the catalog, not a second list.
 export const roadmap: RoadmapItem[] = [
@@ -71,6 +72,13 @@ export const roadmap: RoadmapItem[] = [
     status: module.status,
     description: module.summary,
     source: module.documentation ?? '/hardware/',
+  })),
+  ...firmwareVariants.map((variant): RoadmapItem => ({
+    id: variant.id,
+    title: variant.name,
+    status: variant.status === 'available' ? 'implemented' : 'in-development',
+    description: `${variant.summary} ${variant.status === 'available' ? 'Development files are available; hardware validation remains separate.' : 'In preparation.'}`,
+    source: variant.documentation ?? `/hardware/dronecan-bridge/#${variant.id}`,
   })),
   {
     id: 'hardware-release',

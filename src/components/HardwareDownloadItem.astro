@@ -1,4 +1,5 @@
 ---
+import ConfigurationFiles from './ConfigurationFiles.astro';
 import {
   getDownloadSelections,
   type HardwareDownloadItem,
@@ -12,6 +13,9 @@ interface Props {
 
 const { item, moduleName, showHardwareRevisions = false } = Astro.props;
 const selections = getDownloadSelections(item);
+const configurationVersions = item.versions.filter(
+  (version) => version.configurationFiles?.length,
+);
 const sharedDescription =
   selections.length > 0 &&
   selections.every(
@@ -32,6 +36,19 @@ const sharedDescription =
           {item.targetDevice && <> For {item.targetDevice}.</>}
         </p>
       )}
+      {configurationVersions.map((version) => (
+        <div class="configuration-release">
+          {configurationVersions.length > 1 && (
+            <p>
+              FW {version.version} · HW {version.hardwareRevisions.join(', ')}
+            </p>
+          )}
+          <ConfigurationFiles
+            version={version}
+            documentation={item.documentation}
+          />
+        </div>
+      ))}
     </div>
     <div class="version-options">
       {selections.map(

@@ -2,7 +2,7 @@
 title: 'Hardware architecture'
 description: 'Explore the proposed STORK hardware architecture: STM32 sensor modules, DroneCAN networking and a DroneCAN Gateway under development.'
 order: 4
-reviewedAt: '2026-12-06'
+reviewedAt: '2026-12-11'
 ---
 
 The proposed ecosystem would use STM32-based sensor modules on DroneCAN, with a bus for data and module power and a gateway to the STORK app over Wi-Fi or USB.
@@ -69,9 +69,11 @@ See the [module overview](/hardware/dronecan-airspeed/) for the board and main s
 
 ### DroneCAN Bridge
 
-**Proposed role:** Connects other devices and networks to DroneCAN; the Gateway connects that network to the app.
+A shared hardware platform with an isolated DroneCAN connection, a second CAN interface, two RS-232 channels, RS-485, four conditioned digital inputs and six open-drain outputs. The installed firmware determines its function.
 
-**To define:** Supported devices, networks and electrical interfaces.
+RDAC VD Emulator firmware and its configuration tables are available. RDAC VD Receiver and KRT2 Radio firmware are in preparation. Hardware remains **in development**.
+
+See the [Bridge overview and firmware options](/hardware/dronecan-bridge/), [hardware setup guide](/docs/dronecan-bridge/) and [RDAC VD Emulator setup](/docs/rdac-vd-emulator/).
 
 ### ADS-L Radio
 

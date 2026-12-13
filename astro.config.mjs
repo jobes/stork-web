@@ -95,6 +95,8 @@ export default defineConfig({
             'docs/dronecan-files',
             'docs/hardware-architecture',
             'docs/dronecan-airspeed',
+            'docs/dronecan-bridge',
+            'docs/rdac-vd-emulator',
           ],
         },
         {

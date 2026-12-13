@@ -2,6 +2,12 @@ export type GitHubDownloadUrl =
   | `https://github.com/${string}`
   | `https://raw.githubusercontent.com/${string}`;
 
+export type FirmwareAttachment = Readonly<{
+  name: string;
+  description: string;
+  url: GitHubDownloadUrl;
+}>;
+
 export type HardwareDownloadVersion = Readonly<{
   version: string;
   url: GitHubDownloadUrl;
@@ -9,6 +15,7 @@ export type HardwareDownloadVersion = Readonly<{
   description: string;
   // Set explicitly after project review; never infer a recommendation from version order.
   recommendedFor?: readonly string[];
+  configurationFiles?: readonly FirmwareAttachment[];
 }>;
 
 export type HardwareDownloadItem = {
@@ -17,6 +24,7 @@ export type HardwareDownloadItem = {
   name: string;
   // User-facing equipment name for a firmware variant.
   targetDevice?: string;
+  documentation?: string;
   // Newest version first. Each firmware variant and design has its own history.
   versions: HardwareDownloadVersion[];
 };
@@ -116,6 +124,70 @@ export const hardwareDownloads: HardwareDownloadEntry[] = [
             description:
               'Choose a compatible drop-in pressure sensor to suit your aircraft’s maximum airspeed.',
             url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/f89006b1d9dc22837cfd89a1b975f9b43d992527/hardware/dronecan-airspeed/dronecan-airspeed.eprj2',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    moduleId: 'dronecan-bridge',
+    anchor: 'dronecan-bridge',
+    title: 'DroneCAN Bridge',
+    items: [
+      {
+        id: 'rdac-vd-emulator',
+        kind: 'firmware',
+        name: 'RDAC VD Emulator',
+        documentation: '/docs/rdac-vd-emulator/',
+        versions: [
+          {
+            version: '0.1',
+            hardwareRevisions: ['0.1'],
+            description:
+              'Converts DroneCAN engine and fuel data to RDAC VD output for Stratomaster Enigma. Requires configuration tables.',
+            url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/rdacvd-emulator/dronecan_stm32_rdacvdemulator.bin',
+            configurationFiles: [
+              {
+                name: 'EGT.npy',
+                description: 'Exhaust gas temperature conversion',
+                url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/rdacvd-emulator/EGT.npy',
+              },
+              {
+                name: 'NTC_VDO_150.npy',
+                description: 'Cylinder head temperature conversion',
+                url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/rdacvd-emulator/NTC_VDO_150.npy',
+              },
+              {
+                name: 'OIL_NTC_VDO_150.npy',
+                description: 'Oil temperature conversion',
+                url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/rdacvd-emulator/OIL_NTC_VDO_150.npy',
+              },
+              {
+                name: 'OIL_PRESSURE_VDO.npy',
+                description: 'Oil pressure conversion',
+                url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/rdacvd-emulator/OIL_PRESSURE_VDO.npy',
+              },
+              {
+                name: 'FUEL_LEVEL.npy',
+                description: 'Fuel level conversion',
+                url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/rdacvd-emulator/FUEL_LEVEL.npy',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'bridge-easyeda',
+        kind: 'design',
+        name: 'Hardware project',
+        documentation: '/docs/dronecan-bridge/',
+        versions: [
+          {
+            version: '0.1',
+            hardwareRevisions: ['0.1'],
+            description:
+              'Editable EasyEDA Pro schematic and PCB design. Hardware remains in development.',
+            url: 'https://raw.githubusercontent.com/jobes/dronecan-firmwares/edb95377f32e1cdcc40a5ce5a369cfa39e971439/hardware/dronecan-bridge/stm_dronecan-bridge.eprj2',
           },
         ],
       },

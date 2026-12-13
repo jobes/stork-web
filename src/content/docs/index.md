@@ -79,6 +79,9 @@ Find the instructions for the task you want to complete. Use **Search** at the t
 - [Hardware architecture](/docs/hardware-architecture/) — understand the proposed ecosystem and its development status.
 - [DroneCAN Airspeed setup](/docs/dronecan-airspeed/) — connect the module, install firmware and calibrate the airspeed sensor.
 
+- [DroneCAN Bridge setup](/docs/dronecan-bridge/) — identify connectors, power and switch settings.
+- [RDAC VD Emulator setup](/docs/rdac-vd-emulator/) — install firmware and configure the five lookup tables.
+
 ## Project
 
 - [Contributing](/docs/contributing/) — report a problem or contribute code and documentation.

@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { modules, moduleStatusLabels } from '../../../data/hardware';
+import { firmwareVariants, firmwareStatusLabels } from '../../../data/firmware';
+
+const module = modules.find((item) => item.id === 'dronecan-bridge')!;
+const variants = firmwareVariants.filter((item) => item.moduleId === module.id);
+const images = '/assets/hardware/dronecan-bridge';
+---
+
+<BaseLayout
+  title="DroneCAN Bridge — STORK"
+  description="A shared hardware platform for device-specific DroneCAN interfaces. Explore RDAC VD Emulator firmware, configuration files and planned integrations."
+>
+  <PageHero id="bridge-title" label="DroneCAN interface platform">
+    <Fragment slot="title">
+      DroneCAN
+      <br />
+      <span>Bridge.</span>
+    </Fragment>
+    <Fragment slot="description">
+      Connect external equipment to a DroneCAN network with device-specific
+      firmware. One board provides CAN, serial and discrete interfaces; the
+      installed firmware determines its role.
+    </Fragment>
+    <Fragment slot="actions">
+      <a class="flight-button" href="#firmware-options">
+        Explore firmware
+      </a>
+      <a class="quiet-link" href="/docs/dronecan-bridge/">
+        Hardware setup guide
+      </a>
+    </Fragment>
+    <p class="development-status">
+      <span class="status">{moduleStatusLabels[module.status]}</span>
+      RDAC VD Emulator development files are available.
+    </p>
+    <figure slot="visual">
+      <img
+        src={`${images}/board-bottom.jpg`}
+        alt="Bottom side of DroneCAN Bridge with terminal blocks and DIP switches"
+        width="1280"
+        height="960"
+        fetchpriority="high"
+      />
+      <figcaption>
+        Connection side: terminal blocks, DIP switches and SWD pads.
+      </figcaption>
+    </figure>
+  </PageHero>
+
+  <section
+    class="section"
+    id="firmware-options"
+    aria-labelledby="firmware-title"
+  >
+    <div class="container">
+      <div class="section-heading">
+        <p class="technical-label">Firmware options</p>
+        <h2 id="firmware-title">Choose the role for your Bridge.</h2>
+        <p>
+          These are separate firmware applications for the same platform. Choose
+          the application for your equipment and hardware revision. Availability
+          of a firmware image does not establish a validated hardware release.
+        </p>
+      </div>
+      <div class="firmware-grid">
+        {variants.map((variant) => (
+          <article class="callout firmware-card" id={variant.id}>
+            <div class="firmware-heading">
+              <h3>{variant.name}</h3>
+              <span class="status">{firmwareStatusLabels[variant.status]}</span>
+            </div>
+            <p>{variant.summary}</p>
+            {variant.status === 'available' && (
+              <a class="text-link" href="/downloads/#dronecan-bridge">
+                Firmware &amp; configuration files →
+              </a>
+            )}
+            {variant.documentation && (
+              <a class="text-link" href={variant.documentation}>
+                Setup guide →
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="muted">
+        Prepared integrations have no published download or release date.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="interfaces-title">
+    <div class="container split">
+      <div class="section-heading">
+        <p class="technical-label">Hardware interfaces</p>
+        <h2 id="interfaces-title">A common board for different connections.</h2>
+        <p>
+          The isolated DroneCAN port connects to the main instrument network.
+          The other interfaces share a local ground. Protocols, data direction
+          and active connections depend on the selected firmware.
+        </p>
+        <p>
+          Bridge connects external equipment to DroneCAN. A compatible gateway
+          provides the separate connection between that network and STORK.
+        </p>
+        <a class="text-link" href="/docs/dronecan-bridge/">
+          Connectors, switches &amp; power →
+        </a>
+      </div>
+      <dl class="spec-list">
+        <div>
+          <dt>Controller</dt>
+          <dd>STM32G0B1CEU6</dd>
+        </div>
+        <div>
+          <dt>Power input</dt>
+          <dd>Regulated 5 V through the DroneCAN connector</dd>
+        </div>
+        <div>
+          <dt>CAN</dt>
+          <dd>Isolated DroneCAN port and a second CAN interface</dd>
+        </div>
+        <div>
+          <dt>Serial</dt>
+          <dd>Two RS-232 channels and half-duplex RS-485</dd>
+        </div>
+        <div>
+          <dt>Discrete I/O</dt>
+          <dd>Four conditioned digital inputs, six open-drain outputs</dd>
+        </div>
+        <div>
+          <dt>Programming</dt>
+          <dd>SWD; matching firmware and bootloader required</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="board-title">
+    <div class="container">
+      <div class="section-heading">
+        <p class="technical-label">Board photos</p>
+        <h2 id="board-title">Both sides of the Bridge.</h2>
+        <p>
+          The connection side exposes the terminal blocks and switch banks. The
+          component side carries the controller, power circuitry and
+          transceivers.
+        </p>
+      </div>
+      <div class="board-gallery">
+        <figure>
+          <a
+            href={`${images}/board-bottom.jpg`}
+            aria-label="View the Bridge connection-side photograph"
+          >
+            <img
+              src={`${images}/board-bottom.jpg`}
+              alt="Bridge connection side with terminal blocks, pull-up and termination DIP switches"
+              width="1280"
+              height="960"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>
+            Bottom: connections and configuration switches.
+          </figcaption>
+        </figure>
+        <figure>
+          <a
+            href={`${images}/board-top.jpg`}
+            aria-label="View the Bridge component-side photograph"
+          >
+            <img
+              src={`${images}/board-top.jpg`}
+              alt="Bridge component side with STM32 controller, transceivers and DroneCAN connector"
+              width="1280"
+              height="960"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>
+            Top: controller, power circuitry and communication interfaces.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="resources-title">
+    <div class="container split">
+      <div class="section-heading">
+        <p class="technical-label">Project files</p>
+        <h2 id="resources-title">Build, configure and verify.</h2>
+        <p>
+          Downloads includes the editable EasyEDA Pro hardware project and
+          available firmware. Configuration files are grouped beneath their
+          firmware version.
+        </p>
+        <a class="flight-button" href="/downloads/#dronecan-bridge">
+          Firmware &amp; design files
+        </a>
+      </div>
+      <div class="callout">
+        <h3>Development status</h3>
+        <p>
+          The hardware remains in development. Board-level electrical limits,
+          environmental performance and compatibility require verification. No
+          certification or flight approval is claimed.
+        </p>
+        <a
+          class="text-link"
+          href="/docs/hardware-architecture/#evidence-for-a-hardware-release"
+        >
+          Hardware release evidence →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .development-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    color: var(--muted);
+  }
+  .status {
+    font-size: 0.875rem;
+  }
+  .firmware-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .firmware-card {
+    min-width: 0;
+    scroll-margin-top: 110px;
+  }
+  .firmware-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .firmware-heading h3 {
+    min-width: 0;
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .firmware-heading .status {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .firmware-card p,
+  .muted,
+  dd {
+    color: var(--muted);
+  }
+  .firmware-card a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  #firmware-options {
+    scroll-margin-top: 80px;
+  }
+  .spec-list {
+    margin: 0;
+  }
+  .spec-list > div {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 20px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  dd {
+    margin: 0;
+  }
+  .board-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  @media (max-width: 760px) {
+    .firmware-grid,
+    .board-gallery,
+    .spec-list > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .spec-list > div {
+      gap: 4px;
+    }
+  }
+</style>

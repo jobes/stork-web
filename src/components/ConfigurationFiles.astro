@@ -1,0 +1,170 @@
+---
+import type { HardwareDownloadVersion } from '../data/hardware-downloads';
+
+interface Props {
+  version: HardwareDownloadVersion;
+  documentation?: string;
+}
+
+const { version, documentation } = Astro.props;
+const files = version.configurationFiles ?? [];
+---
+
+{files.length > 0 && (
+  <details class="configuration-files">
+    <summary>
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="m6 3 5 5-5 5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Configuration files ({files.length})
+    </summary>
+    <div class="configuration-content">
+      <p>
+        Example lookup tables for firmware {version.version}. Adapt these files
+        to the sensors and calibration used in your installation, then upload
+        them and configure the matching parameters on the node.{' '}
+        {documentation && (
+          <a class="setup-link" href={`${documentation}#configuration-tables`}>
+            Configuration instructions →
+          </a>
+        )}
+      </p>
+      <ul>
+        {files.map((file) => (
+          <li>
+            <a
+              href={file.url}
+              aria-label={`Download ${file.description.toLowerCase()} table for firmware ${version.version}`}
+            >
+              {file.description}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </details>
+)}
+
+<script>
+  document
+    .querySelectorAll<HTMLDetailsElement>('.configuration-files')
+    .forEach((details) => {
+      const summary = details.querySelector('summary')!;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let animation: Animation | undefined;
+      let expanded = details.open;
+      details.dataset.expanded = String(expanded);
+
+      summary.addEventListener('click', (event) => {
+        event.preventDefault();
+        // Capture the current animated height before cancelling, so repeated
+        // clicks reverse smoothly from the visible position.
+        const startHeight = details.getBoundingClientRect().height;
+        animation?.cancel();
+        expanded = !expanded;
+        details.dataset.expanded = String(expanded);
+
+        if (reducedMotion.matches) {
+          details.open = expanded;
+          delete details.dataset.animating;
+          animation = undefined;
+          return;
+        }
+
+        // Keep native details content visible until the closing animation ends.
+        details.open = true;
+        const endHeight = expanded
+          ? details.getBoundingClientRect().height
+          : summary.getBoundingClientRect().height;
+        details.dataset.animating = '';
+        animation = details.animate(
+          [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+          { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        );
+        animation.onfinish = () => {
+          details.open = expanded;
+          delete details.dataset.animating;
+          animation = undefined;
+        };
+      });
+    });
+</script>
+
+<style>
+  details {
+    margin-top: 8px;
+    font-size: 0.875rem;
+  }
+  details[data-animating] {
+    overflow: hidden;
+  }
+  .configuration-content {
+    display: flow-root;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    min-height: 44px;
+    padding-block: 10px;
+    cursor: pointer;
+    color: var(--blue);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary svg {
+    flex-shrink: 0;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  details[open] summary svg {
+    transform: rotate(90deg);
+  }
+  details[data-expanded='false'] summary svg {
+    transform: rotate(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary svg {
+      transition: none;
+    }
+  }
+  p {
+    color: var(--muted);
+    margin: 4px 0 12px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .setup-link {
+    display: inline;
+    min-height: 0;
+  }
+</style>

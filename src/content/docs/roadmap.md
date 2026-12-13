@@ -2,7 +2,7 @@
 title: Development roadmap
 description: Implemented capabilities, hardware development and planned work for STORK, with links to supporting guidance.
 order: 8
-reviewedAt: '2026-12-10'
+reviewedAt: '2026-12-11'
 ---
 
 This roadmap separates implemented app features from hardware development and future work. It is maintained manually and is not a delivery commitment. App download availability and hardware release status are tracked separately; see [Downloads & source code](/downloads/).
