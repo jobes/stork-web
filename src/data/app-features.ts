@@ -5,7 +5,7 @@ type DataTopic =
   'maps' | 'aeronautical' | 'activity' | 'weather' | 'radar' | 'traffic';
 export interface AppFeature {
   id: string;
-  label: string;
+  label?: string;
   title: string;
   description: string;
   details: { title: string; text: string }[];
@@ -18,10 +18,9 @@ export interface AppFeature {
 export const appFeatures: AppFeature[] = [
   {
     id: 'navigation',
-    label: 'Offline maps & navigation',
-    title: 'Offline maps and route planning',
+    title: 'Plan a route from Prievidza to Partizánske',
     description:
-      'Plan with waypoints, download your flying area and follow your flight offline.',
+      'Add Nováky as the intermediate waypoint. Download the map for both legs while you have a connection so you can follow the route offline.',
     details: [
       {
         title: 'Prepare your route',
@@ -44,10 +43,9 @@ export const appFeatures: AppFeature[] = [
   },
   {
     id: 'weather',
-    label: 'Weather along your route',
-    title: 'Forecasts at waypoint altitude and arrival time',
+    title: 'What wind can I expect at Nováky when I get there?',
     description:
-      'See forecast conditions where you expect to be, at your planned altitude and arrival time.',
+      'Open the Nováky waypoint to see the forecast for your planned altitude and time of arrival. Try a later departure to compare the wind at the same point.',
     details: [
       {
         title: 'Wind and precipitation',
@@ -157,8 +155,8 @@ export const appFeatures: AppFeature[] = [
   },
   {
     id: 'instruments',
-    label: 'Display settings',
-    title: 'Widget layouts and pilot profiles',
+    label: 'Widgets and pilot profiles',
+    title: 'Your cockpit. Your layout.',
     description:
       'Move widgets around the map and keep a layout for each pilot.',
     details: [

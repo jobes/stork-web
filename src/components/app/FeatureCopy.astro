@@ -10,7 +10,7 @@ const external = feature.href.startsWith('https://');
 ---
 
 <div class="app-feature-text">
-  <p class="app-kicker">{feature.label}</p>
+  {feature.label && <p class="app-kicker">{feature.label}</p>}
   <h2 id={headingId}>{feature.title}</h2>
   <p class="app-description">{feature.description}</p>
   <dl class="app-benefits">

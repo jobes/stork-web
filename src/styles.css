@@ -4,7 +4,7 @@
     sans-serif;
   letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--muted);
 }
 .page-hero h1 {
   font:

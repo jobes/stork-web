@@ -1,69 +1,64 @@
 ---
 interface Props {
+  id: string;
   name: string;
 }
-const { name } = Astro.props;
+const { id, name } = Astro.props;
+
+const symbols: Record<string, string> = {
+  'dronecan-gateway':
+    'M9 22 Q32 3 55 22 M16 29 Q32 15 48 29 M24 36 Q32 29 40 36 M32 41 V49 M19 49 H45 V55 H19 Z',
+  'dronecan-bus':
+    'M7 32 H57 M16 32 V18 M48 32 V18 M32 32 V46 M11 10 H21 V18 H11 Z M43 10 H53 V18 H43 Z M27 46 H37 V54 H27 Z',
+  gps: 'M32 13 A19 19 0 1 1 32 51 A19 19 0 1 1 32 13 Z M32 6 V19 M32 45 V58 M6 32 H19 M45 32 H58 M32 27 A5 5 0 1 1 32 37 A5 5 0 1 1 32 27 Z',
+  airpressure:
+    'M13 48 A24 24 0 1 1 51 48 Z M13 30 L18 31 M20 18 L23 22 M32 14 V19 M44 18 L41 22 M51 30 L46 31 M32 36 L41 25',
+  compass:
+    'M32 5 L38 26 L58 32 L38 38 L32 59 L26 38 L6 32 L26 26 Z M32 5 V59 M6 32 H58 M26 26 L38 38 M26 38 L38 26',
+  'dronecan-analog':
+    'M9 9 V52 H57 M13 34 C18 34 19 17 25 17 S32 46 38 46 S46 22 55 22',
+  'ads-l-radio':
+    'M32 28 L22 54 H42 Z M27 42 H37 M32 28 V19 M24 14 Q18 20 24 26 M40 14 Q46 20 40 26 M18 8 Q6 20 18 32 M46 8 Q58 20 46 32',
+  'black-box':
+    'M9 17 H55 V47 H9 Z M18 47 V51 M46 47 V51 M23 26 A6 6 0 1 1 23 38 A6 6 0 1 1 23 26 Z M37 28 H47 M37 36 H44',
+  'bluetooth-audio-mixer':
+    'M16 9 V18 M16 26 V55 M11 18 H21 V26 H11 Z M32 9 V37 M32 45 V55 M27 37 H37 V45 H27 Z M48 9 V25 M48 33 V55 M43 25 H53 V33 H43 Z',
+};
+const chip =
+  'M18 18 H46 V46 H18 Z M25 12 V18 M39 12 V18 M25 46 V52 M39 46 V52 M12 25 H18 M12 39 H18 M46 25 H52 M46 39 H52';
 ---
 
-<svg
-  role="img"
-  aria-label={`Concept illustration for future ${name} hardware`}
-  style="color: var(--muted)"
-  xmlns="http://www.w3.org/2000/svg"
-  width="640"
-  height="480"
-  viewBox="0 0 640 480"
->
-  <title>STORK future hardware concept</title>
-  <g
-    transform="translate(320 200) scale(1.2) translate(-320 -200)"
+<div class="graph-paper">
+  <svg
+    viewBox="0 0 64 64"
+    role="img"
+    aria-label={`${name} concept illustration`}
     fill="none"
     stroke="currentColor"
-    stroke-width="3.5"
+    stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round"
   >
-    <rect
-      x="208"
-      y="100"
-      width="224"
-      height="200"
-      rx="16"
-      stroke-dasharray="7 9"
-      opacity="0.8"
-    />
-    <circle cx="228" cy="120" r="4" opacity="0.8" />
-    <circle cx="412" cy="280" r="4" opacity="0.8" />
-    <rect x="280" y="160" width="80" height="80" rx="6" />
-    <path d="M296 146v14m16-14v14m16-14v14m16-14v14M296 240v14m16-14v14m16-14v14m16-14v14M266 176h14m-14 16h14m-14 16h14m-14 16h14M360 176h14m-14 16h14m-14 16h14m-14 16h14" />
-    <path
-      d="M312 146v-20h64v30h32M266 192h-28v64h42M344 254v24h36v-28h28"
-      opacity="0.85"
-    />
-    <circle cx="408" cy="156" r="4" />
-    <circle cx="280" cy="256" r="4" />
-    <circle cx="408" cy="250" r="4" />
-  </g>
-  <text
-    x="320"
-    y="370"
-    text-anchor="middle"
-    fill="currentColor"
-    font-family="Roboto, Arial, sans-serif"
-    font-size="36"
-    font-weight="500"
-  >
-    Future hardware
-  </text>
-  <text
-    x="320"
-    y="408"
-    text-anchor="middle"
-    fill="currentColor"
-    font-family="Roboto, Arial, sans-serif"
-    font-size="20"
-    letter-spacing="3"
-  >
-    STORK
-  </text>
-</svg>
+    <path d={symbols[id] ?? chip} />
+  </svg>
+</div>
+
+<style>
+  .graph-paper {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--muted);
+    background-color: var(--bg2);
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 18px 18px;
+    background-position: center;
+  }
+
+  svg {
+    width: min(36%, 7rem);
+    height: auto;
+  }
+</style>

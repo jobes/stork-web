@@ -1,7 +1,7 @@
 /* Initial homepage layout; preloaded before first paint. */
 
 .technical-label {
-  color: var(--blue);
+  color: var(--muted);
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.015em;

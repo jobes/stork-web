@@ -82,27 +82,23 @@ Generated output, dependencies, and the npm lockfile are excluded.
 
 For a new hardware module: open a forum proposal when the forum is live; create a GitHub repository/issue for source work; add a registry entry with accurate status; add a documentation page with its revision and limitations; link a discussion and release only when real URLs exist.
 
-The hardware page renders every module in one catalog. To add a photograph and
-module website to an existing entry in `src/data/hardware.ts`, set `image`
-(`src`, `alt`, `width`, `height`) and `page` (the module page URL). The card
-then shows the photograph and links to the module page. Without them, it uses
-the concept illustration and the `documentation` link. Update `status`
-separately when supported by release evidence; adding a photo or link does not
-mark a module as released.
-
+The hardware catalog follows the array order in `src/data/hardware.ts`. Append a
+new module to give it the next place in the grid. Cards show a function symbol
+on graph paper until you set `image` (`src`, `alt`, `width`, `height`) to show
+the board photograph in that same place. New module IDs get a chip symbol by
+default. Set `page` when a module has its own detail page. Until then its
+link opens `documentation`. Update `status` independently when there is
+development or release evidence for the change.
 
 ## Public page structure
 
-The homepage introduces the developer’s reason for building STORK immediately
-below the app demo. Keep that account specific to the author; do not invent
-flight experience or testimonials. The app page gives navigation and route
-weather full sections, groups supporting airport and traffic information, and
+The homepage introduces the developer’s reason for building STORK beside the
+app demo and continues the account below. Keep the story specific to the
+author’s experience. The app page follows the demonstration route from
+Prievidza through Nováky to Partizánske across the navigation and weather
+sections, groups supporting airport and traffic information, and
 keeps workbench diagnostics in an expandable section. Preserve feature anchors
 when changing the layout so documentation and homepage links keep working.
-
-Hardware stays in one catalog, with development states on individual cards.
-Replace concept illustrations with photographs through the existing registry
-as builds progress; a photograph does not change a module’s release status.
 
 ## Homepage demo
 
