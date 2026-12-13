@@ -1,5 +1,17 @@
 ---
 import Brand from './Brand.astro';
+
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/app/', label: 'App' },
+  { href: '/hardware/', label: 'Hardware' },
+  { href: '/docs/', label: 'Documentation' },
+  { href: 'https://forum.stork-nav.app/', label: 'Community' },
+].map((link) => ({
+  ...link,
+  active: pathname.startsWith(link.href),
+  current: pathname === link.href ? ('page' as const) : undefined,
+}));
 ---
 
 <header class="site-header">
@@ -15,18 +27,11 @@ import Brand from './Brand.astro';
     </button>
     <Brand />
     <nav aria-label="Main navigation" class="desktop-nav">
-      <a class="" href="/app/">
-        App
-      </a>
-      <a class="" href="/hardware/">
-        Hardware
-      </a>
-      <a class="" href="/docs/">
-        Documentation
-      </a>
-      <a class="" href="https://forum.stork-nav.app/">
-        Community
-      </a>
+      {links.map(({ href, label, active, current }) => (
+        <a href={href} class:list={{ active }} aria-current={current}>
+          {label}
+        </a>
+      ))}
     </nav>
     <div class="nav-actions">
       <button
@@ -66,17 +71,14 @@ import Brand from './Brand.astro';
     </button>
   </div>
   <nav aria-label="Mobile navigation" class="mobile-nav">
-    <a href="/app/">App</a>
-    <a href="/hardware/">Hardware</a>
-    <a href="/docs/">Documentation</a>
-    <a href="https://forum.stork-nav.app/">Community</a>
+    {links.map(({ href, label, active, current }) => (
+      <a href={href} class:list={{ active }} aria-current={current}>
+        {label}
+      </a>
+    ))}
   </nav>
   <div class="mobile-menu-settings">
-    <button
-      aria-label="Toggle color theme"
-      class="theme-toggle mobile-theme-toggle"
-      type="button"
-    >
+    <button class="theme-toggle mobile-theme-toggle" type="button">
       <span class="theme-icon" aria-hidden="true">
         ◐
       </span>
@@ -84,16 +86,3 @@ import Brand from './Brand.astro';
     </button>
   </div>
 </dialog>
-<script is:inline>
-  document
-    .querySelectorAll('.site-header nav a, .mobile-nav a')
-    .forEach((a) => {
-      a.classList.toggle(
-        'active',
-        a.origin === location.origin &&
-          (a.pathname === '/'
-            ? location.pathname === '/'
-            : location.pathname.startsWith(a.pathname)),
-      );
-    });
-</script>

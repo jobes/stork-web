@@ -2,7 +2,12 @@
 const themes = ['dark', 'light'] as const;
 ---
 
-<figure class="navigation-view" data-display="dark" data-hero-demo>
+<figure
+  class="navigation-view"
+  aria-labelledby="hero-demo-caption"
+  data-display="dark"
+  data-hero-demo
+>
   <div class="view-toolbar">
     <span class="technical-label">Inside STORK</span>
     <div class="display-controls" role="group" aria-label="App demo appearance">
@@ -25,6 +30,7 @@ const themes = ['dark', 'light'] as const;
           preload="none"
           data-src={`/assets/video/hero-${theme}.mp4`}
           aria-label={`STORK ${theme} demo: plan a route, view its weather and switch to Follow at Prievidza`}
+          aria-details="hero-demo-description"
         ></video>
         <picture class="demo-poster">
           <source
@@ -43,10 +49,28 @@ const themes = ['dark', 'light'] as const;
     ))}
   </div>
   <figcaption>
-    <span>Actual app · Simulated position</span>
+    <span id="hero-demo-caption">Actual app · Simulated position</span>
     <button class="demo-playback" type="button" hidden>
       Play demo
     </button>
+    <details class="demo-description" id="hero-demo-description">
+      <summary>Read the demo description</summary>
+      <ol>
+        <li>
+          The map opens on a stationary aircraft at Prievidza. The pilot selects
+          Nováky as the first waypoint and adds Partizánske as the destination.
+        </li>
+        <li>
+          The pilot opens Route to review timing and forecast wind, then selects
+          Nováky to inspect wind, gusts and temperature.
+        </li>
+        <li>
+          Back on the map, the pilot switches to Follow. The map tilts and
+          aligns with the aircraft’s 220° heading. The aircraft remains at
+          Prievidza.
+        </li>
+      </ol>
+    </details>
   </figcaption>
 </figure>
 

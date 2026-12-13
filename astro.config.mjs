@@ -22,6 +22,7 @@ export default defineConfig({
         Head: './src/components/starlight/Head.astro',
         MarkdownContent: './src/components/starlight/MarkdownContent.astro',
         MobileMenuToggle: './src/components/starlight/MobileMenuToggle.astro',
+        Search: './src/components/starlight/Search.astro',
       },
       favicon: '/assets/favicon.png',
       customCss: ['./src/starlight.css'],

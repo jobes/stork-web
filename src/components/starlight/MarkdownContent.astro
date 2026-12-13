@@ -23,7 +23,32 @@ const reviewDate = reviewedAt
   </p>
 )}
 
+<script>
+  const tables = document.querySelectorAll(
+    '.sl-markdown-content table:not(.not-content *, [tabindex])',
+  );
+
+  if (tables.length) {
+    function updateTabStop(table: Element) {
+      if (table.scrollWidth > table.clientWidth)
+        table.setAttribute('tabindex', '0');
+      else table.removeAttribute('tabindex');
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      entries.forEach(({ target }) => updateTabStop(target));
+    });
+    tables.forEach((table) => observer.observe(table));
+    void document.fonts.ready.then(() => tables.forEach(updateTabStop));
+  }
+</script>
+
 <style>
+  :global(.sl-markdown-content table[tabindex='0']:focus-visible) {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: -2px;
+  }
+
   .source-review {
     margin-top: 2rem;
     padding-top: 1rem;

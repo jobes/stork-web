@@ -9,6 +9,7 @@ const { footer = false } = Astro.props;
   class:list={['stork-brand', { 'stork-brand-footer': footer }]}
   href="/"
   aria-label="STORK home"
+  aria-current={!footer && Astro.url.pathname === '/' ? 'page' : undefined}
 >
   <span class="stork-logo" aria-hidden="true">
     <Image

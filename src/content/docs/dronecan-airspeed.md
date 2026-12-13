@@ -141,7 +141,7 @@ The file `dronecan_stm32_ias-0_1.bin` is the **application only**. It is linked 
 
 For an unprogrammed board, build the bootloader from the [firmware source repository](https://github.com/jobes/dronecan-firmwares), using its toolchain and dependency instructions. From the repository root:
 
-```bash
+```bash wrap
 cd firmware/dronecan_stm32_boot
 cmake --preset Debug
 cmake --build --preset Debug
@@ -152,7 +152,7 @@ arm-none-eabi-objcopy -O binary \
 
 Connect SWD and stable board power. With `st-flash` installed, write the bootloader and the downloaded application:
 
-```bash
+```bash wrap
 st-flash --freq 240 write boot.bin 0x08000000
 # Run from the directory containing the downloaded application image:
 st-flash --freq 240 write dronecan_stm32_ias-0_1.bin 0x08004000
