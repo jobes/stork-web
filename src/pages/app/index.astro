@@ -32,21 +32,19 @@ const [
       aria-labelledby="app-title"
     >
       <div class="heading-copy app-overview-copy">
-        <p class="technical-label hero-kicker">App capabilities</p>
+        <p class="technical-label hero-kicker">Android flight navigation</p>
         <h1 id="app-title">
-          Explore the
-          <br />
-          <span>STORK app.</span>
+          The <span>STORK app</span>
         </h1>
         <div class="app-overview-summary">
           <p class="heading-description">
-            From preparing an offline map to reviewing your flight record.
-            Explore navigation, route weather and connected instruments in one
-            cockpit view.
+            Download the maps for your flying area, build a waypoint route and
+            check the forecast along it. In the cockpit, arrange the instruments
+            around the map to suit the space you have.
           </p>
           <div class="heading-actions">
             <a class="flight-button" href="/downloads/">
-              Get STORK
+              Build & setup
             </a>
             <a class="quiet-link" href="/docs/getting-started/">
               Read the guide
@@ -69,6 +67,14 @@ const [
       />
     </section>
 
+    <nav class="container app-section-nav" aria-label="App sections">
+      <a href="#navigation">Plan a route</a>
+      <a href="#weather">Check the weather</a>
+      <a href="#instruments">Arrange your cockpit</a>
+      <a href="#connected-heading">Connect equipment</a>
+      <a href="#logging">Review a flight</a>
+    </nav>
+
     <section
       class="app-story"
       id="navigation"
@@ -80,17 +86,13 @@ const [
           <FeatureCopy feature={navigation} headingId="navigation-heading" />
         </div>
         <div class="app-visual app-map-visual">
-          <div class="app-visual-topline">
-            <span>Plan it on the map</span>
-            <span>Actual app</span>
-          </div>
           <AppScreenshot
             light="/assets/app/route-light.webp"
             dark="/assets/app/route-dark.webp"
             alt="STORK map with a planned route from Prievidza through Nováky to Partizánske"
             width={360}
             height={640}
-            caption="Actual app · Demonstration route and simulated position"
+            caption="Prievidza–Nováky–Partizánske · Demonstration route and simulated position"
             class="app-phone-shot"
           />
           <div class="app-visual-footnote">
@@ -111,10 +113,6 @@ const [
           <FeatureCopy feature={weather} headingId="weather-heading" />
         </div>
         <div class="app-visual app-weather-visual">
-          <div class="app-visual-topline">
-            <span>At your planned passage time</span>
-            <span>Forecast detail</span>
-          </div>
           <AppScreenshot
             light="/assets/app/weather-light.webp"
             dark="/assets/app/weather-dark.webp"
@@ -132,72 +130,45 @@ const [
     </section>
 
     <section
-      class="app-story app-story-compact"
-      id="airspace"
-      aria-labelledby="airspace-heading"
+      class="app-map-context"
+      aria-label="Airport, airspace and traffic information"
     >
-      <div class="container app-feature-layout">
-        <div>
+      <div class="container app-context-grid">
+        <article id="airspace" aria-labelledby="airspace-heading">
           <FeatureCopy feature={airspace} headingId="airspace-heading" />
-        </div>
-        <div class="app-visual app-airspace-visual">
-          <div class="app-visual-topline">
-            <span>The information behind the map</span>
-            <span>Airport &amp; airspace layers</span>
-          </div>
           <AppScreenshot
             light="/assets/navigation-light.webp"
             dark="/assets/navigation-dark.webp"
             alt="STORK aviation map around Deelen and Terlet showing airports and airspace boundaries"
             width={991}
             height={1536}
-            caption="Actual map view · Airspace boundaries and airport labels"
-            class="app-map-shot"
+            caption="Deelen and Terlet · Airport and airspace layers"
+            class="app-context-shot"
           />
-          <div class="app-coverage">
-            <span>Live activity sources</span>
-            <strong>Slovakia &amp; Czechia</strong>
-            <p>Activity elsewhere may be unknown.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      class="app-story app-story-tinted app-story-compact"
-      id="traffic"
-      aria-labelledby="traffic-heading"
-    >
-      <div class="container app-feature-layout app-feature-reversed">
-        <div>
+        </article>
+        <article id="traffic" aria-labelledby="traffic-heading">
           <FeatureCopy feature={traffic} headingId="traffic-heading" />
-        </div>
-        <div class="app-visual app-traffic-visual">
-          <div class="app-visual-topline">
-            <span>Traffic on your map</span>
-            <span>Actual app</span>
-          </div>
           <AppScreenshot
             light="/assets/app/traffic-light.webp"
             dark="/assets/app/traffic-dark.webp"
             alt="STORK map showing two traffic aircraft near Boleráz–Štefan Banič airport and Trnava"
             width={540}
             height={864}
-            caption="Actual app · Recorded traffic near Boleráz · Not current positions"
-            class="app-phone-shot"
+            caption="Recorded traffic near Boleráz · Not current positions"
+            class="app-context-shot"
           />
-        </div>
+        </article>
       </div>
     </section>
 
     <section class="app-connected" aria-labelledby="connected-heading">
       <div class="container">
         <div class="app-connected-intro">
-          <p class="app-kicker">Beyond the map</p>
-          <h2 id="connected-heading">Connect your aircraft.</h2>
+          <p class="app-kicker">Connected equipment</p>
+          <h2 id="connected-heading">Sensors, gateway and radio</h2>
           <p>
-            With compatible equipment, your navigation display can also show
-            what your aircraft is telling you.
+            A compatible gateway connects onboard equipment to STORK. Engine
+            readings and radio controls appear alongside the map.
           </p>
         </div>
         <ol class="app-connection" aria-label="Instrument connection path">
@@ -224,7 +195,7 @@ const [
             <FeatureCopy feature={telemetry} headingId="telemetry-heading" />
           </div>
           <div class="app-instrument-panel">
-            <p class="app-kicker">Engine data, in view</p>
+            <p class="app-kicker">Engine instrument widgets</p>
             <AppScreenshot
               light="/assets/app/overview-light.webp"
               dark="/assets/app/overview-dark.webp"
@@ -249,7 +220,7 @@ const [
             <FeatureCopy feature={radio} headingId="radio-heading" />
           </div>
           <div class="app-radio-panel">
-            <p class="app-kicker">Active. Standby. Connected.</p>
+            <p class="app-kicker">VHF radio widget</p>
             <AppScreenshot
               light="/assets/app/widgets-light.webp"
               dark="/assets/app/widgets-dark.webp"
@@ -315,7 +286,7 @@ const [
           <FeatureCopy feature={logging} headingId="logging-heading" />
         </div>
         <div class="app-logbook-visual">
-          <p class="app-kicker">From takeoff to your records</p>
+          <p class="app-kicker">Flight recording and export</p>
           <div class="app-logbook-line" aria-hidden="true">
             <svg viewBox="0 0 440 160">
               <path
@@ -350,45 +321,50 @@ const [
     </section>
 
     <section
-      class="app-story app-story-compact"
+      class="container app-ground-tools"
       id="dronecan"
       aria-labelledby="dronecan-heading"
     >
-      <div class="container">
-        <FeatureCopy feature={dronecan} headingId="dronecan-heading" />
-        <div class="app-dronecan-gallery">
-          <AppScreenshot
-            light="/assets/dronecan/graphs-light.webp"
-            dark="/assets/dronecan/graphs-dark.webp"
-            alt="STORK DroneCAN graph with simulated RPM and cylinder temperature curves"
-            width={1280}
-            height={800}
-            caption="Rendered app interface · Simulated received telemetry"
-          />
-          <AppScreenshot
-            light="/assets/dronecan/files-npy-light.webp"
-            dark="/assets/dronecan/files-npy-dark.webp"
-            alt="STORK DroneCAN file browser and NPY editor with a sample lookup table"
-            width={1280}
-            height={800}
-            caption="Rendered app interface · Synthetic node and sample file"
-          />
+      <details>
+        <summary>
+          <span id="dronecan-heading">DroneCAN tools for the workbench</span>
+          <span class="app-tools-hint">Diagnostics, graphs and node files</span>
+        </summary>
+        <div class="app-tools-content">
+          <FeatureCopy feature={dronecan} headingId="dronecan-tools-heading" />
+          <div class="app-dronecan-gallery">
+            <AppScreenshot
+              light="/assets/dronecan/graphs-light.webp"
+              dark="/assets/dronecan/graphs-dark.webp"
+              alt="STORK DroneCAN graph with simulated RPM and cylinder temperature curves"
+              width={1280}
+              height={800}
+              caption="Rendered app interface · Simulated received telemetry"
+            />
+            <AppScreenshot
+              light="/assets/dronecan/files-npy-light.webp"
+              dark="/assets/dronecan/files-npy-dark.webp"
+              alt="STORK DroneCAN file browser and NPY editor with a sample lookup table"
+              width={1280}
+              height={800}
+              caption="Rendered app interface · Synthetic node and sample file"
+            />
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <section class="container app-start" aria-labelledby="app-start-heading">
       <div>
-        <p class="app-kicker">Open source. Open development.</p>
-        <h2 id="app-start-heading">
-          Make STORK part
-          <br />
-          of your cockpit.
-        </h2>
-        <p>Check availability or read the guide to prepare your first setup.</p>
+        <p class="app-kicker">Setup</p>
+        <h2 id="app-start-heading">Build availability and setup</h2>
+        <p>
+          Check the current distribution status and follow the guide for your
+          first ground session.
+        </p>
         <div class="heading-actions">
           <a class="flight-button" href="/downloads/">
-            Get STORK
+            Build & setup
           </a>
           <a class="quiet-link" href="/docs/getting-started/">
             Read the guide
@@ -412,7 +388,7 @@ const [
       </div>
       <div class="app-start-notes">
         <div>
-          <h3>Know your data</h3>
+          <h3>Data coverage</h3>
           <p>Check sources, coverage and connection requirements.</p>
           <a class="app-link" href="/docs/data-sources/">
             Data sources &amp; attribution

@@ -19,7 +19,7 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'navigation',
     label: 'Offline maps & navigation',
-    title: 'Plan the route. Take the map.',
+    title: 'Offline maps and route planning',
     description:
       'Plan with waypoints, download your flying area and follow your flight offline.',
     details: [
@@ -28,11 +28,11 @@ export const appFeatures: AppFeature[] = [
         text: 'Search airports, save places and reorder waypoints.',
       },
       {
-        title: 'Take your maps offline',
+        title: 'Offline downloads',
         text: 'Download base maps, aviation layers, terrain and airport details.',
       },
       {
-        title: 'Follow your progress',
+        title: 'Time and distance',
         text: 'Keep time and distance to your next point and destination in view.',
       },
     ],
@@ -45,20 +45,20 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'weather',
     label: 'Weather along your route',
-    title: 'The right altitude. The right time.',
+    title: 'Forecasts at waypoint altitude and arrival time',
     description:
       'See forecast conditions where you expect to be, at your planned altitude and arrival time.',
     details: [
       {
-        title: 'Plan around the wind',
+        title: 'Wind and precipitation',
         text: 'Inspect wind, temperature, surface gusts and precipitation along your route.',
       },
       {
-        title: 'Account for changing conditions',
+        title: 'Departure time and altitude',
         text: 'Adjust departure time or altitude and see wind-adjusted arrival estimates.',
       },
       {
-        title: 'Use your aircraft’s limits',
+        title: 'Wind and gust limits',
         text: 'Set wind and gust thresholds, review route warnings and precipitation radar.',
       },
     ],
@@ -71,7 +71,7 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'airspace',
     label: 'Airspaces & airports',
-    title: 'Understand what is on your route.',
+    title: 'Airport details and airspace activity',
     description:
       'Tap the map for airport information, airspace boundaries and vertical limits.',
     details: [
@@ -93,7 +93,7 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'traffic',
     label: 'Traffic awareness',
-    title: 'A wider view of the flight.',
+    title: 'Traffic sources and map filters',
     description:
       'Bring nearby traffic from network feeds and a compatible local receiver onto your map.',
     details: [
@@ -102,7 +102,7 @@ export const appFeatures: AppFeature[] = [
         text: 'Combine OGN, configured PureTrack access and local GDL90 data.',
       },
       {
-        title: 'Focus on relevant traffic',
+        title: 'Filters and advisories',
         text: 'Filter by distance and relative altitude, inspect targets and configure predictive visual advisories.',
       },
     ],
@@ -115,16 +115,16 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'telemetry',
     label: 'Connected engine instruments',
-    title: 'Listen to your aircraft.',
+    title: 'Engine readings and aircraft limits',
     description:
       'Keep engine readings beside your route, with limits saved for your aircraft.',
     details: [
       {
-        title: 'Engine and fuel at a glance',
+        title: 'Engine and fuel readings',
         text: 'View RPM, CHT, EGT, oil temperature and pressure, and fuel quantity.',
       },
       {
-        title: 'Recognise changing readings',
+        title: 'Thresholds and data status',
         text: 'Set warning thresholds and distinguish limit exceedances from missing or expired data.',
       },
     ],
@@ -136,7 +136,7 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'radio',
     label: 'VHF radio control',
-    title: 'From the airport to standby.',
+    title: 'Radio frequencies and standby control',
     description:
       'Send an airport frequency to a compatible radio without leaving your map.',
     details: [
@@ -145,7 +145,7 @@ export const appFeatures: AppFeature[] = [
         text: 'Set active or standby channels, swap frequencies and monitor reported radio status.',
       },
       {
-        title: 'Keep your regular channels',
+        title: 'Saved frequencies and audio controls',
         text: 'Save favourite frequencies and use the audio controls supported by your radio.',
       },
     ],
@@ -157,13 +157,13 @@ export const appFeatures: AppFeature[] = [
   },
   {
     id: 'instruments',
-    label: 'Your cockpit, your layout',
-    title: 'Put your flight data where it belongs.',
+    label: 'Display settings',
+    title: 'Widget layouts and pilot profiles',
     description:
       'Move widgets around the map and keep a layout for each pilot.',
     details: [
       {
-        title: 'Make room for what matters',
+        title: 'Display preferences',
         text: 'Adjust controls independently of map labels; choose your theme and units.',
       },
       {
@@ -180,7 +180,7 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'logging',
     label: 'Automatic flight logbook',
-    title: 'Land with a record of the flight.',
+    title: 'Flight records and GPX export',
     description:
       'Automatic takeoff and landing detection records your track and available telemetry.',
     details: [
@@ -189,7 +189,7 @@ export const appFeatures: AppFeature[] = [
         text: 'Browse statistics and recorded alerts, add notes and filter by pilot or aircraft.',
       },
       {
-        title: 'Keep your track',
+        title: 'GPX export',
         text: 'Export the recorded route as GPX.',
       },
     ],
@@ -202,16 +202,16 @@ export const appFeatures: AppFeature[] = [
   {
     id: 'dronecan',
     label: 'DroneCAN tools',
-    title: 'Inspect, configure and test your DroneCAN network.',
+    title: 'DroneCAN diagnostics and node management',
     description:
       'Check connection diagnostics, plot received telemetry, inspect message traffic, send test broadcasts and manage files on compatible nodes.',
     details: [
       {
-        title: 'Understand the connection',
+        title: 'Connection diagnostics',
         text: 'Inspect local UDP counters, received messages and numeric telemetry graphs.',
       },
       {
-        title: 'Work with compatible nodes',
+        title: 'Node testing and files',
         text: 'Use test broadcasts for ground testing and edit device files in text, hex or NPY views.',
       },
     ],

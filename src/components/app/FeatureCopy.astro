@@ -22,9 +22,12 @@ const external = feature.href.startsWith('https://');
     ))}
   </dl>
   <p class="app-requirement">{feature.requirement}</p>
-  <div class="app-feature-sources">
-    <DataAttribution topics={feature.dataTopics} />
-  </div>
+  {feature.dataTopics.length > 0 && (
+    <details class="app-source-details app-feature-sources">
+      <summary>Data sources &amp; credits</summary>
+      <DataAttribution topics={feature.dataTopics} />
+    </details>
+  )}
   <a
     class="app-link"
     href={feature.href}

@@ -9,7 +9,6 @@ import homeStyles from '../styles/home.css?url';
 const flightTools = [
   {
     label: 'Navigation & offline maps',
-    title: 'Plot it. Save it. Fly it.',
     text: 'Build waypoint routes, save favourite places and download vector maps before departure. Follow your position with ETA, ETE and automatic waypoint advancement.',
     href: '/docs/navigation/',
     link: 'Navigation guide',
@@ -17,15 +16,13 @@ const flightTools = [
   },
   {
     label: 'Weather along the route',
-    title: 'Account for the wind.',
-    text: 'Check forecast wind at your planned altitude and arrival time. Wind-adjusted ETA and aircraft-specific wind and gust limits bring weather into the plan.',
+    text: 'Check forecast wind at your planned altitude and arrival time. Review wind-adjusted arrival estimates and compare the forecast with your aircraft’s wind and gust limits.',
     href: '/app/#weather',
     link: 'Flight forecast features',
     dataTopics: ['weather'],
   },
   {
     label: 'Traffic & airspace',
-    title: 'Put the surroundings in context.',
     text: 'Inspect airports and airspace information. Combine available traffic sources with configurable filtering and predictive collision warnings. Active-airspace integrations cover Slovakia and Czechia.',
     href: '/docs/traffic/',
     link: 'Traffic sources & limitations',
@@ -33,18 +30,16 @@ const flightTools = [
   },
   {
     label: 'Your cockpit layout',
-    title: 'Put your flight data where you want it.',
     text: 'Drag instrument widgets around your map to arrange the view that suits your cockpit. Your layout is saved for your active pilot profile.',
     href: '/app/#instruments',
-    link: 'Explore cockpit customization',
+    link: 'Widget layout and display settings',
     dataTopics: [],
   },
   {
     label: 'Flight records',
-    title: 'Keep the flight.',
     text: 'Automatic flight logging stores your track and available telemetry, with statistics and GPX export after landing.',
     href: '/app/#logging',
-    link: 'Explore flight records',
+    link: 'Flight records and GPX export',
     dataTopics: [],
   },
 ] as const;
@@ -52,7 +47,7 @@ const flightTools = [
 
 <BaseLayout
   title="STORK — Open-source flight navigation"
-  description="Independent, open-source flight navigation. Offline maps, route forecasts, traffic awareness and connected instruments. Open source, from map to cockpit."
+  description="Open-source Android flight navigation for ultralight and experimental aircraft pilots. Offline maps, route forecasts and connected instruments."
 >
   <script is:inline slot="preload">
     // Select and preload the LCP poster before waiting for external styles.
@@ -87,12 +82,13 @@ const flightTools = [
           <span>Your layout.</span>
         </h1>
         <p class="heading-description">
-          Maps, route weather and aircraft data in one open-source application.
-          Built for ultralight and experimental aircraft pilots.
+          An Android navigation app I started for my powered hang glider. Plan a
+          route, check its weather and arrange the map and instruments to fit
+          your cockpit.
         </p>
         <div class="heading-actions">
           <a class="flight-button" href="/app/">
-            Discover STORK
+            View app features
           </a>
           <a class="quiet-link" href="/docs/getting-started/">
             Read the guide
@@ -103,28 +99,71 @@ const flightTools = [
     </div>
   </section>
 
+  <section
+    class="editorial-section container open-invitation"
+    id="about"
+    aria-labelledby="about-title"
+  >
+    <p class="technical-label">From the developer</p>
+    <h2 id="about-title">
+      Why I started <span>STORK</span>
+    </h2>
+    <div class="invitation-copy">
+      <p>
+        My old avionics had outdated maps. There was no room for a tablet beside
+        them in my powered hang glider, but a tablet on its own would fit.
+      </p>
+      <p>
+        I wanted map features I couldn’t find in commercial apps and a codebase
+        I could extend myself. So I started writing my own navigation app, which
+        I’m happy to share with other pilots.
+      </p>
+      <p>
+        I’m also developing simple avionics, with the aim of connecting to
+        commercial equipment where its protocols allow it. I’m a programmer;
+        this project is how I’m learning electronics, and I enjoy building it.
+      </p>
+      <div class="heading-actions">
+        <a class="flight-button" href="/docs/contributing/">
+          Contribute
+        </a>
+        <a
+          class="quiet-link"
+          href="https://github.com/jobes/stork"
+          target="_blank"
+          rel="noopener"
+        >
+          Source code on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="editorial-section toolkit-section" id="flight-tools">
     <div class="container flight-tools">
       <div class="editorial-heading">
-        <p class="technical-label">The flight toolkit</p>
-        <h2>Before takeoff. Beyond the map.</h2>
+        <p class="technical-label">App overview</p>
+        <h2>Maps, weather and flight records</h2>
         <p>
-          There’s a lot to keep track of in a small cockpit. Start with a map.
-          Add the information your flight calls for.
+          Prepare a route before departure, follow it on the map and review the
+          recorded flight after landing.
         </p>
         <a class="underlined-link" href="/app/">
-          See every app feature
+          Explore the app
         </a>
       </div>
       <div class="tool-index">
         {flightTools.map((tool, index) => (
-          <details class="tool-entry" open={index === 0}>
+          <details
+            class="tool-entry"
+            id={index === 2 ? 'awareness' : undefined}
+            open={index === 0}
+          >
             <summary>
               {tool.label}
               <span class="disclosure-mark" aria-hidden="true"></span>
             </summary>
             <div class="tool-body">
-              <h3>{tool.title}</h3>
               <p>{tool.text}</p>
               <DataAttribution topics={tool.dataTopics} />
               <a class="underlined-link" href={tool.href}>
@@ -141,18 +180,18 @@ const flightTools = [
     <div class="container weather-feature-top">
       <p class="technical-label">Route forecast</p>
       <h2>
-        The wind is part
+        Weather along
         <br />
-        of <span>the route.</span>
+        <span>your route</span>
       </h2>
       <div class="weather-intro">
         <p>
-          Check the weather along your route at your planned altitude and
-          arrival time. See how forecast winds affect your progress and where
-          conditions exceed your aircraft’s wind and gust limits.
+          Would leaving later or flying at a different altitude change the
+          forecast for your route? Compare wind at your expected arrival times
+          and check it against your aircraft’s wind and gust limits.
         </p>
         <a class="underlined-link" href="/app/#weather">
-          Explore route weather
+          Route weather features
         </a>
       </div>
     </div>
@@ -161,28 +200,6 @@ const flightTools = [
       <p class="diagram-caption technical-label">
         Route forecast workflow · schematic illustration
       </p>
-    </div>
-    <div class="container weather-facts">
-      <div>
-        <h3>Altitude matters.</h3>
-        <p>
-          Wind and temperature at planned altitude. Surface gusts and
-          precipitation at route points.
-        </p>
-      </div>
-      <div>
-        <h3>Timing matters.</h3>
-        <p>
-          Planned departure, waypoint altitudes and wind-adjusted arrival
-          estimates.
-        </p>
-      </div>
-      <div>
-        <h3>Your aircraft matters.</h3>
-        <p>
-          Aircraft-specific wind and gust limits highlight forecast exceedances.
-        </p>
-      </div>
     </div>
     <p class="container weather-source">
       Forecasts from{' '}
@@ -210,70 +227,18 @@ const flightTools = [
     </p>
   </section>
 
-  <section class="editorial-section container traffic-feature" id="awareness">
-    <div class="editorial-heading">
-      <p class="technical-label">Traffic awareness</p>
-      <h2>
-        A wider
-        <br />
-        <span>picture.</span>
-      </h2>
-      <p>
-        See nearby traffic alongside your route. Filter by distance and
-        altitude, with configurable predictive collision warnings.
-      </p>
-      <a class="underlined-link" href="/docs/traffic/">
-        Sources, setup &amp; limitations
-      </a>
-    </div>
-    <div class="source-index">
-      <div>
-        <h3>
-          <a href="https://www.glidernet.org/" target="_blank" rel="noopener">
-            OGN
-          </a>
-        </h3>
-        <p>Open Glider Network</p>
-        <span class="technical-label">Network traffic</span>
-      </div>
-      <div>
-        <h3>
-          <a href="https://puretrack.io/" target="_blank" rel="noopener">
-            PureTrack
-          </a>
-        </h3>
-        <p>Live traffic feed</p>
-        <span class="technical-label">Configured service</span>
-      </div>
-      <div>
-        <h3>
-          GDL90 /{' '}
-          <a href="https://www.safesky.app/" target="_blank" rel="noopener">
-            SafeSky
-          </a>
-        </h3>
-        <p>Local traffic connection</p>
-        <span class="technical-label">GDL90 / UDP</span>
-      </div>
-      <p class="source-limitation">
-        Source coverage and connectivity determine what you see. Traffic
-        awareness supplements visual lookout.
-      </p>
-    </div>
-  </section>
-
   <section class="connected-feature" id="connected">
     <div class="container">
       <div class="connected-heading">
-        <p class="technical-label">Beyond the screen</p>
+        <p class="technical-label">Connected equipment</p>
         <h2>
-          The cockpit
+          DroneCAN instruments
           <br />
-          is <span>open.</span>
+          <span>and VHF radio</span>
         </h2>
         <p>
-          A map is the starting point. With compatible equipment, STORK also
-          speaks the language of your aircraft.
+          Connect compatible equipment through a gateway to show aircraft
+          readings and radio controls beside the map.
         </p>
       </div>
       <div class="connection-layout">
@@ -304,37 +269,23 @@ const flightTools = [
           </p>
         </div>
         <div class="instrument-index">
-          <div>
-            <h3>Engine telemetry</h3>
-            <p>
-              RPM, fuel, oil pressure and temperature, CHT and EGT. Gauges with
-              configurable threshold alarms.
-            </p>
-          </div>
-          <div>
-            <h3>Flight instruments</h3>
-            <p>
-              View indicated airspeed and barometric or GPS vertical-speed
-              estimates.
-            </p>
-          </div>
-          <div>
-            <h3>VHF radio</h3>
-            <p>
-              Monitor and control a compatible radio. Discover nearby
-              frequencies and save favourites.
-            </p>
-          </div>
+          <p>
+            Engine gauges, indicated airspeed and VHF controls depend on the
+            sensors, radio and gateway connected to your aircraft.
+          </p>
+          <a class="underlined-link" href="/app/#connected-heading">
+            Equipment requirements and app screenshots
+          </a>
         </div>
       </div>
       <div class="hardware-horizon">
         <p>
-          <span class="technical-label">Hardware in development</span> A modular
-          avionics family is taking shape. Follow the proposed architecture and
-          module status.
+          <span class="technical-label">Hardware in development</span> See the
+          Airspeed and DroneCAN Bridge boards, available project files and plans
+          for other modules.
         </p>
         <a class="underlined-link" href="/hardware/">
-          Explore the hardware
+          View hardware modules
         </a>
       </div>
       <p class="hardware-caveat">
@@ -349,30 +300,4 @@ const flightTools = [
   </section>
 
   <DataCredits />
-
-  <section class="editorial-section container open-invitation">
-    <p class="technical-label">Independent navigation. Open development.</p>
-    <h2>
-      Help shape
-      <br />
-      <span>STORK.</span>
-    </h2>
-    <div class="invitation-copy">
-      <p>Share feedback, report issues or contribute to the project.</p>
-      <p>STORK is an evolving open-source project for pilots and makers.</p>
-      <div class="heading-actions">
-        <a class="flight-button" href="/docs/contributing/">
-          Contribute
-        </a>
-        <a
-          class="quiet-link"
-          href="https://github.com/jobes/stork"
-          target="_blank"
-          rel="noopener"
-        >
-          Explore the source
-        </a>
-      </div>
-    </div>
-  </section>
 </BaseLayout>

@@ -223,6 +223,9 @@
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
+.app-connected-intro h2 {
+  scroll-margin-top: 110px;
+}
 .app-connected-intro {
   max-width: 650px;
 }
@@ -590,5 +593,96 @@
 @media (max-width: 760px) {
   .app-dronecan-gallery {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Supporting map features share a section; the main workflows keep more space. */
+.app-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding-block: 22px;
+  border-block: 1px solid var(--line);
+}
+.app-section-nav a {
+  color: var(--blue);
+  font-size: 0.9375rem;
+  text-underline-offset: 5px;
+}
+.app-map-context {
+  padding-block: 60px;
+  border-bottom: 1px solid var(--line);
+}
+.app-context-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 6vw, 80px);
+}
+.app-context-grid article {
+  min-width: 0;
+}
+.app-context-grid h2 {
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+}
+.app-context-shot {
+  max-width: 260px;
+  margin-top: 28px;
+}
+.app-context-shot .app-preview-link {
+  aspect-ratio: 1;
+}
+.app-context-shot img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.app-source-details {
+  margin-block: 0 18px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.app-source-details summary {
+  cursor: pointer;
+  padding-block: 8px;
+}
+.app-ground-tools {
+  padding-block: 28px;
+  border-block: 1px solid var(--line);
+}
+.app-ground-tools > details > summary {
+  display: list-item;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 500;
+  padding: 12px 0;
+}
+.app-tools-hint {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.app-tools-content {
+  padding-block: 30px 12px;
+}
+@media (max-width: 760px) {
+  .app-context-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .app-context-grid article + article {
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
+  }
+  .app-context-shot {
+    max-width: 100%;
+  }
+  .app-context-shot .app-preview-link {
+    aspect-ratio: 4 / 3;
+  }
+  .app-map-context {
+    padding-block: 44px;
   }
 }
