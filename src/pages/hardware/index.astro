@@ -48,7 +48,10 @@ import { modules, moduleStatusLabels } from '../../data/hardware';
           const ImageWrapper = module.page ? 'a' : 'div';
           return (
             <article class="module-card" aria-labelledby={`${module.id}-title`}>
-              <div class="module-visual">
+              <div
+                class="module-visual"
+                data-scroll-reveal={module.image ? '' : undefined}
+              >
                 {module.image ? (
                   <ImageWrapper
                     class="module-image"

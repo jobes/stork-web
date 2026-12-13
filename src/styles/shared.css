@@ -1,4 +1,5 @@
 @import '../fonts.css';
+@import './motion.css';
 :root {
   color-scheme: dark;
   /* App identity: lib/core/theme/stork_colors.dart. */

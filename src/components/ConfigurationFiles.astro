@@ -58,9 +58,13 @@ const files = version.configurationFiles ?? [];
 )}
 
 <script>
+  const nativeAnimation = CSS.supports(
+    '(interpolate-size: allow-keywords) and selector(details::details-content)',
+  );
   document
     .querySelectorAll<HTMLDetailsElement>('.configuration-files')
     .forEach((details) => {
+      if (nativeAnimation) return;
       const summary = details.querySelector('summary')!;
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
       let animation: Animation | undefined;

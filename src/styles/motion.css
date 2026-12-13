@@ -1,0 +1,76 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 180ms;
+  }
+
+  .heading-hero .heading-copy {
+    animation: stork-intro 360ms ease-out;
+  }
+
+  [data-scroll-reveal][data-in-view='true'] {
+    animation: stork-appear 420ms ease-out;
+  }
+
+  [data-route-draw] .route-track {
+    stroke-dasharray: 1;
+  }
+
+  [data-route-draw][data-in-view='false'] .route-track {
+    stroke-dashoffset: 1;
+  }
+
+  [data-route-draw][data-in-view='true'] .route-track {
+    animation: stork-draw-route 780ms ease-out;
+  }
+
+  .credits-disclosure-mark {
+    transition: transform 180ms ease;
+  }
+
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 5px;
+      transition:
+        block-size 240ms ease,
+        content-visibility 240ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @supports not (
+    (interpolate-size: allow-keywords) and selector(details::details-content)
+  ) {
+    details[open]:not(.configuration-files) > :not(summary) {
+      animation: stork-appear 240ms ease-out;
+    }
+  }
+}
+
+@keyframes stork-intro {
+  from {
+    opacity: 0.85;
+  }
+}
+
+@keyframes stork-appear {
+  from {
+    opacity: 0.65;
+  }
+}
+
+@keyframes stork-draw-route {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

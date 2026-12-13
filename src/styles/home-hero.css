@@ -59,8 +59,10 @@
   font-size: 0.9375rem;
   font-weight: 500;
   transition:
-    background 180ms,
-    box-shadow 180ms;
+    background-color 180ms,
+    box-shadow 180ms,
+    color 180ms,
+    filter 180ms;
 }
 .flight-button {
   background: var(--blue);

@@ -31,7 +31,10 @@ const {
 } = Astro.props;
 ---
 
-<figure class:list={['app-screenshot', className]}>
+<figure
+  class:list={['app-screenshot', className]}
+  data-scroll-reveal={loading === 'lazy' ? '' : undefined}
+>
   <a
     class="app-preview-link"
     href={light}

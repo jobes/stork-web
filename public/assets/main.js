@@ -68,4 +68,28 @@
       if (!event.matches && menu.open) closeMenu();
     });
   }
+
+  if (
+    'IntersectionObserver' in window &&
+    matchMedia('(prefers-reduced-motion: no-preference)').matches
+  ) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, intersectionRatio } of entries) {
+          if (intersectionRatio < 0.15) continue;
+          target.setAttribute('data-in-view', 'true');
+          observer.unobserve(target);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    document
+      .querySelectorAll('[data-scroll-reveal], [data-route-draw]')
+      .forEach((element) => {
+        if (element.hasAttribute('data-route-draw')) {
+          element.setAttribute('data-in-view', 'false');
+        }
+        observer.observe(element);
+      });
+  }
 })();
