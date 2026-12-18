@@ -107,7 +107,7 @@ export default defineConfig({
             'docs/contributing',
             'docs/roadmap',
             'docs/licensing',
-            { label: 'Community', link: 'https://forum.stork-nav.app/' },
+            { label: 'Community', link: 'https://community.stork-nav.app/' },
           ],
         },
       ],

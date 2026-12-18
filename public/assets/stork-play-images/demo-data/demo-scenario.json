@@ -1,0 +1,120 @@
+{
+  "purpose": "Simulated screenshot data",
+  "position": {
+    "latitude": 48.7595,
+    "longitude": 18.5834,
+    "altitudeMetres": 810,
+    "groundSpeedKnots": 64,
+    "trackDegrees": 220
+  },
+  "waypoints": [
+    [
+      "Prievidza",
+      48.76925,
+      18.59128
+    ],
+    [
+      "Nováky",
+      48.714,
+      18.548
+    ],
+    [
+      "Partizánske",
+      48.63,
+      18.383
+    ]
+  ],
+  "navigation": {
+    "points": [
+      {
+        "latitude": 48.714,
+        "longitude": 18.548,
+        "name": "Nováky",
+        "isAirport": false,
+        "weatherAltitudeFeet": 2800
+      },
+      {
+        "latitude": 48.63,
+        "longitude": 18.383,
+        "name": "Partizánske",
+        "isAirport": false,
+        "weatherAltitudeFeet": 2800
+      }
+    ],
+    "isActive": true,
+    "wasAutoAdvanced": false
+  },
+  "aircraft": [
+    {
+      "id": "stork-demo-aircraft",
+      "name": "STORK Demo",
+      "type": "poweredAircraft",
+      "sendLivePosition": false,
+      "ognDeviceId": "",
+      "cruiseSpeedMs": 32.9,
+      "weatherAltitudeFeet": 2800
+    }
+  ],
+  "pilots": [
+    {
+      "id": "stork-demo-pilot",
+      "name": "STORK Demo Pilot",
+      "initialFlightHours": 0,
+      "initialFlights": 0
+    }
+  ],
+  "capture": {
+    "source": "Native STORK Linux application",
+    "layouts": {
+      "phone": {
+        "reviewViewport": [
+          540,
+          960
+        ],
+        "exportPixels": [
+          1080,
+          1920
+        ]
+      },
+      "tablet-7": {
+        "reviewViewport": [
+          960,
+          540
+        ],
+        "exportPixels": [
+          1920,
+          1080
+        ]
+      },
+      "tablet-10": {
+        "reviewViewport": [
+          1280,
+          720
+        ],
+        "exportPixels": [
+          1920,
+          1080
+        ]
+      }
+    },
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "telemetry": {
+    "simulated": true,
+    "engineRpm": 5100,
+    "indicatedAirspeedKnots": 59,
+    "oilTemperatureCelsius": 82,
+    "oilPressureKpa": 300,
+    "fuelLitres": 30,
+    "radioActiveMHz": 118.0,
+    "radioStandbyMHz": 121.5
+  },
+  "weather": {
+    "point": "Nováky",
+    "altitudeFeetAmsl": 2800,
+    "source": "Forecast requested by STORK at capture time for the simulated route"
+  }
+}

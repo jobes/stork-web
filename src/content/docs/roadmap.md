@@ -13,4 +13,4 @@ STORK_ROADMAP
 
 For an app change, look for the implementation, relevant tests and updated guidance. For a build-ready hardware release, look for a documented revision, interfaces and electrical limits, validation results and the corresponding design and firmware sources. These are evidence checkpoints, not scheduled delivery milestones.
 
-Visit the [community forum](https://forum.stork-nav.app/) for community discussions. For development tasks and issue history, use the [GitHub issue tracker](https://github.com/jobes/stork/issues). The linked guides explain scope and requirements; they do not imply that a dedicated issue or release date exists for every item.
+Visit the [community forum](https://community.stork-nav.app/) for community discussions. For development tasks and issue history, use the [GitHub issue tracker](https://github.com/jobes/stork/issues). The linked guides explain scope and requirements; they do not imply that a dedicated issue or release date exists for every item.

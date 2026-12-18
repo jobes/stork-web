@@ -9,7 +9,7 @@ Pilots, developers and electronics enthusiasts can help improve STORK. Start wit
 
 ## Community
 
-Community forum: [STORK Community](https://forum.stork-nav.app/).
+Community forum: [STORK Community](https://community.stork-nav.app/).
 
 ## Report a bug
 

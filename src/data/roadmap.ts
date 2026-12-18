@@ -102,7 +102,7 @@ export const roadmap: RoadmapItem[] = [
     status: 'planned',
     description:
       'The planned home for community questions, feedback and discussions.',
-    source: 'https://forum.stork-nav.app/',
+    source: 'https://community.stork-nav.app/',
   },
   {
     id: 'interoperability',

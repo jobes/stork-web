@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="STORK demo screenshot scenario">
+  <wpt lat="48.76925" lon="18.59128">
+    <name>Prievidza</name>
+  </wpt>
+  <wpt lat="48.714" lon="18.548">
+    <name>Nováky</name>
+  </wpt>
+  <wpt lat="48.63" lon="18.383">
+    <name>Partizánske</name>
+  </wpt>
+  <trk>
+    <name>Prievidza to Partizánske (simulation)</name>
+    <trkseg>
+      <trkpt lat="48.7692500" lon="18.5912800">
+        <ele>260</ele>
+        <time>2026-12-10T10:15:00Z</time>
+      </trkpt>
+      <trkpt lat="48.7623437" lon="18.5858700">
+        <ele>328</ele>
+        <time>2026-12-10T10:15:30Z</time>
+      </trkpt>
+      <trkpt lat="48.7554375" lon="18.5804600">
+        <ele>397</ele>
+        <time>2026-12-10T10:16:00Z</time>
+      </trkpt>
+      <trkpt lat="48.7485312" lon="18.5750500">
+        <ele>466</ele>
+        <time>2026-12-10T10:16:30Z</time>
+      </trkpt>
+      <trkpt lat="48.7416250" lon="18.5696400">
+        <ele>535</ele>
+        <time>2026-12-10T10:17:00Z</time>
+      </trkpt>
+      <trkpt lat="48.7347187" lon="18.5642300">
+        <ele>603</ele>
+        <time>2026-12-10T10:17:30Z</time>
+      </trkpt>
+      <trkpt lat="48.7278125" lon="18.5588200">
+        <ele>672</ele>
+        <time>2026-12-10T10:18:00Z</time>
+      </trkpt>
+      <trkpt lat="48.7209062" lon="18.5534100">
+        <ele>741</ele>
+        <time>2026-12-10T10:18:30Z</time>
+      </trkpt>
+      <trkpt lat="48.7140000" lon="18.5480000">
+        <ele>810</ele>
+        <time>2026-12-10T10:19:00Z</time>
+      </trkpt>
+      <trkpt lat="48.7101818" lon="18.5405000">
+        <ele>810</ele>
+        <time>2026-12-10T10:19:30Z</time>
+      </trkpt>
+      <trkpt lat="48.7063636" lon="18.5330000">
+        <ele>810</ele>
+        <time>2026-12-10T10:20:00Z</time>
+      </trkpt>
+      <trkpt lat="48.7025455" lon="18.5255000">
+        <ele>810</ele>
+        <time>2026-12-10T10:20:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6987273" lon="18.5180000">
+        <ele>810</ele>
+        <time>2026-12-10T10:21:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6949091" lon="18.5105000">
+        <ele>810</ele>
+        <time>2026-12-10T10:21:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6910909" lon="18.5030000">
+        <ele>810</ele>
+        <time>2026-12-10T10:22:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6872727" lon="18.4955000">
+        <ele>810</ele>
+        <time>2026-12-10T10:22:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6834545" lon="18.4880000">
+        <ele>810</ele>
+        <time>2026-12-10T10:23:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6796364" lon="18.4805000">
+        <ele>810</ele>
+        <time>2026-12-10T10:23:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6758182" lon="18.4730000">
+        <ele>810</ele>
+        <time>2026-12-10T10:24:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6720000" lon="18.4655000">
+        <ele>810</ele>
+        <time>2026-12-10T10:24:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6681818" lon="18.4580000">
+        <ele>810</ele>
+        <time>2026-12-10T10:25:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6643636" lon="18.4505000">
+        <ele>810</ele>
+        <time>2026-12-10T10:25:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6605455" lon="18.4430000">
+        <ele>810</ele>
+        <time>2026-12-10T10:26:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6567273" lon="18.4355000">
+        <ele>810</ele>
+        <time>2026-12-10T10:26:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6529091" lon="18.4280000">
+        <ele>810</ele>
+        <time>2026-12-10T10:27:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6490909" lon="18.4205000">
+        <ele>718</ele>
+        <time>2026-12-10T10:27:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6452727" lon="18.4130000">
+        <ele>626</ele>
+        <time>2026-12-10T10:28:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6414545" lon="18.4055000">
+        <ele>535</ele>
+        <time>2026-12-10T10:28:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6376364" lon="18.3980000">
+        <ele>443</ele>
+        <time>2026-12-10T10:29:00Z</time>
+      </trkpt>
+      <trkpt lat="48.6338182" lon="18.3905000">
+        <ele>351</ele>
+        <time>2026-12-10T10:29:30Z</time>
+      </trkpt>
+      <trkpt lat="48.6300000" lon="18.3830000">
+        <ele>260</ele>
+        <time>2026-12-10T10:30:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

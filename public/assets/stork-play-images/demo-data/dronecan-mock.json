@@ -1,0 +1,192 @@
+{
+  "local_port": 24681,
+  "peer_timeout": 10.0,
+  "max_peers": 64,
+  "reassembler_session_timeout": 2.0,
+  "node_id": 42,
+  "node_name": "stork.screenshot.demo",
+  "priority": 4,
+  "heartbeat_interval": 1.0,
+  "gpx": "demo-gps-replay.gpx",
+  "ice_reciprocating": {
+    "interval": 1.0,
+    "state": {
+      "min": 2,
+      "max": 2
+    },
+    "flags": {
+      "min": 0,
+      "max": 0
+    },
+    "engine_load_percent": {
+      "min": 42,
+      "max": 42
+    },
+    "engine_speed_rpm": {
+      "min": 5100,
+      "max": 5100
+    },
+    "spark_dwell_time_ms": {
+      "min": 3.0,
+      "max": 3.0
+    },
+    "atmospheric_pressure_kpa": {
+      "min": 100.25,
+      "max": 100.25
+    },
+    "intake_manifold_pressure_kpa": {
+      "min": 57.5,
+      "max": 57.5
+    },
+    "intake_manifold_temperature": {
+      "min": 345.0,
+      "max": 345.0
+    },
+    "coolant_temperature": {
+      "min": 363.15,
+      "max": 363.15
+    },
+    "oil_pressure": {
+      "min": 300.0,
+      "max": 300.0
+    },
+    "oil_temperature": {
+      "min": 355.15,
+      "max": 355.15
+    },
+    "fuel_pressure": {
+      "min": 300.0,
+      "max": 300.0
+    },
+    "fuel_consumption_rate_cm3pm": {
+      "min": 90.0,
+      "max": 90.0
+    },
+    "estimated_consumed_fuel_volume_cm3": {
+      "min": 1000.0,
+      "max": 1000.0
+    },
+    "throttle_position_percent": {
+      "min": 12,
+      "max": 12
+    },
+    "ecu_index": {
+      "min": 0,
+      "max": 0
+    },
+    "spark_plug_usage": {
+      "min": 0,
+      "max": 0
+    },
+    "cylinder_status": [
+      {
+        "ignition_timing_deg": {
+          "min": 13.0,
+          "max": 13.0
+        },
+        "injection_time_ms": {
+          "min": 3.75,
+          "max": 3.75
+        },
+        "cylinder_head_temperature": {
+          "min": 373.15,
+          "max": 373.15
+        },
+        "exhaust_gas_temperature": {
+          "min": 1073.15,
+          "max": 1073.15
+        },
+        "lambda_coefficient": {
+          "min": 0.9750000000000001,
+          "max": 0.9750000000000001
+        }
+      },
+      {
+        "ignition_timing_deg": {
+          "min": 13.0,
+          "max": 13.0
+        },
+        "injection_time_ms": {
+          "min": 3.75,
+          "max": 3.75
+        },
+        "cylinder_head_temperature": {
+          "min": 373.15,
+          "max": 373.15
+        },
+        "exhaust_gas_temperature": {
+          "min": 1073.15,
+          "max": 1073.15
+        },
+        "lambda_coefficient": {
+          "min": 0.9750000000000001,
+          "max": 0.9750000000000001
+        }
+      }
+    ]
+  },
+  "stork_engine_rpm": {
+    "interval": 0.1,
+    "state": {
+      "min": 2,
+      "max": 2
+    },
+    "ecu_index": {
+      "min": 0,
+      "max": 0
+    },
+    "engine_load_percent": {
+      "min": 42,
+      "max": 42
+    },
+    "engine_speed_rpm": {
+      "min": 5100,
+      "max": 5100
+    },
+    "throttle_position_percent": {
+      "min": 12,
+      "max": 12
+    }
+  },
+  "ice_fuel_tank": {
+    "interval": 1.0,
+    "available_fuel_volume_cm3": {
+      "min": 30000.0,
+      "max": 30000.0
+    },
+    "fuel_consumption_rate_cm3pm": {
+      "min": 90.0,
+      "max": 90.0
+    },
+    "fuel_temperature": {
+      "min": 288.15,
+      "max": 288.15
+    },
+    "fuel_tank_id": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "vhf_radio": {
+    "radio_instance": 0,
+    "fast_interval": 1.0,
+    "full_interval": 5.0,
+    "active_frequency_khz": 118000,
+    "standby_frequency_khz": 121500,
+    "volume": 50,
+    "squelch": 10,
+    "vox": 20,
+    "intercom": 30,
+    "mic_gain": [
+      50,
+      60
+    ],
+    "active_station_name": "COM1 ACT",
+    "standby_station_name": "COM1 STB"
+  },
+  "indicated_airspeed": {
+    "interval": 0.2,
+    "min_ias_kmh": 109.3,
+    "max_ias_kmh": 109.3
+  }
+}
